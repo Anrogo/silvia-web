@@ -1,0 +1,39 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { breadcrumbSchema } from '../lib/schema';
+
+const page = (await getEntry('pages', 'como-trabajo'))!;
+const { Content } = await render(page);
+const crumbs = [{ href: '/como-trabajo', label: 'Cómo trabajo' }];
+---
+
+<BaseLayout title={page.data.seo.title} rawTitle description={page.data.seo.description} schema={breadcrumbSchema(Astro.site!, crumbs)}>
+  <PageHero
+    eyebrow="Cómo trabajo"
+    title="Terapia cognitivo-conductual, <em>a tu ritmo</em>"
+    intro="Un enfoque práctico, estructurado y con respaldo científico, adaptado a tu historia."
+    crumbs={crumbs}
+  />
+
+  <section class="section-tight section-band">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">El proceso</p>
+        <h2>Tu proceso, <em>paso a paso</em></h2>
+      </div>
+      <ProcessSteps />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container-narrow prose">
+      <Content />
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

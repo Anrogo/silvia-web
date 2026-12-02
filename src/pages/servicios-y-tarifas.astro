@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import PricingCards from '../components/PricingCards.astro';
+import Icon from '../components/Icon.astro';
+import Value from '../components/Value.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site, fullAddress } from '../lib/site';
+import { breadcrumbSchema } from '../lib/schema';
+
+const crumbs = [{ href: '/servicios-y-tarifas', label: 'Servicios y tarifas' }];
+---
+
+<BaseLayout
+  title="Tarifas de psicología en Granada y online"
+  description={`Terapia individual (${site.pricing.individual.price}), terapia de pareja (${site.pricing.couple.price}) y bono de sesiones. Consulta presencial en Granada o terapia online.`}
+  schema={breadcrumbSchema(Astro.site!, crumbs)}
+>
+  <PageHero
+    eyebrow="Servicios y tarifas"
+    title="Modalidades y <em>honorarios claros</em>"
+    intro="Sin letra pequeña: estas son las sesiones que ofrezco y lo que cuestan."
+    crumbs={crumbs}
+  />
+
+  <section class="section-tight">
+    <div class="container"><PricingCards headingTag="h2" /></div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container grid grid-2 modalities">
+      <article class="card modality">
+        <span class="icon-badge"><Icon name="map-pin" /></span>
+        <h2>Presencial en Granada</h2>
+        <p>Consulta en {site.location.centerName}, en un espacio tranquilo y acogedor.</p>
+        <p class="address"><Value value={fullAddress()} /></p>
+      </article>
+      <article class="card modality">
+        <span class="icon-badge"><Icon name="laptop" /></span>
+        <h2>Terapia online</h2>
+        <p>{site.pricing.online} Misma calidad y confidencialidad que en consulta.</p>
+        <a href="/terapia-online" class="link-arrow">Cómo funciona <Icon name="arrow-right" /></a>
+      </article>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .modality { padding: 32px; }
+  .modality h2 { font-size: 1.8rem; margin: 18px 0 8px; }
+  .address { color: var(--ink); font-weight: 700; }
+</style>

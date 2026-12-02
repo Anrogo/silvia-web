@@ -1,0 +1,275 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import Value from '../components/Value.astro';
+import PhotoFrame from '../components/PhotoFrame.astro';
+import SpecialtyCard from '../components/SpecialtyCard.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import PricingCards from '../components/PricingCards.astro';
+import ReviewsCarousel from '../components/ReviewsCarousel.astro';
+import FaqList from '../components/FaqList.astro';
+import ContactDetails from '../components/ContactDetails.astro';
+import ContactForm from '../components/ContactForm.astro';
+import GranadaSkyline from '../components/GranadaSkyline.astro';
+import { site, paragraphs } from '../lib/site';
+import { businessSchema } from '../lib/schema';
+
+const specialties = (await getCollection('specialties')).sort((a, b) => a.data.order - b.data.order);
+const faqs = (await getCollection('faq')).filter((f) => f.data.home).map((f) => f.data);
+
+const { hero, about, seo } = site.home;
+
+const highlights = [
+  { icon: 'users', title: 'Terapia individual', text: 'Un espacio solo para ti', href: '/servicios-y-tarifas' },
+  { icon: 'heart-handshake', title: 'Terapia de pareja', text: 'Un lugar para reconectar', href: '/especialidades/terapia-de-pareja' },
+  { icon: 'laptop', title: 'Presencial y online', text: 'Flexibilidad y cercanía', href: '/terapia-online' },
+];
+---
+
+<BaseLayout
+  title={seo.title}
+  rawTitle
+  description={seo.description}
+  schema={businessSchema(Astro.site!)}
+>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-copy container-half">
+        <!-- The eyebrow lives inside the h1 so "Psicóloga ... Granada" is part of the main heading -->
+        <h1>
+          <span class="eyebrow left hero-eyebrow">{hero.eyebrow}<span class="sr-only">. </span></span>
+          <span>{hero.title} <em>{hero.highlight}</em></span>
+        </h1>
+        <p class="hero-lead">{hero.lead}</p>
+        <div class="hero-actions">
+          <a href="#contacto" class="btn btn-primary">
+            <Icon name="calendar-heart" />
+            <span>Solicitar primera cita</span>
+          </a>
+          <a href="/sobre-mi" class="btn btn-outline">Conóceme</a>
+        </div>
+      </div>
+      <PhotoFrame
+        src={site.images.hero}
+        alt="Consulta de psicología de Silvia Ferrer en Granada"
+        placeholder="foto profesional o de la consulta"
+        shape="arc"
+        eager
+        class="hero-photo"
+      />
+    </div>
+
+    <div class="highlights">
+      <ul class="container">
+        {
+          highlights.map((h) => (
+            <li>
+              <a href={h.href}>
+                <Icon name={h.icon} size={34} strokeWidth={1.3} />
+                <span>
+                  <strong>{h.title}</strong>
+                  <small>{h.text}</small>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Especialidades -->
+  <section class="section" aria-labelledby="especialidades-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">¿En qué puedo ayudarte?</p>
+        <h2 id="especialidades-title">Psicóloga en Granada para lo que <em>te preocupa</em></h2>
+        <p>Abordamos lo que te preocupa con explicaciones claras y herramientas prácticas, sin tecnicismos.</p>
+      </div>
+      <div class="grid grid-3 reveal">
+        {
+          specialties.map((s) => (
+            <SpecialtyCard href={`/especialidades/${s.id}`} title={s.data.title} icon={s.data.icon} text={s.data.short} />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Proceso -->
+  <section class="section-tight section-band">
+    <div class="container reveal">
+      <ProcessSteps withTitle />
+    </div>
+  </section>
+
+  <!-- Sobre mí -->
+  <section class="section section-white" aria-labelledby="sobre-mi-title">
+    <div class="container about">
+      <PhotoFrame
+        src={site.images.portrait}
+        alt={`Retrato de ${site.brand.name}, psicóloga sanitaria`}
+        placeholder="retrato profesional de Silvia"
+        class="about-photo reveal"
+        sizes="(min-width: 1024px) 40vw, 100vw"
+      />
+      <div class="about-copy reveal">
+        <p class="eyebrow left">Sobre mí</p>
+        <h2 id="sobre-mi-title">{about.title} <em>{about.highlight}</em></h2>
+        {paragraphs(about.text).map((p) => <p set:html={p} />)}
+        <div class="credential">
+          <Icon name="award" size={28} strokeWidth={1.4} />
+          <div>
+            <span>{site.brand.jobTitle}</span>
+            <strong>Nº colegiada <Value value={site.brand.collegiateNumber} /></strong>
+            <small>{site.brand.college}</small>
+          </div>
+        </div>
+        <a href="/sobre-mi" class="btn btn-outline">Conoce mi trayectoria</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tarifas -->
+  <section class="section" aria-labelledby="tarifas-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Servicios y tarifas</p>
+        <h2 id="tarifas-title">Modalidades y <em>honorarios claros</em></h2>
+        <p>En consulta presencial en Granada o en terapia online por videollamada segura.</p>
+      </div>
+      <div class="reveal"><PricingCards contactHref="#contacto" /></div>
+    </div>
+  </section>
+
+  <!-- Opiniones -->
+  <section class="section section-white" aria-labelledby="opiniones-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Experiencias reales</p>
+        <h2 id="opiniones-title">Lo que cuentan quienes <em>han confiado en mí</em></h2>
+      </div>
+      <div class="reveal"><ReviewsCarousel /></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" aria-labelledby="faq-title">
+    <div class="container container-narrow">
+      <div class="section-head reveal">
+        <p class="eyebrow">Preguntas frecuentes</p>
+        <h2 id="faq-title">Resolvemos tus dudas <em>antes de empezar</em></h2>
+      </div>
+      <div class="reveal"><FaqList items={faqs} /></div>
+      <p class="more-link">
+        <a href="/preguntas-frecuentes" class="link-arrow">Ver todas las preguntas <Icon name="arrow-right" /></a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Contacto: on the home page the form is inline instead of a link to /contacto -->
+  <section id="contacto" class="section contact-section" aria-labelledby="contacto-title" data-hides-sticky-cta>
+    <GranadaSkyline class="contact-skyline" />
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Contacto</p>
+        <h2 id="contacto-title">Empecemos por <em>una conversación</em></h2>
+        <p>Si sientes que es el momento de pedir ayuda, estaré encantada de escucharte y resolver tus dudas sin compromiso.</p>
+      </div>
+      <div class="contact-layout reveal">
+        <ContactDetails />
+        <ContactForm titleTag="h3" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Hero: text on the left, photo with arched edge on the right (full-bleed on desktop) */
+  .hero { background: radial-gradient(circle at 0% 100%, rgba(198, 169, 138, 0.16), transparent 40%); }
+  .hero-grid { display: grid; gap: 32px; padding: 32px var(--gutter) 0; }
+  .hero-copy { max-width: 600px; }
+  .hero h1 { margin-bottom: 20px; }
+  .hero-eyebrow { display: flex; width: fit-content; }
+  .hero-lead { font-size: 1.2rem; max-width: 480px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+  .hero :global(.hero-photo) { aspect-ratio: 4 / 3; }
+
+  .highlights { margin-top: 40px; background: rgba(233, 223, 240, 0.7); border-block: 1px solid var(--border); }
+  .highlights ul { list-style: none; margin: 0 auto; display: grid; padding-block: 8px; }
+  .highlights li + li { border-top: 1px solid var(--border); }
+  .highlights a { display: flex; align-items: center; gap: 16px; padding: 16px 4px; text-decoration: none; color: var(--ink); }
+  .highlights a :global(svg) { color: var(--purple); flex-shrink: 0; }
+  .highlights a span { display: grid; line-height: 1.35; }
+  .highlights strong { font-weight: 700; }
+  .highlights small { color: var(--ink-muted); font-size: 0.9rem; }
+  .highlights a:hover strong { color: var(--purple); }
+
+  .about { display: grid; gap: 40px; align-items: center; }
+  .about :global(.about-photo) { aspect-ratio: 4 / 5; max-width: 460px; width: 100%; justify-self: center; }
+  .credential {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin: 28px 0;
+    padding: 18px 20px;
+    border: 1px solid var(--champagne);
+    border-radius: var(--radius);
+    background: var(--bg);
+  }
+  .credential :global(svg) { color: var(--gold-ink); flex-shrink: 0; }
+  .credential div { display: grid; }
+  .credential span { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-ink); }
+  .credential strong { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 600; color: var(--ink); }
+  .credential small { color: var(--ink-muted); }
+
+  .more-link { text-align: center; margin-top: 32px; }
+
+  .contact-section {
+    position: relative;
+    overflow: hidden;
+    scroll-margin-top: var(--header-h);
+    background:
+      radial-gradient(circle at 10% 0%, rgba(255, 255, 255, 0.9), transparent 45%),
+      linear-gradient(160deg, #f3ecf8, var(--lavender));
+    border-top: 1px solid var(--border);
+  }
+  .contact-section .container { position: relative; z-index: 1; }
+  .contact-section :global(.contact-skyline) {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: min(720px, 100%);
+    height: auto;
+    pointer-events: none;
+  }
+  .contact-layout { display: grid; gap: 32px; align-items: start; }
+
+  @media (min-width: 720px) {
+    .highlights ul { grid-template-columns: repeat(3, 1fr); }
+    .highlights li + li { border-top: 0; border-left: 1px solid var(--border); }
+    .highlights a { justify-content: center; }
+  }
+  @media (min-width: 1024px) {
+    .hero-grid {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 0;
+      padding: 0;
+      min-height: min(640px, calc(100svh - var(--header-h) - 96px));
+    }
+    /* Align copy with the container's left edge while the photo bleeds to the viewport edge */
+    .hero-copy {
+      justify-self: end;
+      width: 100%;
+      max-width: calc(var(--container) / 2);
+      padding: 56px 48px 56px var(--gutter);
+    }
+    .hero :global(.hero-photo) { aspect-ratio: auto; height: 100%; min-height: 520px; }
+    .highlights { margin-top: 0; }
+    .about { grid-template-columns: 5fr 7fr; gap: 72px; }
+    .contact-layout { grid-template-columns: 5fr 7fr; gap: 48px; }
+  }
+</style>

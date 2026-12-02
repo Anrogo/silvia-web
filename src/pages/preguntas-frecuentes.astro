@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { breadcrumbSchema, faqSchema } from '../lib/schema';
+
+const faqs = (await getCollection('faq')).map((f) => f.data);
+const crumbs = [{ href: '/preguntas-frecuentes', label: 'Preguntas frecuentes' }];
+---
+
+<BaseLayout
+  title="Preguntas frecuentes sobre la terapia"
+  description="Duración de las sesiones, primera consulta, terapia online, confidencialidad, frecuencia y cancelaciones. Resolvemos tus dudas antes de empezar."
+  schema={[breadcrumbSchema(Astro.site!, crumbs), faqSchema(faqs)]}
+>
+  <PageHero
+    eyebrow="Preguntas frecuentes"
+    title="Resolvemos tus dudas <em>antes de empezar</em>"
+    crumbs={crumbs}
+  />
+  <section class="section-tight">
+    <div class="container container-narrow"><FaqList items={faqs} /></div>
+  </section>
+  <CtaBand text="¿Tienes otra duda? Escríbeme y te respondo personalmente." />
+</BaseLayout>

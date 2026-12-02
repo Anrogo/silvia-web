@@ -1,0 +1,104 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  /** Show the side title block (home band layout) */
+  withTitle?: boolean;
+}
+const { withTitle = false } = Astro.props;
+
+const steps = [
+  { title: 'Evaluación', icon: 'clipboard-list', text: 'Nos conocemos, exploramos tu situación con calma y entendemos qué mantiene tu malestar.' },
+  { title: 'Objetivos', icon: 'target', text: 'Definimos juntos un plan personalizado, realista y adaptado a tu ritmo.' },
+  { title: 'Intervención', icon: 'sprout', text: 'Trabajamos con herramientas prácticas y basadas en la evidencia para generar cambios duraderos.' },
+  { title: 'Seguimiento', icon: 'repeat', text: 'Consolidamos tus avances, espaciamos las sesiones y prevenimos recaídas.' },
+];
+---
+
+<div class:list={['process', { 'with-title': withTitle }]}>
+  {
+    withTitle && (
+      <div class="process-title">
+        <p class="eyebrow left">Cómo trabajo</p>
+        <h2>
+          Tu proceso, <em>paso a paso.</em>
+        </h2>
+        <a href="/como-trabajo" class="link-arrow">
+          Conoce mi enfoque <Icon name="arrow-right" />
+        </a>
+      </div>
+    )
+  }
+  <ol class="steps">
+    {
+      steps.map((step, i) => (
+        <li class="step">
+          <span class="step-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3>
+            <span class="sr-only">Paso {i + 1}: </span>
+            {step.title}
+          </h3>
+          <p>{step.text}</p>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<style>
+  .process { display: grid; gap: 40px; align-items: center; }
+  .process-title h2 { margin-bottom: 18px; }
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 20px;
+    counter-reset: step;
+  }
+  .step {
+    position: relative;
+    text-align: center;
+    padding: 28px 20px;
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .step-number {
+    display: inline-grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 12px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-family: var(--font-serif);
+    font-size: 1.9rem;
+    color: var(--purple);
+  }
+  h3 { font-size: 1.6rem; margin-bottom: 8px; }
+  p { margin: 0; font-size: 0.98rem; line-height: 1.6; }
+
+  @media (min-width: 640px) {
+    .steps { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 1024px) {
+    .steps { grid-template-columns: repeat(4, 1fr); gap: 36px; }
+    .step { background: transparent; border: 0; padding: 0 4px; }
+    /* Chevron between steps, as in the mock-up */
+    .step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 26px;
+      right: -24px;
+      width: 10px;
+      height: 10px;
+      border-top: 1.5px solid var(--ink-muted);
+      border-right: 1.5px solid var(--ink-muted);
+      transform: rotate(45deg);
+    }
+    .with-title { grid-template-columns: 260px 1fr; gap: 48px; }
+    .with-title .process-title { padding-right: 40px; border-right: 1px solid var(--champagne); }
+  }
+</style>

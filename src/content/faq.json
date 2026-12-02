@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "question": "¿Cuánto duran las sesiones?",
+      "answer": "Las sesiones individuales duran [PENDIENTE: duración] minutos y las de terapia de pareja, [PENDIENTE: duración] minutos.",
+      "home": true
+    },
+    {
+      "question": "¿Cómo funciona la primera consulta?",
+      "answer": "Es un primer encuentro para conocernos. Me cuentas qué te trae a terapia, resolvemos tus dudas y empezamos a explorar tu situación para definir los primeros pasos. No necesitas traer nada preparado.",
+      "home": true
+    },
+    {
+      "question": "¿Es efectiva la terapia online?",
+      "answer": "Sí. Los estudios muestran que la terapia psicológica por videollamada es eficaz para la mayoría de las dificultades, con resultados comparables a la terapia presencial. Solo necesitas una conexión estable y un lugar tranquilo donde puedas hablar con privacidad.",
+      "home": true
+    },
+    {
+      "question": "¿Es confidencial lo que hablamos en sesión?",
+      "answer": "Sí. Como psicóloga sanitaria colegiada estoy sujeta al secreto profesional y al código deontológico, y trato tus datos conforme a la normativa de protección de datos. Lo que compartes en consulta no sale de ella, salvo en las excepciones que marca la ley, que te explicaré en la primera sesión.",
+      "home": false
+    },
+    {
+      "question": "¿Con qué frecuencia son las sesiones?",
+      "answer": "Lo habitual es empezar con sesiones [PENDIENTE: semanales o quincenales] y espaciarlas a medida que avanzas. La frecuencia se decide juntos según tu situación y tus objetivos.",
+      "home": false
+    },
+    {
+      "question": "¿Qué pasa si necesito cancelar o cambiar una cita?",
+      "answer": "Puedes cambiar o cancelar tu cita avisando con al menos [PENDIENTE: horas] horas de antelación. [PENDIENTE: condiciones si se avisa más tarde].",
+      "home": false
+    }
+  ]
+}

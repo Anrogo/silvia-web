@@ -1,0 +1,10 @@
+---
+// Renders a site value, highlighting any "[PENDIENTE: ...]" fragment so missing data is obvious
+interface Props {
+  value: string;
+}
+const { value } = Astro.props;
+const parts = value.split(/(\[PENDIENTE[^\]]*\])/g).filter(Boolean);
+---
+
+{parts.map((part) => (part.startsWith('[PENDIENTE') ? <span class="pending">{part}</span> : part))}

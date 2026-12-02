@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ReviewsCarousel from '../components/ReviewsCarousel.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { breadcrumbSchema } from '../lib/schema';
+
+const crumbs = [{ href: '/opiniones', label: 'Opiniones' }];
+---
+
+<BaseLayout
+  title="Opiniones de pacientes · Psicóloga en Granada"
+  description="Opiniones reales de pacientes de Silvia Ferrer en Doctoralia y Google. Psicóloga general sanitaria en Granada y online."
+  schema={breadcrumbSchema(Astro.site!, crumbs)}
+>
+  <PageHero
+    eyebrow="Experiencias reales"
+    title="Lo que cuentan quienes <em>han confiado en mí</em>"
+    intro="Opiniones publicadas por pacientes en Doctoralia y en Google. Puedes consultarlas todas en las plataformas originales."
+    crumbs={crumbs}
+  />
+  <section class="section-tight">
+    <div class="container"><ReviewsCarousel /></div>
+  </section>
+  <CtaBand />
+</BaseLayout>

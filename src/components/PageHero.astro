@@ -1,0 +1,67 @@
+---
+interface Crumb {
+  href: string;
+  label: string;
+}
+interface Props {
+  eyebrow?: string;
+  title: string;
+  intro?: string;
+  crumbs?: Crumb[];
+  /** Puts the eyebrow inside the h1 so its keywords count for search engines; looks the same */
+  eyebrowInHeading?: boolean;
+}
+const { eyebrow, title, intro, crumbs = [], eyebrowInHeading = false } = Astro.props;
+---
+
+<section class="page-hero">
+  <div class="container container-narrow">
+    {
+      crumbs.length > 0 && (
+        <nav class="crumbs" aria-label="Ruta de navegación">
+          <ol>
+            <li><a href="/">Inicio</a></li>
+            {crumbs.map((c, i) => (
+              <li>
+                {i === crumbs.length - 1 ? <span aria-current="page">{c.label}</span> : <a href={c.href}>{c.label}</a>}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+    {eyebrow && !eyebrowInHeading && <p class="eyebrow">{eyebrow}</p>}
+    <h1>
+      {eyebrow && eyebrowInHeading && <span class="eyebrow heading-eyebrow">{eyebrow}<span class="sr-only">. </span></span>}
+      <span set:html={title} />
+    </h1>
+    {intro && <p class="intro">{intro}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .heading-eyebrow { display: flex; justify-content: center; }
+  .page-hero {
+    text-align: center;
+    padding: clamp(40px, 7vw, 88px) 0 clamp(32px, 5vw, 56px);
+    background:
+      radial-gradient(circle at 85% 0%, rgba(233, 223, 240, 0.9), transparent 55%),
+      radial-gradient(circle at 5% 100%, rgba(198, 169, 138, 0.18), transparent 45%);
+  }
+  h1 { font-size: clamp(2.4rem, 5.5vw, 3.6rem); }
+  .intro { max-width: 640px; margin: 0 auto; font-size: 1.15rem; }
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    list-style: none;
+    margin: 0 0 24px;
+    padding: 0;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+  .crumbs li + li::before { content: '/'; margin-right: 6px; color: var(--mauve); }
+  .crumbs a { color: var(--ink-muted); }
+</style>

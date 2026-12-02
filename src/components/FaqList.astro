@@ -1,0 +1,68 @@
+---
+import Icon from './Icon.astro';
+import Value from './Value.astro';
+
+interface Props {
+  items: { question: string; answer: string }[];
+}
+const { items } = Astro.props;
+---
+
+<div class="faq">
+  {
+    items.map((item, i) => (
+      <details name="faq" open={i === 0}>
+        <summary>
+          <span>{item.question}</span>
+          <Icon name="chevron-down" size={22} class="faq-icon" />
+        </summary>
+        <div class="faq-answer">
+          <p>
+            <Value value={item.answer} />
+          </p>
+        </div>
+      </details>
+    ))
+  }
+</div>
+
+<style>
+  .faq { display: grid; gap: 14px; }
+  details {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  details[open] { border-color: var(--mauve); box-shadow: var(--shadow-card); }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { border-radius: var(--radius); }
+  summary :global(.faq-icon) { color: var(--purple); flex-shrink: 0; transition: transform 0.3s ease; }
+  details[open] summary :global(.faq-icon) { transform: rotate(180deg); }
+  .faq-answer { padding: 0 24px 22px; }
+  .faq-answer p { margin: 0; }
+
+  /* Smooth open/close where supported */
+  @media (prefers-reduced-motion: no-preference) {
+    details::details-content {
+      block-size: 0;
+      overflow: hidden;
+      transition: block-size 0.35s ease, content-visibility 0.35s allow-discrete;
+    }
+    details[open]::details-content { block-size: auto; }
+  }
+</style>

@@ -1,0 +1,84 @@
+---
+import Icon from './Icon.astro';
+import { site, whatsappHref } from '../lib/site';
+const whatsapp = whatsappHref(site.contact.whatsapp);
+---
+
+<div class="sticky-cta" data-sticky-cta>
+  <a href="/contacto" class="btn btn-primary">
+    <Icon name="calendar-heart" />
+    <span>Pedir cita</span>
+  </a>
+  <a
+    href={whatsapp ?? '/contacto'}
+    class="sticky-whatsapp"
+    target={whatsapp ? '_blank' : undefined}
+    rel={whatsapp ? 'noopener' : undefined}
+    aria-label="Escribir por WhatsApp"
+  >
+    <Icon name="message-circle" />
+  </a>
+</div>
+
+<style>
+  .sticky-cta {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    z-index: 40;
+    display: flex;
+    gap: 10px;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    box-shadow: 0 14px 40px -18px rgba(51, 37, 74, 0.45);
+    transform: translateY(140%);
+    transition: transform 0.35s ease;
+  }
+  .sticky-cta.is-visible { transform: none; }
+  :global(.menu-open) .sticky-cta { visibility: hidden; }
+  .sticky-cta .btn { flex: 1; min-height: 48px; }
+  .sticky-whatsapp {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--lavender);
+    color: var(--purple);
+    flex-shrink: 0;
+  }
+  @media (min-width: 1024px) {
+    .sticky-cta { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sticky-cta { transition: none; }
+  }
+</style>
+
+<script>
+  // Show the mobile booking bar once the hero CTA is out of view
+  const bar = document.querySelector<HTMLElement>('[data-sticky-cta]');
+  if (bar) {
+    let contactInView = false;
+    const update = () => {
+      const visible = window.scrollY > 480 && !contactInView;
+      bar.classList.toggle('is-visible', visible);
+      bar.inert = !visible; // keep off-screen links out of the tab order
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+
+    const contact = document.querySelector('[data-hides-sticky-cta]');
+    if (contact && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        contactInView = entry.isIntersecting;
+        update();
+      }).observe(contact);
+    }
+  }
+</script>

@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+---
+
+<BaseLayout title="Página no encontrada" description="La página que buscas no existe o ha cambiado de dirección." noindex>
+  <PageHero eyebrow="Error 404" title="Esta página <em>no existe</em>" intro="Puede que el enlace haya cambiado. Te dejo algunos caminos para seguir.">
+    <p class="links">
+      <a href="/" class="btn btn-primary">Ir al inicio</a>
+      <a href="/especialidades" class="btn btn-outline">Especialidades</a>
+      <a href="/contacto" class="btn btn-outline">Contacto</a>
+    </p>
+  </PageHero>
+</BaseLayout>
+
+<style>
+  .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+</style>

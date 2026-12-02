@@ -1,0 +1,116 @@
+---
+import Icon from './Icon.astro';
+import Value from './Value.astro';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { site, telHref, whatsappHref, externalHref, fullAddress } from '../lib/site';
+
+const phone = telHref(site.contact.phone);
+const whatsapp = whatsappHref(site.contact.whatsapp);
+const doctoralia = externalHref(site.contact.doctoraliaUrl);
+const maps = externalHref(site.location.mapsUrl);
+---
+
+<div class="details">
+  {
+    whatsapp ? (
+      <a class="whatsapp" href={whatsapp} target="_blank" rel="noopener">
+        <span class="whatsapp-icon"><WhatsAppIcon size={26} /></span>
+        <span>
+          <strong>Escríbeme por WhatsApp</strong>
+          <small>La forma más rápida de contactar</small>
+        </span>
+        <Icon name="arrow-up-right" />
+      </a>
+    ) : (
+      <div class="whatsapp" aria-disabled="true">
+        <span class="whatsapp-icon"><WhatsAppIcon size={26} /></span>
+        <span>
+          <strong>Escríbeme por WhatsApp</strong>
+          <small><Value value={site.contact.whatsapp} /></small>
+        </span>
+      </div>
+    )
+  }
+
+  <ul class="card details-list">
+    <li>
+      <Icon name="phone" />
+      <div>
+        <span class="details-label">Teléfono</span>
+        {phone ? <a href={phone}>{site.contact.phone}</a> : <Value value={site.contact.phone} />}
+      </div>
+    </li>
+    <li>
+      <Icon name="mail" />
+      <div>
+        <span class="details-label">Email</span>
+        {site.contact.email.includes('[PENDIENTE') ? <Value value={site.contact.email} /> : <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>}
+      </div>
+    </li>
+    <li>
+      <Icon name="calendar-check" />
+      <div>
+        <span class="details-label">Cita en Doctoralia</span>
+        {doctoralia ? <a href={doctoralia} target="_blank" rel="noopener">Ver mi perfil y disponibilidad</a> : <Value value={site.contact.doctoraliaUrl} />}
+      </div>
+    </li>
+    <li>
+      <Icon name="map-pin" />
+      <div>
+        <span class="details-label">Consulta en {site.location.city}</span>
+        <address><Value value={fullAddress()} /><br />{site.location.centerName}</address>
+        {maps ? <a href={maps} target="_blank" rel="noopener">Cómo llegar</a> : <Value value={site.location.mapsUrl} />}
+      </div>
+    </li>
+    <li>
+      <Icon name="clock" />
+      <div>
+        <span class="details-label">Horario</span>
+        <Value value={site.location.openingHours} />
+      </div>
+    </li>
+  </ul>
+</div>
+
+<style>
+  .details { display: grid; gap: 16px; }
+  .whatsapp {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    border-radius: var(--radius);
+    background: #eaf7ef;
+    border: 1px solid #b9e3c8;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .whatsapp > span:nth-child(2) { flex: 1; display: grid; }
+  .whatsapp strong { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 600; }
+  .whatsapp small { color: var(--ink-body); font-size: 0.88rem; }
+  .whatsapp-icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: #25d366; /* WhatsApp brand green */
+    color: #fff;
+    flex-shrink: 0;
+  }
+  a.whatsapp:hover { background: #dff2e6; color: var(--ink); }
+  .details-list { list-style: none; margin: 0; padding: 8px 24px; }
+  .details-list li { display: flex; gap: 14px; padding: 16px 0; }
+  .details-list li + li { border-top: 1px solid var(--border); }
+  .details-list li > :global(svg) { color: var(--purple); margin-top: 4px; flex-shrink: 0; }
+  .details-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  address { font-style: normal; color: var(--ink); }
+  .details-list a { font-weight: 700; }
+</style>

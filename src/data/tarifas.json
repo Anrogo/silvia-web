@@ -1,0 +1,18 @@
+{
+  "pricing": {
+    "individual": {
+      "price": "60 €",
+      "duration": "[PENDIENTE: duración] min"
+    },
+    "couple": {
+      "price": "75 €",
+      "duration": "[PENDIENTE: duración] min"
+    },
+    "bundle": {
+      "sessions": "[PENDIENTE: nº sesiones]",
+      "price": "[PENDIENTE: precio]",
+      "note": "[PENDIENTE: condiciones del bono (validez, modalidad)]"
+    },
+    "online": "Por videollamada segura, en cualquier lugar de España."
+  }
+}

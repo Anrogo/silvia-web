@@ -1,0 +1,122 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import Value from './Value.astro';
+import { site, fullNav, telHref, whatsappHref, externalHref } from '../lib/site';
+import { getCollection } from 'astro:content';
+
+const specialties = (await getCollection('specialties')).sort((a, b) => a.data.order - b.data.order);
+const year = new Date().getFullYear();
+const phone = telHref(site.contact.phone);
+const whatsapp = whatsappHref(site.contact.whatsapp);
+const doctoralia = externalHref(site.contact.doctoraliaUrl);
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <Logo compact />
+      <p class="footer-credential">
+        {site.brand.jobTitle} · Nº colegiada <Value value={site.brand.collegiateNumber} />
+      </p>
+      <p class="footer-meta">
+        <span><Icon name="map-pin" size={16} /> Consulta en {site.location.city}</span>
+        <span><Icon name="laptop" size={16} /> Online · Toda España</span>
+      </p>
+    </div>
+
+    <nav aria-label="Secciones">
+      <p class="footer-title">La web</p>
+      <ul>
+        {fullNav.filter((item) => item.href !== '/').map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        <li><a href="/terapia-online">Terapia online</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Especialidades">
+      <p class="footer-title">Especialidades</p>
+      <ul>
+        {specialties.map((s) => <li><a href={`/especialidades/${s.id}`}>{s.data.title}</a></li>)}
+      </ul>
+    </nav>
+
+    <div>
+      <p class="footer-title">Contacto</p>
+      <ul class="footer-contact">
+        <li>
+          <Icon name="phone" size={16} />
+          {phone ? <a href={phone}>{site.contact.phone}</a> : <Value value={site.contact.phone} />}
+        </li>
+        <li>
+          <Icon name="message-circle" size={16} />
+          {whatsapp ? <a href={whatsapp} target="_blank" rel="noopener">WhatsApp</a> : <Value value={site.contact.whatsapp} />}
+        </li>
+        <li>
+          <Icon name="calendar-check" size={16} />
+          {doctoralia ? <a href={doctoralia} target="_blank" rel="noopener">Doctoralia</a> : <Value value={site.contact.doctoraliaUrl} />}
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>© {year} {site.brand.name} · {site.brand.tagline}</p>
+    <ul>
+      <li><a href="/aviso-legal">Aviso legal</a></li>
+      <li><a href="/politica-de-privacidad">Política de privacidad</a></li>
+      <li><a href="/politica-de-cookies">Política de cookies</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 64px 0 24px;
+    font-size: 0.95rem;
+  }
+  .footer-grid { display: grid; gap: 40px; }
+  .footer-credential { margin: 18px 0 10px; color: var(--ink-muted); font-size: 0.85rem; letter-spacing: 0.06em; }
+  .footer-meta { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--ink-body); font-size: 0.9rem; }
+  .footer-meta span, .footer-contact li { display: inline-flex; align-items: center; gap: 8px; }
+  .footer-meta :global(svg), .footer-contact :global(svg) { color: var(--purple); }
+  .footer-title {
+    margin: 0 0 14px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+  }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { margin-bottom: 8px; }
+  a { color: var(--ink-body); text-decoration: none; }
+  a:hover { color: var(--purple); text-decoration: underline; }
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    color: var(--ink-muted);
+    font-size: 0.85rem;
+  }
+  .footer-bottom p { margin: 0; }
+  .footer-bottom ul { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .footer-bottom li { margin: 0; }
+  .footer-bottom a { color: var(--ink-muted); }
+
+  /* Leave room for the mobile booking bar */
+  @media (max-width: 1023px) {
+    .site-footer { padding-bottom: 100px; }
+  }
+  @media (min-width: 720px) {
+    .footer-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 1024px) {
+    .footer-grid { grid-template-columns: 1.4fr 1fr 1.2fr 1fr; }
+  }
+</style>
