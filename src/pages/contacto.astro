@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactDetails from '../components/ContactDetails.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { breadcrumbSchema } from '../lib/schema';
+
+const crumbs = [{ href: '/contacto', label: 'Contacto' }];
+---
+
+<BaseLayout
+  title="Pedir cita · Psicóloga en Granada y online"
+  description="Pide tu primera cita con Silvia Ferrer, psicóloga sanitaria en Granada y online, por WhatsApp, teléfono, Doctoralia o formulario de contacto."
+  schema={breadcrumbSchema(Astro.site!, crumbs)}
+  hideStickyCta
+>
+  <PageHero
+    eyebrow="Contacto"
+    title="Empecemos por <em>una conversación</em>"
+    intro="Si sientes que es el momento de pedir ayuda, estaré encantada de escucharte y resolver tus dudas sin compromiso."
+    crumbs={crumbs}
+  />
+  <section class="section-tight">
+    <div class="container layout">
+      <ContactDetails />
+      <ContactForm />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .layout { display: grid; gap: 32px; align-items: start; }
+  @media (min-width: 1024px) {
+    .layout { grid-template-columns: 5fr 7fr; gap: 48px; }
+  }
+</style>

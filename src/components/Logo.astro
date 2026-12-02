@@ -1,0 +1,51 @@
+---
+import { site } from '../lib/site';
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+
+<a href="/" class:list={['logo', { compact }]} aria-label={`${site.brand.name}, ${site.brand.tagline}. Ir al inicio`}>
+  <svg class="logo-mark" viewBox="0 0 64 34" fill="none" aria-hidden="true">
+    <path d="M2 29C13 29 20 8 33 8C45 8 51 25 62 27" stroke="#b69acd" stroke-width="2" stroke-linecap="round" />
+    <path d="M10 32C20 27 25 17 35 17C44 17 49 27 57 31" stroke="#c6a98a" stroke-width="1.3" stroke-linecap="round" />
+  </svg>
+  <span class="logo-divider" aria-hidden="true"></span>
+  <span class="logo-text">
+    <span class="logo-name">{site.brand.name}</span>
+    <span class="logo-tagline">{site.brand.tagline}</span>
+  </span>
+</a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: var(--ink);
+    flex-shrink: 0;
+  }
+  .logo-mark { width: 56px; height: auto; transition: transform 0.3s ease; }
+  .logo:hover .logo-mark { transform: translateY(-1px) scale(1.04); }
+  .logo-divider { width: 1px; align-self: stretch; background: var(--champagne); opacity: 0.7; }
+  .logo-text { display: grid; line-height: 1; }
+  .logo-name { font-family: var(--font-serif); font-size: 1.75rem; font-weight: 500; color: var(--ink); }
+  .logo-tagline {
+    margin-top: 6px;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .compact .logo-mark { width: 44px; }
+  .compact .logo-name { font-size: 1.45rem; }
+  @media (max-width: 380px) {
+    .logo { gap: 10px; }
+    .logo-mark { width: 40px; }
+    .logo-name { font-size: 1.4rem; }
+    .logo-tagline { font-size: 0.58rem; letter-spacing: 0.2em; }
+  }
+</style>

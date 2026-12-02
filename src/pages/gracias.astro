@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../lib/site';
+---
+
+<BaseLayout title="Mensaje enviado" description="Gracias por escribir. Te responderé lo antes posible." noindex>
+  <PageHero eyebrow="Mensaje enviado" title="Gracias por <em>escribirme</em>" intro={site.contact.responseTime}>
+    <p class="back"><a href="/" class="btn btn-outline">Volver al inicio</a></p>
+  </PageHero>
+</BaseLayout>
+
+<style>
+  .back { margin-top: 28px; }
+</style>

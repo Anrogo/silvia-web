@@ -1,0 +1,129 @@
+---
+import Icon from './Icon.astro';
+import Value from './Value.astro';
+import { site } from '../lib/site';
+
+interface Props {
+  contactHref?: string;
+  headingTag?: 'h2' | 'h3';
+}
+// The home page has the form inline, so its buttons scroll there instead of leaving the page
+const { contactHref = '/contacto', headingTag: Heading = 'h3' } = Astro.props;
+
+const { individual, couple, bundle } = site.pricing;
+
+const plans = [
+  {
+    tag: 'Sesión individual',
+    icon: 'user',
+    title: 'Terapia individual',
+    text: 'Un espacio confidencial dedicado a ti y a tu bienestar emocional.',
+    price: individual.price,
+    unit: `/ sesión · ${individual.duration}`,
+    features: ['Presencial en Granada u online', 'Pautas y recursos entre sesiones', 'Sin permanencia'],
+    featured: false,
+  },
+  {
+    tag: `Bono de ${bundle.sessions} sesiones`,
+    icon: 'sparkles',
+    title: 'Bono de sesiones',
+    text: 'Para dar continuidad a tu proceso terapéutico con una tarifa reducida.',
+    price: bundle.price,
+    unit: `/ ${bundle.sessions} sesiones`,
+    features: [bundle.note, 'Combinable presencial y online'],
+    featured: true,
+  },
+  {
+    tag: 'Sesión conjunta',
+    icon: 'heart-handshake',
+    title: 'Terapia de pareja',
+    text: 'Un espacio neutral para mejorar la comunicación y cuidar el vínculo.',
+    price: couple.price,
+    unit: `/ sesión · ${couple.duration}`,
+    features: ['Presencial en Granada u online', 'Sesiones conjuntas e individuales', 'Herramientas prácticas de diálogo'],
+    featured: false,
+  },
+];
+---
+
+<div class="pricing grid grid-3">
+  {
+    plans.map((plan) => (
+      <article class:list={['plan card', { featured: plan.featured }]}>
+        {plan.featured && <span class="plan-ribbon">Continuidad</span>}
+        <div class="plan-top">
+          <span class="plan-tag"><Value value={plan.tag} /></span>
+          <Icon name={plan.icon} size={22} />
+        </div>
+        <Heading class="plan-title">{plan.title}</Heading>
+        <p class="plan-text">{plan.text}</p>
+        <p class="plan-price">
+          <span class="amount"><Value value={plan.price} /></span>
+          <span class="unit"><Value value={plan.unit} /></span>
+        </p>
+        <ul>
+          {plan.features.map((feature) => (
+            <li>
+              <Icon name="check" size={18} />
+              <span><Value value={feature} /></span>
+            </li>
+          ))}
+        </ul>
+        <a href={contactHref} class:list={['btn btn-block', plan.featured ? 'btn-primary' : 'btn-outline']}>
+          Solicitar información
+        </a>
+      </article>
+    ))
+  }
+</div>
+
+<style>
+  .plan {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 32px 28px 28px;
+  }
+  .plan.featured { border: 1.5px solid var(--champagne); box-shadow: var(--shadow-soft); }
+  .plan-ribbon {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 5px 16px;
+    border-radius: 999px;
+    background: var(--gold-ink);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .plan-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--gold-ink); }
+  .plan-tag {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--purple);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .plan-title { margin: 20px 0 8px; font-size: 1.9rem; }
+  .plan-text { color: var(--ink-muted); font-size: 0.95rem; }
+  .plan-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .amount { font-family: var(--font-serif); font-size: 3rem; font-weight: 600; color: var(--ink); line-height: 1; }
+  .unit { color: var(--ink-muted); font-size: 0.92rem; }
+  ul { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 10px; flex: 1; }
+  li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.97rem; }
+  li :global(svg) { color: var(--purple); margin-top: 4px; flex-shrink: 0; }
+</style>

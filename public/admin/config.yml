@@ -1,0 +1,402 @@
+# Sveltia CMS: panel de edición en /admin (formato compatible con Decap CMS)
+# En producción guarda los cambios en el repositorio de GitHub y Netlify vuelve a publicar la web sola.
+# En local: Chrome o Edge → /admin/index.html → «Trabajar con repositorio local» → carpeta del proyecto.
+# Orden del menú: primero lo que se cambia a menudo; lo técnico queda al final, en «Ajustes avanzados».
+# Guía para Silvia: /admin/guia.html
+backend:
+  name: github
+  repo: PENDIENTE-usuario/PENDIENTE-repositorio # TODO: repositorio de GitHub real
+  branch: main
+  commit_messages:
+    create: 'content: create {{collection}} "{{slug}}"'
+    update: 'content: update {{collection}} "{{slug}}"'
+    delete: 'content: delete {{collection}} "{{slug}}"'
+    uploadMedia: 'content: upload "{{path}}"'
+    deleteMedia: 'content: delete "{{path}}"'
+
+# Name shown in the browser tab ("Página – Panel de Silvia Ferrer") and on the sign-in screen
+app_title: Panel de Silvia Ferrer
+site_url: https://www.silviaferrerpsicologa.es
+display_url: https://www.silviaferrerpsicologa.es
+logo:
+  src: /favicon.svg
+
+media_folder: src/assets/images
+public_folder: /src/assets/images
+
+collections:
+  # ───────────── Lo que se cambia a menudo ─────────────
+  - name: opiniones
+    label: Opiniones
+    icon: reviews
+    description: 'Añade aquí las opiniones nuevas de Doctoralia y Google. [Ver guía](/admin/guia.html#opinion)'
+    editor: { preview: false }
+    files:
+      - name: opiniones
+        label: Opiniones de pacientes
+        file: src/content/opiniones.json
+        fields:
+          - label: Opiniones
+            name: items
+            widget: list
+            label_singular: opinión
+            add_to_top: true
+            summary: '{{fields.author}} · {{fields.source}}'
+            hint: Pulsa «Añadir opinión» y copia el texto tal cual aparece en Doctoralia o Google. Las de arriba se muestran primero.
+            fields:
+              - label: Autor
+                name: author
+                widget: string
+                hint: 'Solo iniciales o el nombre tal como aparece en la plataforma. Ej.: «M. G.» o «Laura P.»'
+              - label: ¿De dónde es la opinión?
+                name: source
+                widget: select
+                default: doctoralia
+                options:
+                  - { label: Doctoralia, value: doctoralia }
+                  - { label: Google (ficha de Alborán Psicólogos), value: google }
+              - label: Texto de la opinión
+                name: text
+                widget: text
+                hint: 'Cópialo literalmente, sin corregir ni recortar. Ej.: «Silvia me ha ayudado muchísimo con la ansiedad. Muy cercana y profesional.»'
+              - label: Enlace a esta opinión
+                name: url
+                widget: string
+                required: false
+                hint: 'Opcional. Al pulsar la opinión en la web se abre este enlace. En Google Maps: abre la reseña → «Compartir» → copiar enlace. Si lo dejas vacío, lleva a todas tus opiniones de Doctoralia o de Google.'
+              - label: Fecha
+                name: date
+                widget: string
+                required: false
+                hint: 'Opcional. Ej.: «Marzo 2026»'
+              - label: Es un ejemplo
+                name: placeholder
+                widget: boolean
+                default: false
+                hint: Solo para las opiniones de prueba que venían con la web. En las opiniones reales déjalo desactivado.
+      - name: doctoralia
+        label: Nota media en Doctoralia
+        file: src/data/doctoralia.json
+        fields:
+          - label: Doctoralia
+            name: doctoralia
+            widget: object
+            collapsed: false
+            hint: Actualízalo de vez en cuando con los datos de tu perfil de Doctoralia.
+            fields:
+              - { label: Número de opiniones, name: reviewCount, widget: string, hint: 'Ej.: 47' }
+              - { label: Valoración media, name: rating, widget: string, hint: 'Ej.: 5/5' }
+
+  - name: faq
+    label: Preguntas frecuentes
+    icon: help
+    description: 'Las preguntas y respuestas de la página «Preguntas frecuentes». [Ver guía](/admin/guia.html#faq)'
+    editor: { preview: false }
+    files:
+      - name: faq
+        label: Preguntas frecuentes
+        file: src/content/faq.json
+        fields:
+          - label: Preguntas
+            name: items
+            widget: list
+            label_singular: pregunta
+            summary: '{{fields.question}}'
+            hint: Se muestran en este mismo orden. Arrastra una pregunta para moverla.
+            fields:
+              - { label: Pregunta, name: question, widget: string, hint: 'Ej.: ¿Cuánto dura cada sesión?' }
+              - label: Respuesta
+                name: answer
+                widget: text
+                hint: 'Breve y clara, en 2-4 frases. Ej.: «Cada sesión dura unos 50 minutos. La primera puede alargarse un poco para conocernos.»'
+              - label: Mostrar también en la portada
+                name: home
+                widget: boolean
+                default: false
+                hint: Actívalo solo en 3 o 4 preguntas, las más importantes.
+
+  - name: fotos
+    label: Fotos
+    icon: photo_library
+    description: 'Las fotografías principales de la web. Al subir una foto, la web la optimiza sola. [Ver guía](/admin/guia.html#foto)'
+    editor: { preview: false }
+    files:
+      - name: fotos
+        label: Fotos de la web
+        file: src/data/fotos.json
+        fields:
+          - label: Fotos
+            name: images
+            widget: object
+            collapsed: false
+            hint: Usa fotos en JPG de buena calidad (al menos 1200 píxeles de ancho). Si dejas una foto vacía, la web muestra un recuadro provisional.
+            fields:
+              - label: Foto de portada
+                name: hero
+                widget: image
+                required: false
+                hint: 'La grande del principio de la web, con forma de arco. Mejor vertical. Ej.: tú en la consulta o un detalle del despacho.'
+              - label: Retrato
+                name: portrait
+                widget: image
+                required: false
+                hint: Aparece en «Sobre mí» y en la portada. Una foto tuya, mirando a cámara y con luz natural.
+              - label: Foto de la consulta
+                name: office
+                widget: image
+                required: false
+                hint: El espacio donde atiendes en Granada.
+
+  - name: contacto
+    label: Contacto y horario
+    icon: call
+    description: 'Teléfono, WhatsApp, email, dirección y horario. Se actualiza en todas las páginas. [Ver guía](/admin/guia.html#contacto)'
+    editor: { preview: false }
+    files:
+      - name: contacto
+        label: Contacto y horario
+        file: src/data/contacto.json
+        fields:
+          - label: Formas de contacto
+            name: contact
+            widget: object
+            collapsed: false
+            fields:
+              - { label: Teléfono, name: phone, widget: string, hint: 'Tal como quieres que se vea. Ej.: 600 123 456' }
+              - { label: WhatsApp, name: whatsapp, widget: string, hint: 'El número de WhatsApp. Ej.: 600 123 456' }
+              - { label: Email, name: email, widget: string, hint: 'Ej.: consulta@silviaferrerpsicologa.es' }
+              - label: Texto bajo el formulario
+                name: responseTime
+                widget: string
+                hint: 'Ej.: Te responderé personalmente en un plazo de 24-48 horas laborables.'
+              - label: Mensaje que se escribe solo al abrir WhatsApp
+                name: whatsappMessage
+                widget: string
+                hint: 'Ej.: Hola Silvia, me gustaría pedir información para una primera cita.'
+              - label: Enlace a tu perfil de Doctoralia
+                name: doctoraliaUrl
+                widget: string
+                hint: Abre tu perfil en Doctoralia, copia la dirección del navegador y pégala aquí. Empieza por https://
+              - label: Enlace a las opiniones de Google
+                name: googleReviewsUrl
+                widget: string
+                hint: Busca «Alborán Psicólogos» en Google Maps, pulsa «Compartir», copia el enlace y pégalo aquí.
+          - label: Dirección y horario
+            name: location
+            widget: object
+            collapsed: false
+            fields:
+              - { label: Nombre del centro, name: centerName, widget: string, hint: 'Ej.: Alborán Psicólogos' }
+              - { label: Calle y número, name: street, widget: string, hint: 'Ej.: Calle Recogidas 12, 2.º B' }
+              - { label: Código postal, name: postalCode, widget: string, hint: 'Ej.: 18005' }
+              - { label: Ciudad, name: city, widget: string }
+              - { label: Comunidad, name: region, widget: string }
+              - label: Enlace «Cómo llegar» (Google Maps)
+                name: mapsUrl
+                widget: string
+                hint: En Google Maps, busca el centro, pulsa «Compartir» y pega aquí el enlace.
+              - label: Horario
+                name: openingHours
+                widget: string
+                hint: 'Ej.: Lunes a viernes, de 10:00 a 14:00 y de 16:00 a 20:30'
+
+  - name: tarifas
+    label: Tarifas
+    icon: euro
+    description: 'Precios y duración de las sesiones. [Ver guía](/admin/guia.html#precio)'
+    editor: { preview: false }
+    files:
+      - name: tarifas
+        label: Tarifas
+        file: src/data/tarifas.json
+        fields:
+          - label: Tarifas
+            name: pricing
+            widget: object
+            collapsed: false
+            hint: Escribe los precios con el símbolo del euro, por ejemplo «60 €».
+            fields:
+              - label: Terapia individual
+                name: individual
+                widget: object
+                collapsed: false
+                fields:
+                  - { label: Precio, name: price, widget: string, hint: 'Ej.: 60 €' }
+                  - { label: Duración, name: duration, widget: string, hint: 'Ej.: 50 min' }
+              - label: Terapia de pareja
+                name: couple
+                widget: object
+                collapsed: false
+                fields:
+                  - { label: Precio, name: price, widget: string, hint: 'Ej.: 75 €' }
+                  - { label: Duración, name: duration, widget: string, hint: 'Ej.: 60 min' }
+              - label: Bono de sesiones
+                name: bundle
+                widget: object
+                collapsed: false
+                fields:
+                  - { label: Número de sesiones, name: sessions, widget: string, hint: 'Ej.: 4' }
+                  - { label: Precio del bono, name: price, widget: string, hint: 'Ej.: 220 €' }
+                  - { label: Condiciones, name: note, widget: string, hint: 'Ej.: Válido durante 3 meses, presencial u online.' }
+              - label: Texto sobre la terapia online
+                name: online
+                widget: string
+                hint: 'Ej.: Por videollamada segura, en cualquier lugar de España.'
+
+  - name: textos
+    label: Textos de las páginas
+    icon: edit_note
+    description: 'Los textos de la portada, «Sobre mí» y «Cómo trabajo». [Ver guía](/admin/guia.html#textos)'
+    editor: { preview: false }
+    files:
+      - name: portada
+        label: Portada (página de inicio)
+        file: src/data/portada.json
+        fields:
+          - label: Página de inicio
+            name: home
+            widget: object
+            collapsed: false
+            fields:
+              - label: Cabecera (lo primero que se ve)
+                name: hero
+                widget: object
+                collapsed: false
+                fields:
+                  - { label: Texto pequeño de encima, name: eyebrow, widget: string, hint: 'Ej.: Psicóloga General Sanitaria · Granada' }
+                  - { label: Título, name: title, widget: string, hint: 'Ej.: Un espacio para comprenderte y' }
+                  - { label: Final del título (en cursiva y color), name: highlight, widget: string, hint: 'Se añade al final del título. Ej.: avanzar.' }
+                  - { label: Texto de presentación, name: lead, widget: text, hint: 'Una o dos frases.' }
+              - label: Bloque «Sobre mí» de la portada
+                name: about
+                widget: object
+                collapsed: false
+                fields:
+                  - { label: Título, name: title, widget: string, hint: 'Ej.: Acompañamiento cercano, ético y' }
+                  - { label: Final del título (en cursiva y color), name: highlight, widget: string, hint: 'Ej.: adaptado a ti' }
+                  - label: Texto
+                    name: text
+                    widget: text
+                    hint: 'Deja una línea en blanco para separar párrafos. Para poner algo en negrita, escríbelo entre dos asteriscos: `**así**`'
+              - &seo_field
+                label: Avanzado · Cómo aparece en Google
+                name: seo
+                widget: object
+                collapsed: true
+                hint: Opcional. Solo cámbialo si sabes lo que haces; ya viene preparado para aparecer bien en Google.
+                fields:
+                  - { label: Título en Google, name: title, widget: string, hint: 'Unos 60 caracteres. Incluye «Granada» u «online».' }
+                  - { label: Descripción en Google, name: description, widget: text, hint: 'Entre 120 y 160 caracteres.' }
+      - name: sobre-mi
+        label: Sobre mí
+        file: src/content/paginas/sobre-mi.md
+        fields: &page_fields
+          - { label: Título de la página, name: title, widget: string }
+          - label: Texto
+            name: body
+            widget: markdown
+            hint: Selecciona texto y pulsa **B** para negrita. Para subtítulos y listas, usa el menú **¶** de la barra.
+          - *seo_field
+      - { name: como-trabajo, label: Cómo trabajo, file: src/content/paginas/como-trabajo.md, fields: *page_fields }
+
+  - name: especialidades
+    label: Especialidades
+    icon: psychology
+    description: 'Las áreas en las que trabajas. Cada una tiene su propia página. [Ver guía](/admin/guia.html#textos)'
+    folder: src/content/especialidades
+    create: true
+    slug: '{{slug}}'
+    editor: { preview: false }
+    sortable_fields:
+      fields: [order, title]
+      default: { field: order, direction: ascending }
+    summary: '{{order}}. {{title}}'
+    fields:
+      - { label: Nombre, name: title, widget: string, hint: 'Ej.: Ansiedad y estrés' }
+      - { label: Resumen para la tarjeta, name: short, widget: string, hint: 'Una frase corta. Ej.: Gestiona la preocupación y la sensación de desbordamiento.' }
+      - label: Texto de la página
+        name: body
+        widget: markdown
+        hint: Selecciona texto y pulsa **B** para negrita. Para subtítulos y listas, usa el menú **¶** de la barra.
+      - { label: Posición en la lista, name: order, widget: number, value_type: int, hint: '1 = la primera.' }
+      - label: Icono
+        name: icon
+        widget: select
+        hint: El dibujo de la tarjeta.
+        options:
+          - { label: Cerebro, value: brain }
+          - { label: Brote, value: sprout }
+          - { label: Sol y nube, value: cloud-sun }
+          - { label: Pluma, value: feather }
+          - { label: Corazón, value: heart }
+          - { label: Bocadillo con corazón, value: message-circle-heart }
+          - { label: Manos y corazón, value: heart-handshake }
+          - { label: Batería, value: battery-charging }
+          - { label: Luna, value: moon }
+          - { label: Hoja, value: leaf }
+          - { label: Personas, value: users }
+          - { label: Sonrisa, value: smile }
+          - { label: Sol, value: sun }
+      - *seo_field
+
+  - name: blog
+    label: Artículos del blog
+    icon: article
+    description: 'Mientras «Borrador» esté activado, el artículo no se publica. [Ver guía](/admin/guia.html#blog)'
+    folder: src/content/blog
+    create: true
+    slug: '{{slug}}'
+    editor: { preview: false }
+    sortable_fields:
+      fields: [date, title]
+      default: { field: date, direction: descending }
+    summary: '{{title}} ({{date}})'
+    fields:
+      - { label: Título, name: title, widget: string, hint: 'Ej.: Qué esperar de la primera sesión de terapia' }
+      - { label: Resumen, name: description, widget: text, hint: 'Dos frases. Sale en la lista de artículos y en Google.' }
+      - { label: Fecha, name: date, widget: datetime, format: 'YYYY-MM-DD', date_format: 'DD/MM/YYYY', time_format: false }
+      - { label: Categoría, name: category, widget: string, hint: 'Ej.: Ansiedad, Pareja, Bienestar' }
+      - { label: Texto del artículo, name: body, widget: markdown, hint: 'Separa las partes con subtítulos: menú **¶** → «Encabezado 2».' }
+      - { label: Borrador (no se publica todavía), name: draft, widget: boolean, default: true, hint: 'Desactívalo cuando quieras publicarlo.' }
+
+  # ───────────── Ajustes avanzados: se tocan muy poco ─────────────
+  - divider: true
+
+  - name: avanzado
+    label: Ajustes avanzados
+    icon: settings
+    description: 'Datos profesionales, textos legales y estadísticas. Se tocan muy poco. [Ver guía](/admin/guia.html#avanzado)'
+    editor: { preview: false }
+    files:
+      - name: identidad
+        label: Datos profesionales
+        file: src/data/identidad.json
+        fields:
+          - label: Datos profesionales
+            name: brand
+            widget: object
+            collapsed: false
+            fields:
+              - { label: Nombre corto (logo), name: name, widget: string, hint: 'Ej.: Silvia Ferrer' }
+              - { label: Nombre completo (textos legales), name: fullName, widget: string, hint: 'Nombre y apellidos' }
+              - { label: Subtítulo del logo, name: tagline, widget: string, hint: 'Ej.: Psicología Sanitaria' }
+              - { label: Profesión, name: jobTitle, widget: string, hint: 'Ej.: Psicóloga General Sanitaria' }
+              - { label: Nº de colegiada, name: collegiateNumber, widget: string, hint: 'Ej.: AO12345' }
+              - { label: Colegio profesional, name: college, widget: string }
+              - { label: NIF (para el aviso legal), name: taxId, widget: string }
+          - label: Estadísticas de visitas
+            name: analytics
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Dominio en Plausible, name: plausibleDomain, widget: string, required: false, hint: 'Déjalo vacío si no usas Plausible.' }
+      - name: aviso-legal
+        label: Aviso legal
+        file: src/content/paginas/aviso-legal.md
+        fields: &legal_fields
+          - { label: Título de la página, name: title, widget: string }
+          - { label: Última actualización, name: updated, widget: string, required: false, hint: 'Ej.: 1 de diciembre de 2026' }
+          - { label: Texto, name: body, widget: markdown }
+          - *seo_field
+      - { name: politica-de-privacidad, label: Política de privacidad, file: src/content/paginas/politica-de-privacidad.md, fields: *legal_fields }
+      - { name: politica-de-cookies, label: Política de cookies, file: src/content/paginas/politica-de-cookies.md, fields: *legal_fields }

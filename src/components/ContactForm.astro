@@ -1,0 +1,153 @@
+---
+// Netlify Forms picks this form up at deploy time (data-netlify) and stores submissions in the dashboard
+import Icon from './Icon.astro';
+import { site } from '../lib/site';
+
+interface Props {
+  titleTag?: 'h2' | 'h3';
+}
+// On the home page the form sits under the section's own h2
+const { titleTag: Title = 'h2' } = Astro.props;
+---
+
+<form
+  class="contact-form card"
+  name="contacto"
+  method="POST"
+  action="/gracias"
+  data-netlify="true"
+  netlify-honeypot="empresa"
+  novalidate
+  data-contact-form
+>
+  <input type="hidden" name="form-name" value="contacto" />
+  <p class="honeypot" aria-hidden="true">
+    <label>No rellenes este campo <input type="text" name="empresa" tabindex="-1" autocomplete="off" /></label>
+  </p>
+
+  <Title class="form-title">Solicitar información o primera cita</Title>
+  <p class="form-intro">{site.contact.responseTime}</p>
+
+  <div class="form-grid">
+    <div class="field">
+      <label for="cf-name">Nombre <span aria-hidden="true">*</span></label>
+      <input id="cf-name" name="nombre" type="text" autocomplete="name" required minlength="2" aria-describedby="cf-name-error" />
+      <p id="cf-name-error" class="field-error" hidden>Indica tu nombre.</p>
+    </div>
+    <div class="field">
+      <label for="cf-phone">Teléfono <span aria-hidden="true">*</span></label>
+      <input id="cf-phone" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required pattern="[0-9+\s]{9,}" aria-describedby="cf-phone-error" />
+      <p id="cf-phone-error" class="field-error" hidden>Introduce un teléfono válido.</p>
+    </div>
+    <div class="field">
+      <label for="cf-email">Email <span aria-hidden="true">*</span></label>
+      <input id="cf-email" name="email" type="email" autocomplete="email" required aria-describedby="cf-email-error" />
+      <p id="cf-email-error" class="field-error" hidden>Introduce un email válido.</p>
+    </div>
+    <div class="field">
+      <label for="cf-modality">Modalidad</label>
+      <select id="cf-modality" name="modalidad">
+        <option>Presencial en Granada</option>
+        <option>Online</option>
+        <option>Aún no lo sé</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="cf-service">Servicio</label>
+      <select id="cf-service" name="servicio">
+        <option>Terapia individual</option>
+        <option>Terapia de pareja</option>
+        <option>Bono de sesiones</option>
+        <option>Solo quiero información</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="cf-contact">¿Cómo prefieres que te contacte?</label>
+      <select id="cf-contact" name="preferencia">
+        <option>Llamada</option>
+        <option>WhatsApp</option>
+        <option>Email</option>
+      </select>
+    </div>
+    <div class="field field-full">
+      <label for="cf-message">Mensaje <span aria-hidden="true">*</span></label>
+      <textarea id="cf-message" name="mensaje" required minlength="4" aria-describedby="cf-message-hint cf-message-error"></textarea>
+      <p id="cf-message-hint" class="field-hint">
+        Cuéntame tu disponibilidad horaria o cualquier duda. Por tu privacidad, no es necesario que detalles aquí el motivo de consulta: lo hablaremos en persona.
+      </p>
+      <p id="cf-message-error" class="field-error" hidden>Escribe un breve mensaje.</p>
+    </div>
+  </div>
+
+  <div class="field">
+    <label class="checkbox">
+      <input type="checkbox" name="privacidad" value="aceptada" required aria-describedby="cf-privacy-error" />
+      <span>
+        He leído la <a href="/politica-de-privacidad" target="_blank" rel="noopener">política de privacidad<span class="sr-only"> (se abre en una pestaña nueva)</span></a> y consiento el tratamiento de mis datos para gestionar mi consulta. <span aria-hidden="true">*</span>
+      </span>
+    </label>
+    <p id="cf-privacy-error" class="field-error" hidden>Necesitamos tu consentimiento para poder responderte.</p>
+  </div>
+
+  <p class="legal-box">
+    <strong>Información básica sobre protección de datos.</strong>
+    Responsable: {site.brand.fullName.includes('[PENDIENTE') ? 'Silvia Ferrer' : site.brand.fullName}. Finalidad: responder a tu consulta y gestionar tu cita.
+    Legitimación: tu consentimiento. Destinatarios: no se ceden datos a terceros, salvo obligación legal; el proveedor de alojamiento actúa como encargado del tratamiento.
+    Derechos: acceso, rectificación, supresión y otros, como se explica en la <a href="/politica-de-privacidad">política de privacidad</a>.
+  </p>
+
+  <button type="submit" class="btn btn-primary btn-block">
+    <Icon name="send" />
+    <span>Enviar solicitud</span>
+  </button>
+</form>
+
+<style>
+  .contact-form { padding: clamp(24px, 4vw, 40px); display: grid; gap: 20px; }
+  .form-title { font-size: clamp(1.8rem, 3vw, 2.3rem); margin: 0; }
+  .form-intro { margin: -8px 0 0; color: var(--ink-muted); font-size: 0.95rem; }
+  .form-grid { display: grid; gap: 18px; }
+  .honeypot { position: absolute; left: -9999px; }
+  .legal-box {
+    margin: 0;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: var(--ink-body);
+  }
+  @media (min-width: 640px) {
+    .form-grid { grid-template-columns: repeat(2, 1fr); }
+    .field-full { grid-column: 1 / -1; }
+  }
+</style>
+
+<script>
+  // Inline validation; the native submit (and Netlify) only runs when every field is valid
+  document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
+    const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]'));
+
+    const check = (field: HTMLInputElement | HTMLTextAreaElement) => {
+      const valid = field.checkValidity();
+      const errorId = field.getAttribute('aria-describedby')?.split(' ').find((id) => id.endsWith('-error'));
+      const error = errorId ? document.getElementById(errorId) : null;
+      field.setAttribute('aria-invalid', String(!valid));
+      if (error) error.hidden = valid;
+      return valid;
+    };
+
+    fields.forEach((field) =>
+      field.addEventListener('blur', () => field.getAttribute('aria-invalid') !== null && check(field)),
+    );
+
+    form.addEventListener('submit', (event) => {
+      const invalid = fields.filter((field) => !check(field));
+      if (invalid.length) {
+        event.preventDefault();
+        invalid[0].focus();
+      }
+    });
+  });
+</script>

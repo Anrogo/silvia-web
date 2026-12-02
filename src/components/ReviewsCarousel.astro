@@ -1,0 +1,348 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
+import Value from './Value.astro';
+import { site, externalHref } from '../lib/site';
+
+const reviews = await getCollection('reviews');
+const doctoralia = externalHref(site.contact.doctoraliaUrl);
+const google = externalHref(site.contact.googleReviewsUrl);
+
+const sources = {
+  doctoralia: { label: 'Doctoralia', detail: 'Perfil de Silvia Ferrer', href: doctoralia },
+  google: { label: 'Google', detail: `Ficha de ${site.location.centerName}`, href: google },
+} as const;
+---
+
+<div class="reviews">
+  <div class="reviews-summary">
+    <span class="badge-source">
+      <span class="dot dot-doctoralia" aria-hidden="true"></span>
+      <strong>Doctoralia</strong> · <Value value={site.doctoralia.reviewCount} /> opiniones · <Value value={site.doctoralia.rating} />
+      <Icon name="star" size={16} class="star" />
+    </span>
+    <div class="carousel-controls">
+      <button type="button" class="carousel-btn" data-carousel-prev aria-label="Opiniones anteriores">
+        <Icon name="chevron-left" size={20} />
+      </button>
+      <button type="button" class="carousel-btn" data-carousel-next aria-label="Opiniones siguientes">
+        <Icon name="chevron-right" size={20} />
+      </button>
+    </div>
+  </div>
+
+  <!-- Keyboard users move it with the prev/next buttons and the card links -->
+  <ul class="carousel" data-carousel aria-label="Opiniones de pacientes (desliza para ver más)">
+    {
+      reviews.map(({ data }) => {
+        const source = sources[data.source];
+        // A review's own link wins; otherwise it points to all the reviews on that platform
+        const href = externalHref(data.url ?? '') ?? source.href;
+        return (
+          <li class:list={['review', `review-${data.source}`, { 'is-placeholder': data.placeholder, 'has-link': href }]}>
+            <Icon name="quote" size={30} class="review-quote" />
+            <blockquote>
+              <p>
+                <Value value={data.text} />
+              </p>
+            </blockquote>
+            <footer>
+              <span class="review-author">
+                <Value value={data.author} />
+                {data.date && <span class="review-date"> · {data.date}</span>}
+              </span>
+              {href ? (
+                <a class="review-source review-link" href={href} target="_blank" rel="noopener" draggable="false">
+                  <span class:list={['dot', `dot-${data.source}`]} aria-hidden="true" />
+                  Ver en {source.label}
+                  <Icon name="arrow-up-right" size={15} class="review-arrow" />
+                  <span class="sr-only">(se abre en una pestaña nueva)</span>
+                </a>
+              ) : (
+                // Same look as the final link so the design can be reviewed before the URLs exist
+                <span class="review-source review-link is-pending">
+                  <span class:list={['dot', `dot-${data.source}`]} aria-hidden="true" />
+                  Ver en {source.label}
+                  <Icon name="arrow-up-right" size={15} class="review-arrow" />
+                  <span class="pending">[PENDIENTE: enlace]</span>
+                </span>
+              )}
+              {data.source === 'google' && <span class="review-detail">{source.detail}</span>}
+            </footer>
+          </li>
+        );
+      })
+    }
+  </ul>
+
+  <div class="reviews-links">
+    <p class="reviews-note">
+      <Icon name="info" size={16} />
+      Las opiniones de Google proceden de la ficha del centro {site.location.centerName}, donde paso consulta, y mencionan
+      expresamente mi trabajo.
+    </p>
+    <div class="reviews-buttons">
+      {
+        Object.values(sources).map((s) =>
+          s.href ? (
+            <a class="btn btn-outline btn-sm" href={s.href} target="_blank" rel="noopener">
+              Ver todas en {s.label} <Icon name="external-link" size={16} />
+            </a>
+          ) : (
+            <span class="btn btn-outline btn-sm" aria-disabled="true">
+              Ver en {s.label} <span class="pending">[PENDIENTE: enlace]</span>
+            </span>
+          ),
+        )
+      }
+    </div>
+  </div>
+</div>
+
+<style>
+  .reviews-summary {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .badge-source {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--ink);
+  }
+  .badge-source :global(.star) { color: var(--champagne); fill: var(--champagne); }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .dot-doctoralia { background: #00a98f; }
+  .dot-google { background: #4285f4; }
+
+  .carousel-controls { display: flex; gap: 10px; }
+  .carousel-btn {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+  }
+  .carousel-btn:hover:not(:disabled) { background: var(--purple); color: #fff; }
+  .carousel-btn:active:not(:disabled) { transform: scale(0.92); }
+  .carousel-btn:disabled { opacity: 0.35; cursor: default; }
+
+  .carousel {
+    position: relative;
+    list-style: none;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 8px var(--gutter) 24px;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(86%, 340px);
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    touch-action: pan-x pan-y;
+    -webkit-overflow-scrolling: touch;
+  }
+  .carousel::-webkit-scrollbar { display: none; }
+  /* Snap would fight the scripted glide and mouse drag, so it is paused while they run */
+  .carousel:global(.is-gliding),
+  .carousel:global(.is-dragging) { scroll-snap-type: none; }
+  .carousel:global(.is-dragging) { cursor: grabbing; user-select: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .carousel { cursor: grab; }
+  }
+
+  .review {
+    position: relative;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 26px 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+  .review-google { background: linear-gradient(180deg, #fff, #f7f3fa); }
+  .review.is-placeholder { border-style: dashed; }
+  .review :global(.review-quote) { color: var(--mauve); margin-bottom: 8px; }
+  blockquote { margin: 0 0 20px; flex: 1; }
+  blockquote p {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.35rem;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+  footer {
+    display: grid;
+    gap: 4px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 0.88rem;
+  }
+  .review-author { font-weight: 700; color: var(--ink); }
+  .review-date { font-weight: 400; color: var(--ink-muted); }
+  .review-source { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--ink-muted); }
+  .review-detail { color: var(--ink-muted); font-size: 0.82rem; padding-left: 16px; }
+
+  .review-link { width: fit-content; color: var(--purple); font-weight: 700; text-decoration: none; }
+  /* Stretches the link over the whole card so any tap on it opens the review */
+  a.review-link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  .review-link.is-pending { cursor: default; }
+  .review-link :global(.review-arrow) { transition: transform 0.3s ease; }
+  .review-link:focus-visible { outline: none; }
+  .review:has(.review-link:focus-visible) { outline: 2px solid var(--purple); outline-offset: 3px; }
+
+  @media (hover: hover) {
+    .review.has-link:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); border-color: var(--mauve); }
+    .review.has-link:hover :global(.review-arrow) { transform: translate(2px, -2px); }
+    .review.has-link:hover .review-link { text-decoration: underline; text-underline-offset: 3px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .review, .review-link :global(.review-arrow) { transition: none; }
+    .review.has-link:hover { transform: none; }
+  }
+
+  .reviews-links {
+    display: grid;
+    gap: 16px;
+    margin-top: 12px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+  .reviews-note { display: flex; gap: 8px; margin: 0; font-size: 0.9rem; color: var(--ink-muted); }
+  .reviews-note :global(svg) { flex-shrink: 0; margin-top: 4px; color: var(--purple); }
+  .reviews-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  @media (min-width: 1024px) {
+    .carousel { grid-auto-columns: calc((100% - 60px) / 4); margin: 0 -8px; padding-inline: 8px; scroll-padding-inline: 8px; }
+    .reviews-links { grid-template-columns: 1fr auto; align-items: center; }
+  }
+</style>
+
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+  document.querySelectorAll<HTMLElement>('.reviews').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('[data-carousel]');
+    const prev = root.querySelector<HTMLButtonElement>('[data-carousel-prev]');
+    const next = root.querySelector<HTMLButtonElement>('[data-carousel-next]');
+    if (!track || !prev || !next) return;
+
+    const maxScroll = () => track.scrollWidth - track.clientWidth;
+    // Snap points: where each card starts, respecting the track's side padding
+    const stops = () => {
+      const inset = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+      return [...track.children].map((card) => Math.min((card as HTMLElement).offsetLeft - inset, maxScroll()));
+    };
+
+    const update = () => {
+      prev.disabled = track.scrollLeft <= 4;
+      next.disabled = track.scrollLeft >= maxScroll() - 4;
+    };
+
+    let frame = 0;
+    let glideTarget: number | null = null;
+    // Scripted glide instead of scrollBy: same easing everywhere, even where smooth scrolling is turned off
+    const glideTo = (target: number) => {
+      cancelAnimationFrame(frame);
+      const start = track.scrollLeft;
+      const end = Math.max(0, Math.min(target, maxScroll()));
+      const distance = end - start;
+      if (Math.abs(distance) < 1) return;
+      glideTarget = end;
+      const duration = reducedMotion.matches ? 220 : 650;
+      const startTime = performance.now();
+      track.classList.add('is-gliding');
+      const tick = (now: number) => {
+        const progress = Math.min((now - startTime) / duration, 1);
+        track.scrollLeft = start + distance * easeInOutCubic(progress);
+        if (progress < 1) frame = requestAnimationFrame(tick);
+        else {
+          glideTarget = null;
+          track.classList.remove('is-gliding');
+        }
+      };
+      frame = requestAnimationFrame(tick);
+    };
+
+    // Rapid clicks continue from where the running glide is heading, not from its midpoint
+    const position = () => glideTarget ?? track.scrollLeft;
+    next.addEventListener('click', () => {
+      const target = stops().find((stop) => stop > position() + 4);
+      glideTo(target ?? maxScroll());
+    });
+    prev.addEventListener('click', () => {
+      const target = stops().reverse().find((stop) => stop < position() - 4);
+      glideTo(target ?? 0);
+    });
+
+    // Mouse drag (touch and trackpads already scroll natively)
+    let drag: { x: number; left: number; moved: boolean } | null = null;
+    let suppressClick = false;
+
+    track.addEventListener('pointerdown', (event) => {
+      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      cancelAnimationFrame(frame);
+      glideTarget = null;
+      track.classList.remove('is-gliding');
+      drag = { x: event.clientX, left: track.scrollLeft, moved: false };
+    });
+    window.addEventListener('pointermove', (event) => {
+      if (!drag) return;
+      const dx = event.clientX - drag.x;
+      if (!drag.moved && Math.abs(dx) > 6) {
+        drag.moved = true;
+        track.classList.add('is-dragging');
+        window.getSelection()?.removeAllRanges();
+      }
+      if (drag.moved) track.scrollLeft = drag.left - dx;
+    });
+    window.addEventListener('pointerup', () => {
+      if (!drag) return;
+      if (drag.moved) {
+        suppressClick = true;
+        track.classList.remove('is-dragging');
+        // Settle on the nearest card so it never stops halfway
+        const nearest = stops().reduce((a, b) => (Math.abs(b - track.scrollLeft) < Math.abs(a - track.scrollLeft) ? b : a));
+        glideTo(nearest);
+      }
+      drag = null;
+    });
+    // A drag that ends over a card must not open its link
+    track.addEventListener(
+      'click',
+      (event) => {
+        if (!suppressClick) return;
+        event.preventDefault();
+        event.stopPropagation();
+        suppressClick = false;
+      },
+      true,
+    );
+    track.addEventListener('pointerdown', () => (suppressClick = false));
+
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>

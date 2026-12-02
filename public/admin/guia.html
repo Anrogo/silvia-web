@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Guía del panel · Silvia Ferrer</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        --bg: #f8f5fa;
+        --soft: #e9dff0;
+        --lilac: #b69acd;
+        --mauve: #75548f;
+        --gold: #c6a98a;
+        --ink: #3d3346;
+        --muted: #6b5f75;
+        --white: #fff;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 17px/1.65 'Lato', 'Segoe UI', system-ui, sans-serif;
+      }
+      main { max-width: 760px; margin: 0 auto; padding: 32px 16px 80px; }
+      h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, serif; color: var(--mauve); line-height: 1.2; }
+      h1 { font-size: 2.4rem; margin: 0 0 8px; }
+      h2 { font-size: 1.8rem; margin: 48px 0 12px; padding-top: 8px; border-top: 1px solid var(--soft); }
+      h3 { font-size: 1.35rem; margin: 0 0 8px; }
+      a { color: var(--mauve); }
+      .lead { color: var(--muted); font-size: 1.1rem; margin: 0 0 24px; }
+      .back { display: inline-block; margin-bottom: 24px; font-weight: 700; }
+      nav.toc { background: var(--white); border-radius: 16px; padding: 16px 20px; box-shadow: 0 6px 24px rgb(117 84 143 / 8%); }
+      nav.toc ol { margin: 0; padding-left: 20px; columns: 2 220px; }
+      nav.toc li { margin: 4px 0; }
+      .card { background: var(--white); border-radius: 16px; padding: 20px 22px; margin: 16px 0; box-shadow: 0 6px 24px rgb(117 84 143 / 8%); }
+      .card ol { margin: 8px 0 0; padding-left: 22px; }
+      .card li { margin: 6px 0; }
+      .tip { background: var(--soft); border-left: 4px solid var(--mauve); border-radius: 10px; padding: 12px 16px; margin: 16px 0; }
+      .warn { background: #fbf3e8; border-left: 4px solid var(--gold); border-radius: 10px; padding: 12px 16px; margin: 16px 0; }
+      .btn { display: inline-block; background: var(--mauve); color: var(--white); border-radius: 999px; padding: 1px 10px; font-size: 0.92em; font-weight: 700; white-space: nowrap; }
+      .menu { display: inline-block; border: 1px solid var(--lilac); border-radius: 6px; padding: 0 7px; font-size: 0.92em; background: var(--white); white-space: nowrap; }
+      .example { font-style: italic; color: var(--muted); }
+      table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: 12px; overflow: hidden; }
+      th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--soft); vertical-align: top; }
+      th { background: var(--soft); color: var(--mauve); }
+      code { background: var(--soft); border-radius: 4px; padding: 0 5px; font-size: 0.95em; }
+      @media (max-width: 560px) {
+        h1 { font-size: 2rem; }
+        th, td { padding: 8px; font-size: 0.95rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="/admin/">← Volver al panel</a>
+      <h1>Guía del panel de tu web</h1>
+      <p class="lead">
+        Todo lo que necesitas para cambiar fotos, opiniones, precios o textos tú sola, desde el ordenador o desde el
+        móvil. No puedes romper nada: cada cambio queda guardado y siempre se puede volver atrás.
+      </p>
+
+      <nav class="toc" aria-label="Contenido">
+        <ol>
+          <li><a href="#entrar">Entrar al panel</a></li>
+          <li><a href="#como-funciona">Cómo funciona</a></li>
+          <li><a href="#opinion">Añadir una opinión</a></li>
+          <li><a href="#foto">Cambiar una foto</a></li>
+          <li><a href="#precio">Cambiar un precio</a></li>
+          <li><a href="#contacto">Teléfono, dirección y horario</a></li>
+          <li><a href="#faq">Preguntas frecuentes</a></li>
+          <li><a href="#textos">Cambiar textos</a></li>
+          <li><a href="#blog">Escribir un artículo</a></li>
+          <li><a href="#formato">Negritas, listas y subtítulos</a></li>
+          <li><a href="#avanzado">Lo que es mejor no tocar</a></li>
+          <li><a href="#problemas">Si algo no sale bien</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="entrar">1. Entrar al panel</h2>
+      <div class="card">
+        <h3>Desde el ordenador</h3>
+        <ol>
+          <li>Abre <code>tuweb.es/admin</code> (guárdalo en favoritos).</li>
+          <li>Pulsa <span class="btn">Iniciar sesión con GitHub</span>. La primera vez te pedirá tu usuario y contraseña de GitHub y que des permiso; después entra directamente.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Desde el móvil</h3>
+        <ol>
+          <li>En el ordenador, ya dentro del panel, pulsa en tu foto de perfil (arriba a la derecha) y elige <span class="menu">Iniciar sesión con el móvil</span>. Aparece un código QR.</li>
+          <li>Escanéalo con la cámara del móvil. Ya estás dentro.</li>
+          <li>Para tenerlo a mano, en el navegador del móvil elige <span class="menu">Añadir a pantalla de inicio</span>: tendrás el panel como si fuera una app.</li>
+        </ol>
+      </div>
+
+      <h2 id="como-funciona">2. Cómo funciona</h2>
+      <p>A la izquierda (en el móvil, en el menú ☰) tienes las secciones, ordenadas de lo que más se usa a lo que menos:</p>
+      <table>
+        <thead><tr><th>Sección</th><th>Qué cambias ahí</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Opiniones</strong></td><td>Las opiniones de pacientes y tu nota en Doctoralia.</td></tr>
+          <tr><td><strong>Preguntas frecuentes</strong></td><td>Preguntas y respuestas.</td></tr>
+          <tr><td><strong>Fotos</strong></td><td>Foto de portada, retrato y foto de la consulta.</td></tr>
+          <tr><td><strong>Contacto y horario</strong></td><td>Teléfono, WhatsApp, email, dirección, horario y enlaces.</td></tr>
+          <tr><td><strong>Tarifas</strong></td><td>Precios, duración y bono de sesiones.</td></tr>
+          <tr><td><strong>Textos de las páginas</strong></td><td>Portada, «Sobre mí» y «Cómo trabajo».</td></tr>
+          <tr><td><strong>Especialidades</strong></td><td>Las 9 áreas en las que trabajas, cada una con su página.</td></tr>
+          <tr><td><strong>Artículos del blog</strong></td><td>Artículos nuevos o borradores.</td></tr>
+          <tr><td><strong>Ajustes avanzados</strong></td><td>Nº de colegiada, NIF y textos legales. Casi nunca hace falta.</td></tr>
+        </tbody>
+      </table>
+      <div class="tip">
+        <strong>Lo más importante:</strong> cuando termines de cambiar algo, pulsa <span class="btn">Guardar</span>
+        (arriba a la derecha). La web se actualiza sola en <strong>2-3 minutos</strong>. Debajo de cada casilla hay
+        una explicación con un ejemplo de qué escribir, y arriba de cada sección, un enlace a esta guía.
+      </div>
+
+      <h2 id="opinion">3. Añadir una opinión nueva</h2>
+      <div class="card">
+        <ol>
+          <li>Entra en <span class="menu">Opiniones</span> → <span class="menu">Opiniones de pacientes</span>.</li>
+          <li>Pulsa <span class="btn">Añadir opinión</span>. Se crea una ficha vacía arriba del todo.</li>
+          <li>
+            Rellénala:
+            <ul>
+              <li><strong>Autor:</strong> tal como aparece en la plataforma. <span class="example">Ej.: «M. G.»</span></li>
+              <li><strong>¿De dónde es?:</strong> Doctoralia o Google.</li>
+              <li><strong>Texto:</strong> cópialo y pégalo <strong>literalmente</strong>, sin corregir nada.</li>
+              <li><strong>Enlace a esta opinión:</strong> opcional. Es lo que se abre al pulsar la opinión en la web. Para una reseña de Google: en Google Maps, ábrela → <span class="menu">Compartir</span> → copiar enlace. Si lo dejas vacío, lleva a todas tus opiniones de Doctoralia o de Google.</li>
+              <li><strong>Fecha:</strong> opcional. <span class="example">Ej.: «Marzo 2026»</span></li>
+            </ul>
+          </li>
+          <li>Pulsa <span class="btn">Guardar</span>.</li>
+        </ol>
+      </div>
+      <div class="warn">
+        Por ética profesional y por ley, las opiniones deben ser reales y copiadas tal cual. Las que venían con la web
+        marcadas como «Es un ejemplo» son de prueba: bórralas cuando tengas las reales con la <span class="menu">✕</span> que aparece en la esquina de cada ficha.
+      </div>
+      <p>De vez en cuando, actualiza también <span class="menu">Nota media en Doctoralia</span> con el número de opiniones y tu valoración.</p>
+
+      <h2 id="foto">4. Cambiar una foto</h2>
+      <div class="card">
+        <ol>
+          <li>Entra en <span class="menu">Fotos</span> → <span class="menu">Fotos de la web</span>.</li>
+          <li>Arrastra la foto al recuadro, o pulsa <span class="menu">Explorar</span> y elígela en tu ordenador o móvil. Si ya había una foto, usa el botón para reemplazarla.</li>
+          <li>Pulsa <span class="btn">Guardar</span>.</li>
+        </ol>
+      </div>
+      <div class="tip">
+        Usa fotos en JPG con buena luz y de al menos 1200 píxeles de ancho (cualquier foto del móvil sirve). No hace
+        falta reducirlas: la web las optimiza para que carguen rápido. La foto de portada queda mejor en vertical.
+      </div>
+
+      <h2 id="precio">5. Cambiar un precio</h2>
+      <div class="card">
+        <ol>
+          <li>Entra en <span class="menu">Tarifas</span>.</li>
+          <li>Cambia el precio escribiéndolo con el símbolo del euro. <span class="example">Ej.: «65 €»</span></li>
+          <li>Pulsa <span class="btn">Guardar</span>. El precio cambia en todas las páginas donde aparece.</li>
+        </ol>
+      </div>
+
+      <h2 id="contacto">6. Teléfono, dirección y horario</h2>
+      <div class="card">
+        <ol>
+          <li>Entra en <span class="menu">Contacto y horario</span>.</li>
+          <li>Cambia lo que necesites. <span class="example">Ej. de horario: «Lunes a viernes, de 10:00 a 14:00 y de 16:00 a 20:30»</span></li>
+          <li>Pulsa <span class="btn">Guardar</span>. Se actualiza en la cabecera, el pie de página, el botón de WhatsApp y la página de contacto.</li>
+        </ol>
+      </div>
+      <div class="tip">
+        <strong>¿Cómo copio un enlace de Doctoralia o Google Maps?</strong> Abre tu perfil o el centro, pulsa
+        <span class="menu">Compartir</span> → <span class="menu">Copiar enlace</span> y pégalo en la casilla. Debe
+        empezar por <code>https://</code>.
+      </div>
+
+      <h2 id="faq">7. Preguntas frecuentes</h2>
+      <div class="card">
+        <ol>
+          <li>Entra en <span class="menu">Preguntas frecuentes</span>.</li>
+          <li>Para añadir una, pulsa <span class="btn">Añadir pregunta</span>. Para cambiar una, haz clic sobre ella.</li>
+          <li>Escribe la pregunta y una respuesta breve. <span class="example">Ej.: «¿Cuánto dura cada sesión?» → «Unos 50 minutos. La primera puede alargarse un poco para conocernos.»</span></li>
+          <li>Activa <strong>Mostrar también en la portada</strong> solo en 3 o 4 preguntas, las más importantes.</li>
+          <li>Para cambiar el orden, usa las flechas <span class="menu">↑</span> <span class="menu">↓</span> de cada pregunta, o arrástrala desde el icono <span class="menu">═</span>.</li>
+          <li>Pulsa <span class="btn">Guardar</span>.</li>
+        </ol>
+      </div>
+
+      <h2 id="textos">8. Cambiar textos</h2>
+      <div class="card">
+        <ol>
+          <li>Entra en <span class="menu">Textos de las páginas</span> y elige <span class="menu">Portada</span>, <span class="menu">Sobre mí</span> o <span class="menu">Cómo trabajo</span>.</li>
+          <li>Cambia el texto como en cualquier documento.</li>
+          <li>Pulsa <span class="btn">Guardar</span>.</li>
+        </ol>
+      </div>
+      <p>
+        En la portada, el título tiene dos casillas: el comienzo y el <strong>final en cursiva</strong>, que sale en
+        color. <span class="example">Ej.: «Un espacio para comprenderte y» + «avanzar.»</span>
+      </p>
+      <p>Los textos de cada especialidad están en <span class="menu">Especialidades</span> y funcionan igual.</p>
+
+      <h2 id="blog">9. Escribir un artículo del blog</h2>
+      <div class="card">
+        <ol>
+          <li>Entra en <span class="menu">Artículos del blog</span> y pulsa <span class="btn">Nuevo</span>.</li>
+          <li>Escribe el título, un resumen de dos frases, la fecha y una categoría. <span class="example">Ej. de categoría: «Ansiedad»</span></li>
+          <li>Escribe el artículo. Separa las partes con subtítulos (mira el punto 10).</li>
+          <li>Pulsa <span class="btn">Guardar</span>. Mientras esté activado <strong>Borrador</strong>, el artículo no se publica: puedes escribirlo en varios días.</li>
+          <li>Cuando esté listo, desactiva <strong>Borrador</strong> y vuelve a guardar.</li>
+        </ol>
+      </div>
+
+      <h2 id="formato">10. Negritas, listas y subtítulos</h2>
+      <p>En los textos largos (Sobre mí, especialidades, artículos) tienes una barra de botones encima del texto:</p>
+      <table>
+        <thead><tr><th>Quieres…</th><th>Haz esto</th></tr></thead>
+        <tbody>
+          <tr><td>Poner algo en <strong>negrita</strong></td><td>Selecciona las palabras y pulsa <strong>B</strong>.</td></tr>
+          <tr><td>Un subtítulo</td><td>Pon el cursor en la línea, abre el menú <span class="menu">¶</span> (el primero de la barra) y elige <strong>Encabezado 2</strong> (o Encabezado 3 para uno más pequeño).</td></tr>
+          <tr><td>Una lista con puntos</td><td>Menú <span class="menu">¶</span> → <strong>Lista con viñetas</strong> (o <strong>Lista numerada</strong>).</td></tr>
+          <tr><td>Volver a texto normal</td><td>Menú <span class="menu">¶</span> → <strong>Párrafo</strong>.</td></tr>
+          <tr><td>Un enlace</td><td>Selecciona el texto, pulsa el botón del eslabón 🔗 y pega la dirección.</td></tr>
+          <tr><td>Cursiva</td><td>Selecciona y pulsa <strong><em>I</em></strong>.</td></tr>
+        </tbody>
+      </table>
+      <div class="tip">
+        En los textos cortos de la portada no hay barra de botones: deja una <strong>línea en blanco</strong> para
+        empezar un párrafo nuevo, y escribe entre dos asteriscos lo que quieras en negrita:
+        <code>**terapia cognitivo-conductual**</code>.
+      </div>
+
+      <h2 id="avanzado">11. Lo que es mejor no tocar</h2>
+      <ul>
+        <li><strong>Ajustes avanzados:</strong> tu nº de colegiada, NIF y textos legales. Solo cuando cambie alguno de esos datos.</li>
+        <li><strong>«Avanzado · Cómo aparece en Google»</strong>, al final de algunas páginas: ya viene preparado para que la web salga bien en Google en búsquedas de Granada. Si no estás segura, déjalo como está.</li>
+        <li><strong>Icono y posición</strong> de las especialidades: solo si quieres cambiar el orden o el dibujo.</li>
+      </ul>
+
+      <h2 id="problemas">12. Si algo no sale bien</h2>
+      <div class="card">
+        <h3>No veo el cambio en la web</h3>
+        <p>Espera 2-3 minutos y recarga la página. En el ordenador, pulsa <code>Ctrl</code> + <code>F5</code> para forzarla. En el móvil, ciérrala y vuelve a abrirla.</p>
+      </div>
+      <div class="card">
+        <h3>Veo textos en amarillo con «[PENDIENTE: …]»</h3>
+        <p>Son datos que todavía faltan. Busca ese texto en el panel, cámbialo por el dato real y guarda.</p>
+      </div>
+      <div class="card">
+        <h3>Me he equivocado</h3>
+        <p>Si todavía no has guardado, sal sin guardar. Si ya guardaste, vuelve a cambiarlo y guarda otra vez. Y si se complica, no pasa nada: todas las versiones anteriores quedan guardadas y se pueden recuperar. Avisa a quien te mantiene la web.</p>
+      </div>
+      <div class="card">
+        <h3>El panel me pide iniciar sesión otra vez</h3>
+        <p>Es normal de vez en cuando por seguridad. Vuelve a pulsar <span class="btn">Iniciar sesión con GitHub</span>.</p>
+      </div>
+
+      <p><a class="back" href="/admin/">← Volver al panel</a></p>
+    </main>
+  </body>
+</html>

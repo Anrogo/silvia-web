@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getPosts, formatDate } from '../../lib/blog';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const posts = await getPosts();
+const crumbs = [{ href: '/blog', label: 'Artículos' }];
+---
+
+<BaseLayout
+  title="Artículos de psicología"
+  description="Lecturas breves y herramientas prácticas sobre ansiedad, autoestima, relaciones y bienestar emocional, por Silvia Ferrer, psicóloga en Granada."
+  schema={breadcrumbSchema(Astro.site!, crumbs)}
+>
+  <PageHero
+    eyebrow="Divulgación y bienestar"
+    title="Artículos de <em>psicología</em>"
+    intro="Lecturas breves y herramientas prácticas para acompañarte también fuera de sesión."
+    crumbs={crumbs}
+  />
+  <section class="section-tight">
+    <div class="container">
+      {
+        posts.length === 0 ? (
+          <p class="empty card">Muy pronto publicaré aquí los primeros artículos.</p>
+        ) : (
+          <div class="grid grid-3">
+            {posts.map((post) => (
+              <article class="card post">
+                <p class="post-meta">
+                  <span class="post-cat">{post.data.category}</span>
+                  <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+                  {post.data.draft && <span class="pending">Borrador</span>}
+                </p>
+                <h2>
+                  <a href={`/blog/${post.id}`}>{post.data.title}</a>
+                </h2>
+                <p>{post.data.description}</p>
+                <span class="link-arrow" aria-hidden="true">
+                  Leer artículo <Icon name="arrow-right" />
+                </span>
+              </article>
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .empty { padding: 40px; text-align: center; }
+  .post { position: relative; padding: 28px; display: flex; flex-direction: column; }
+  .post-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 0.85rem; color: var(--ink-muted); }
+  .post-cat { padding: 3px 12px; border-radius: 999px; background: var(--lavender); color: var(--purple); font-weight: 700; }
+  .post h2 { font-size: 1.7rem; }
+  .post h2 a { color: inherit; text-decoration: none; }
+  .post h2 a::after { content: ''; position: absolute; inset: 0; }
+  .post p:not(.post-meta) { flex: 1; }
+  .post:hover { border-color: var(--champagne); }
+</style>

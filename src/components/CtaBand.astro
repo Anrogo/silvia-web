@@ -1,0 +1,56 @@
+---
+import Icon from './Icon.astro';
+import GranadaSkyline from './GranadaSkyline.astro';
+
+interface Props {
+  text?: string;
+}
+const {
+  text = 'Si sientes que es el momento de pedir ayuda, estaré encantada de escucharte y resolver tus dudas.',
+} = Astro.props;
+---
+
+<section class="container cta-wrap" aria-labelledby="cta-title">
+  <div class="cta reveal">
+    <div class="cta-copy">
+      <h2 id="cta-title">Empecemos por <em>una conversación</em></h2>
+      <p>{text}</p>
+    </div>
+    <a href="/contacto" class="btn btn-primary">
+      <Icon name="calendar-heart" />
+      <span>Pedir cita</span>
+    </a>
+    <GranadaSkyline class="cta-skyline" />
+  </div>
+</section>
+
+<style>
+  .cta-wrap { padding-block: clamp(48px, 7vw, 88px); }
+  .cta {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    gap: 24px;
+    justify-items: start;
+    padding: clamp(32px, 5vw, 56px);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background:
+      radial-gradient(circle at 10% 0%, rgba(255, 255, 255, 0.9), transparent 50%),
+      linear-gradient(120deg, #f3ecf8, var(--lavender));
+  }
+  .cta-copy, .cta .btn { position: relative; z-index: 1; }
+  .cta h2 { margin-bottom: 12px; }
+  .cta p { margin: 0; max-width: 460px; }
+  .cta :global(.cta-skyline) {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: min(520px, 90%);
+    height: auto;
+    pointer-events: none;
+  }
+  @media (min-width: 900px) {
+    .cta { grid-template-columns: 1fr auto; align-items: center; padding-right: clamp(56px, 30%, 380px); }
+  }
+</style>

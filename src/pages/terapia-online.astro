@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../lib/site';
+import { breadcrumbSchema } from '../lib/schema';
+
+const crumbs = [{ href: '/terapia-online', label: 'Terapia online' }];
+const steps = [
+  { icon: 'message-circle', title: 'Me escribes', text: 'Por WhatsApp, teléfono o el formulario. Resolvemos dudas y buscamos un horario.' },
+  { icon: 'mail', title: 'Recibes el enlace', text: 'Te envío el enlace a una videollamada segura. No necesitas instalar nada complicado.' },
+  { icon: 'laptop', title: 'Sesión desde casa', text: 'Desde un lugar tranquilo, con auriculares y conexión estable.' },
+];
+---
+
+<BaseLayout
+  title="Psicóloga online · Terapia por videollamada"
+  description="Terapia psicológica online con Silvia Ferrer, psicóloga sanitaria. Sesiones por videollamada segura desde cualquier lugar de España."
+  schema={breadcrumbSchema(Astro.site!, crumbs)}
+>
+  <PageHero
+    eyebrow="Psicóloga online"
+    title="Terapia online, <em>igual de cercana</em>"
+    intro={`${site.pricing.online} La misma calidad, confidencialidad y tarifas que en consulta.`}
+    crumbs={crumbs}
+  >
+    <p class="hero-cta">
+      <a href="/contacto" class="btn btn-primary"><Icon name="calendar-heart" /><span>Pedir cita online</span></a>
+    </p>
+  </PageHero>
+
+  <section class="section-tight">
+    <div class="container">
+      <ol class="grid grid-3 steps">
+        {
+          steps.map((s) => (
+            <li class="card step">
+              <span class="icon-badge"><Icon name={s.icon} /></span>
+              <h2>{s.title}</h2>
+              <p>{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container-narrow prose">
+      <h2>¿Funciona la terapia online?</h2>
+      <p>
+        Sí. La investigación muestra que la terapia psicológica por videollamada es eficaz para la mayoría de las
+        dificultades por las que se consulta, como la ansiedad, el estado de ánimo o los problemas de pareja, con resultados
+        comparables a la terapia presencial.
+      </p>
+      <h2>Ventajas</h2>
+      <ul>
+        <li>Sin desplazamientos: más fácil de encajar en tu agenda.</li>
+        <li>Puedes continuar la terapia aunque cambies de ciudad o viajes.</li>
+        <li>Te sientes en tu propio espacio, lo que a muchas personas les ayuda a abrirse.</li>
+      </ul>
+      <h2>Qué necesitas</h2>
+      <ul>
+        <li>Un ordenador, tablet o móvil con cámara.</li>
+        <li>Conexión a internet estable.</li>
+        <li>Un lugar tranquilo y privado donde puedas hablar con libertad.</li>
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .hero-cta { margin-top: 28px; }
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .step { padding: 32px 28px; text-align: center; display: grid; justify-items: center; }
+  .step h2 { font-size: 1.7rem; margin: 18px 0 8px; }
+  .step p { margin: 0; }
+</style>

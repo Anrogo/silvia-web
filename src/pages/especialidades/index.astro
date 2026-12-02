@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SpecialtyCard from '../../components/SpecialtyCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const specialties = (await getCollection('specialties')).sort((a, b) => a.data.order - b.data.order);
+const crumbs = [{ href: '/especialidades', label: 'Especialidades' }];
+---
+
+<BaseLayout
+  title="Especialidades · Psicóloga en Granada"
+  description="Ansiedad, autoestima, depresión, trauma, duelo, dependencia emocional, terapia de pareja, burnout e insomnio. Terapia psicológica en Granada y online."
+  schema={breadcrumbSchema(Astro.site!, crumbs)}
+>
+  <PageHero
+    eyebrow="¿En qué puedo ayudarte?"
+    title="Especialidades <em>terapéuticas</em>"
+    intro="Cada persona llega a consulta con una historia distinta. Estas son las áreas en las que acompaño con más frecuencia."
+    crumbs={crumbs}
+  />
+  <section class="section-tight">
+    <div class="container grid grid-3">
+      {specialties.map((s) => <SpecialtyCard href={`/especialidades/${s.id}`} title={s.data.title} icon={s.data.icon} text={s.data.short} headingTag="h2" />)}
+    </div>
+  </section>
+  <CtaBand text="Si no ves aquí lo que te preocupa, escríbeme igualmente: lo valoramos juntos en la primera consulta." />
+</BaseLayout>

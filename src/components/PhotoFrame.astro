@@ -1,0 +1,72 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { resolveImage } from '../lib/site';
+
+interface Props {
+  src?: string;
+  alt: string;
+  /** Shown while the real photo is missing */
+  placeholder: string;
+  shape?: 'arc' | 'rounded';
+  eager?: boolean;
+  widths?: number[];
+  sizes?: string;
+  class?: string;
+}
+
+const {
+  src,
+  alt,
+  placeholder,
+  shape = 'rounded',
+  eager = false,
+  widths = [480, 800, 1200, 1600],
+  sizes = '(min-width: 1024px) 50vw, 100vw',
+  class: className,
+} = Astro.props;
+const image = resolveImage(src);
+---
+
+<div class:list={['photo', `photo-${shape}`, className]}>
+  {
+    image ? (
+      <Image
+        src={image}
+        alt={alt}
+        widths={widths}
+        sizes={sizes}
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : undefined}
+      />
+    ) : (
+      <div class="photo-placeholder" role="img" aria-label={`${alt} (pendiente)`}>
+        <Icon name="image" size={34} strokeWidth={1.3} />
+        <span class="pending">[PENDIENTE: {placeholder}]</span>
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .photo { position: relative; overflow: hidden; background: var(--lavender); }
+  .photo :global(img), .photo-placeholder { width: 100%; height: 100%; object-fit: cover; }
+  .photo-rounded { border-radius: var(--radius-lg); }
+  .photo-arc { border-radius: var(--radius-lg) var(--radius-lg) var(--radius-lg) var(--radius-lg); }
+  @media (min-width: 1024px) {
+    .photo-arc { border-radius: 0 0 0 0; border-top-left-radius: 46% 100%; }
+  }
+  .photo-placeholder {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 14px;
+    padding: 24px;
+    text-align: center;
+    color: var(--purple);
+    background:
+      radial-gradient(circle at 75% 20%, rgba(255, 255, 255, 0.9), transparent 45%),
+      radial-gradient(circle at 20% 85%, rgba(198, 169, 138, 0.35), transparent 50%),
+      linear-gradient(160deg, #efe6f5, var(--lavender) 55%, #dccbe8);
+  }
+</style>

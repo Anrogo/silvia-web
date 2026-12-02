@@ -1,0 +1,26 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Value from '../components/Value.astro';
+
+export function getStaticPaths() {
+  return ['aviso-legal', 'politica-de-privacidad', 'politica-de-cookies'].map((legal) => ({ params: { legal } }));
+}
+
+const page = (await getEntry('pages', Astro.params.legal))!;
+const { Content } = await render(page);
+---
+
+<BaseLayout title={page.data.seo.title} description={page.data.seo.description}>
+  <PageHero title={page.data.title} crumbs={[{ href: `/${page.id}`, label: page.data.title }]}>
+    {page.data.updated && <p class="updated">Última actualización: <Value value={page.data.updated} /></p>}
+  </PageHero>
+  <section class="section-tight">
+    <div class="container container-narrow prose"><Content /></div>
+  </section>
+</BaseLayout>
+
+<style>
+  .updated { color: var(--ink-muted); font-size: 0.92rem; }
+</style>

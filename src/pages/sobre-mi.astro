@@ -1,0 +1,68 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import PhotoFrame from '../components/PhotoFrame.astro';
+import Icon from '../components/Icon.astro';
+import Value from '../components/Value.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../lib/site';
+import { breadcrumbSchema } from '../lib/schema';
+
+const page = (await getEntry('pages', 'sobre-mi'))!;
+const { Content } = await render(page);
+const crumbs = [{ href: '/sobre-mi', label: 'Sobre mí' }];
+---
+
+<BaseLayout title={page.data.seo.title} rawTitle description={page.data.seo.description} schema={breadcrumbSchema(Astro.site!, crumbs)}>
+  <PageHero eyebrow="Sobre mí" title="Hola, soy <em>Silvia</em>" crumbs={crumbs} />
+
+  <section class="section-tight">
+    <div class="container about">
+      <aside class="about-side">
+        <PhotoFrame
+          src={site.images.portrait}
+          alt={`Retrato de ${site.brand.name}, psicóloga sanitaria en Granada`}
+          placeholder="retrato profesional de Silvia"
+          eager
+          sizes="(min-width: 1024px) 380px, 100vw"
+          class="about-photo"
+        />
+        <div class="credential card">
+          <Icon name="award" size={28} strokeWidth={1.4} />
+          <div>
+            <span>{site.brand.jobTitle}</span>
+            <strong>Nº colegiada <Value value={site.brand.collegiateNumber} /></strong>
+            <small>{site.brand.college}</small>
+          </div>
+        </div>
+      </aside>
+      <article class="prose">
+        <Content />
+        <p class="actions">
+          <a href="/contacto" class="btn btn-primary"><Icon name="calendar-heart" /><span>Pedir cita</span></a>
+          <a href="/como-trabajo" class="btn btn-outline">Cómo trabajo</a>
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .about { display: grid; gap: 40px; }
+  .about-side { display: grid; gap: 20px; align-content: start; max-width: 420px; width: 100%; justify-self: center; }
+  .about-side :global(.about-photo) { aspect-ratio: 4 / 5; }
+  .credential { display: flex; gap: 16px; align-items: center; padding: 18px 20px; border-color: var(--champagne); }
+  .credential :global(svg) { color: var(--gold-ink); flex-shrink: 0; }
+  .credential div { display: grid; }
+  .credential span { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-ink); }
+  .credential strong { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 600; color: var(--ink); }
+  .credential small { color: var(--ink-muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+  @media (min-width: 1024px) {
+    .about { grid-template-columns: 380px 1fr; gap: 72px; align-items: start; }
+    .about-side { position: sticky; top: calc(var(--header-h) + 24px); }
+  }
+</style>

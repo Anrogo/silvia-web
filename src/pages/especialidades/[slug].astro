@@ -1,0 +1,84 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { site } from '../../lib/site';
+import { breadcrumbSchema } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const specialties = (await getCollection('specialties')).sort((a, b) => a.data.order - b.data.order);
+  return specialties.map((entry) => ({ params: { slug: entry.id }, props: { entry, all: specialties } }));
+}
+
+const { entry, all } = Astro.props;
+const { Content } = await render(entry);
+const crumbs = [
+  { href: '/especialidades', label: 'Especialidades' },
+  { href: `/especialidades/${entry.id}`, label: entry.data.title },
+];
+const others = all.filter((s) => s.id !== entry.id).slice(0, 8);
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalWebPage',
+  name: entry.data.seo.title,
+  description: entry.data.seo.description,
+  url: new URL(`/especialidades/${entry.id}`, Astro.site).href,
+  about: { '@type': 'MedicalCondition', name: entry.data.title },
+  provider: { '@id': new URL('/#consulta', Astro.site).href },
+};
+---
+
+<BaseLayout
+  title={entry.data.seo.title}
+  rawTitle
+  description={entry.data.seo.description}
+  schema={[breadcrumbSchema(Astro.site!, crumbs), serviceSchema]}
+>
+  <PageHero eyebrow="Psicóloga en Granada y online" eyebrowInHeading title={entry.data.title} intro={entry.data.short} crumbs={crumbs}>
+    <span class="hero-icon icon-badge"><Icon name={entry.data.icon} /></span>
+  </PageHero>
+
+  <section class="section-tight">
+    <div class="container layout">
+      <article class="prose">
+        <Content />
+      </article>
+
+      <aside class="side">
+        <div class="card side-card">
+          <h2>¿Hablamos?</h2>
+          <p>Primera consulta en Granada u online. Sesión individual: <strong>{site.pricing.individual.price}</strong>.</p>
+          <a href="/contacto" class="btn btn-primary btn-block"><Icon name="calendar-heart" /><span>Pedir cita</span></a>
+          <a href="/servicios-y-tarifas" class="link-arrow">Ver tarifas <Icon name="arrow-right" /></a>
+        </div>
+        <nav class="card side-card" aria-label="Otras especialidades">
+          <h2>Otras especialidades</h2>
+          <ul>
+            {others.map((s) => <li><a href={`/especialidades/${s.id}`}>{s.data.title}</a></li>)}
+          </ul>
+        </nav>
+      </aside>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .hero-icon { margin: 24px auto 0; }
+  .layout { display: grid; gap: 40px; }
+  .side { display: grid; gap: 20px; align-content: start; }
+  .side-card { padding: 28px; display: grid; gap: 14px; }
+  .side-card h2 { font-size: 1.6rem; margin: 0; }
+  .side-card p { margin: 0; font-size: 0.98rem; }
+  .side-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .side-card li a { text-decoration: none; }
+  .side-card li a:hover { text-decoration: underline; }
+  @media (min-width: 1024px) {
+    .layout { grid-template-columns: 1fr 340px; gap: 72px; }
+    .side { position: sticky; top: calc(var(--header-h) + 24px); }
+  }
+</style>
