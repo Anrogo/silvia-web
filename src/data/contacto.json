@@ -1,20 +1,20 @@
 {
   "contact": {
     "phone": "[PENDIENTE: teléfono]",
-    "whatsapp": "[PENDIENTE: WhatsApp Business]",
-    "whatsappMessage": "Hola Silvia, me gustaría pedir información para una primera cita.",
+    "whatsapp": "+34 600 123 456",
     "email": "[PENDIENTE: email profesional]",
+    "responseTime": "Te responderé personalmente en un plazo de 24-48 horas laborables.",
+    "whatsappMessage": "Hola Silvia, me gustaría pedir información para una primera cita.",
     "doctoraliaUrl": "[PENDIENTE: URL del perfil de Doctoralia]",
-    "googleReviewsUrl": "[PENDIENTE: URL de la ficha de Google de Alborán Psicólogos]",
-    "responseTime": "Te responderé personalmente en un plazo de 24-48 horas laborables."
+    "googleReviewsUrl": "[PENDIENTE: URL de la ficha de Google de Alborán Psicólogos]"
   },
   "location": {
     "centerName": "Alborán Psicólogos",
-    "street": "[PENDIENTE: calle y número]",
-    "postalCode": "[PENDIENTE: CP]",
+    "street": "Calle Pedro Antonio de Alarcón, 41, Ronda",
+    "postalCode": "18004",
     "city": "Granada",
     "region": "Andalucía",
-    "mapsUrl": "[PENDIENTE: enlace de Google Maps]",
-    "openingHours": "[PENDIENTE: horario de consulta]"
+    "mapsUrl": "https://maps.app.goo.gl/7buyz8YYZe14FwJX6",
+    "openingHours": "Lunes a viernes, de 10:00 a 14:00 y de 16:30 a 21:30"
   }
 }

@@ -1,7 +1,7 @@
 {
   "images": {
-    "hero": "",
-    "portrait": "",
+    "hero": "/src/assets/images/despacho.jpeg",
+    "portrait": "/src/assets/images/perfil.jpeg",
     "office": ""
   }
 }
