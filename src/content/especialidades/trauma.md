@@ -1,6 +1,6 @@
 ---
 title: Trauma y experiencias difíciles
-order: 7
+order: 12
 icon: feather
 short: Procesa vivencias dolorosas del pasado que siguen afectando a tu presente.
 featured: true

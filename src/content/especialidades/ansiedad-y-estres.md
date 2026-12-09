@@ -1,6 +1,6 @@
 ---
 title: Ansiedad y estrés
-order: 1
+order: 7
 icon: brain
 short: Gestiona la preocupación, la rumiación y la sensación de desbordamiento.
 featured: true

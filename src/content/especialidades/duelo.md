@@ -1,6 +1,6 @@
 ---
 title: Duelo
-order: 5
+order: 10
 icon: heart
 short: Acompañamiento cálido en pérdidas, rupturas o cambios vitales importantes.
 seo:

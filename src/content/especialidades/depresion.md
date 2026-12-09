@@ -1,6 +1,6 @@
 ---
 title: Depresión y estado de ánimo
-order: 3
+order: 9
 icon: cloud-sun
 short: Acompañamiento respetuoso cuando sientes apatía, tristeza o falta de energía.
 seo:

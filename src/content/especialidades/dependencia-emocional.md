@@ -1,6 +1,6 @@
 ---
 title: Relaciones y dependencia emocional
-order: 6
+order: 11
 icon: message-circle-heart
 short: Mejora la comunicación, pon límites y construye vínculos más sanos.
 featured: true

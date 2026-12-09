@@ -1,6 +1,6 @@
 ---
 title: Burnout y estrés laboral
-order: 8
+order: 13
 icon: battery-charging
 short: Recupera tu equilibrio cuando la sobrecarga profesional te lleva al agotamiento.
 seo:

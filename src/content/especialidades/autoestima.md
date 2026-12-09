@@ -1,6 +1,6 @@
 ---
 title: Autoestima
-order: 2
+order: 8
 icon: sprout
 short: Fortalece tu confianza y mejora la relación contigo y con tu cuerpo.
 featured: true
