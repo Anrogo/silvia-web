@@ -1,12 +1,12 @@
 {
   "brand": {
     "name": "Silvia Ferrer",
-    "fullName": "Silvia Ferrer [PENDIENTE: apellidos]",
+    "fullName": "Silvia Ferrer López",
     "tagline": "Psicología Sanitaria",
     "jobTitle": "Psicóloga General Sanitaria",
-    "collegiateNumber": "[PENDIENTE: nº colegiada]",
+    "collegiateNumber": "AO-14466",
     "college": "Colegio Oficial de la Psicología de Andalucía Oriental",
-    "taxId": "[PENDIENTE: NIF]"
+    "taxId": "26504675G"
   },
   "analytics": {
     "plausibleDomain": ""

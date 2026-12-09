@@ -7,7 +7,17 @@ seo:
 
 Hola, soy Silvia. Sé que pedir ayuda psicológica no siempre es fácil, por eso mi prioridad desde el primer encuentro es ofrecerte un espacio cálido, confidencial y libre de juicios en el que puedas expresarte con tranquilidad.
 
-[PENDIENTE: presentación personal en primera persona — por qué te dedicas a la psicología, qué te importa en la relación con tus pacientes.]
+Desde pequeña tuve claro que quería dedicarme a la psicología. Siempre me ha despertado mucha curiosidad entender cómo pensamos, cómo sentimos y por qué, en ocasiones, nos resulta tan difícil gestionar aquello que nos ocurre. Con el tiempo, esa curiosidad se convirtió en mi profesión y en algo que sigue ilusionándome cada día.
+
+Soy psicóloga general sanitaria y trabajo principalmente con adultos y parejas. Mi forma de entender la terapia parte de la idea de que cada persona tiene una historia, unas circunstancias y una manera particular de vivir lo que le sucede. Por eso, considero fundamental conocer a la persona que tengo delante antes de empezar a trabajar sobre sus dificultades.
+
+Para mí, es especialmente importante que mis pacientes encuentren en consulta un espacio en el que puedan expresarse con libertad, sentirse comprendidos y hablar de aquello que les preocupa sin miedo a ser juzgados.
+
+Trabajo desde un **enfoque cognitivo-conductual**, combinando la cercanía y la escucha con herramientas prácticas y estrategias basadas en la evidencia científica. Mi objetivo no es únicamente ayudarte a sentirte mejor, sino también a comprender qué te está ocurriendo, conocerte mejor y desarrollar recursos que puedas utilizar en tu día a día.
+
+Creo firmemente en la formación continua y en la importancia de seguir aprendiendo para ofrecer una atención psicológica responsable, actualizada y adaptada a las necesidades de cada persona.
+
+Me gusta pensar que la terapia no consiste en decirte qué camino debes seguir, sino en acompañarte mientras encuentras el tuyo.
 
 ## Mi enfoque
 
@@ -17,7 +27,33 @@ Al mismo tiempo, cada persona es única: adapto el proceso a tu historia, a tu r
 
 ## Formación y especializaciones
 
-- [PENDIENTE: grado en Psicología — universidad y año]
-- [PENDIENTE: Máster en Psicología General Sanitaria — universidad y año]
-- [PENDIENTE: especializaciones y cursos relevantes]
-- [PENDIENTE: experiencia profesional]
+- Grado en Psicología, con mención en Psicología Clínica. Universidad de Málaga 2019.
+- Máster en Psicología General Sanitaria. Universidad de la Rioja 2025.
+- Másteres y formación especializada:
+    - **Máster de Especialización en Trauma desde un Enfoque Integrador** — Origen (2026-actualidad).
+    - **Máster en Psicología Jurídica** — ISPA (2025).
+    - **Programa Universitario Avanzado en Apego y Psicología Perinatal** — UNIR (2024).
+    - **Experto en Neuropsicología Clínica** — APIR (2023).
+    - **Experto en Trastornos de Personalidad** — APIR (2021).
+
+## Experiencia profesional
+
+Mi trayectoria profesional me ha permitido conocer la psicología desde diferentes ámbitos, entre ellos el sanitario, el hospitalario y el educativo.
+
+Actualmente, desarrollo mi actividad como psicóloga general sanitaria en el **Centro de Psicología Alborán**, en Granada, donde realizo procesos de evaluación e intervención psicológica con adultos y parejas, tanto de manera presencial como online.
+
+A lo largo de mi experiencia clínica he acompañado a personas con dificultades muy diversas, desde problemas de ansiedad, depresión o autoestima hasta situaciones de duelo, trauma, dificultades en las relaciones interpersonales y problemas de regulación emocional.
+
+Además de mi labor asistencial, realizo informes psicológicos y compagino mi actividad clínica con la colaboración en la formación de futuros profesionales de la psicología.
+
+Cada una de estas experiencias me ha permitido seguir creciendo profesionalmente y comprender la importancia de adaptar la intervención psicológica a la realidad de cada persona.
+
+### Formación complementaria
+
+- **Curso de Violencia de Género** — Colegio Oficial de Psicología de Andalucía Oriental, COPAO (2025).  
+- **Curso de Plan de Prevención de la Conducta Suicida** — Universidad de Málaga (2018).
+- **Curso de Extensión en Psicología Clínica** — Universidad de Málaga (2017).
+- **Curso de Toma de Decisiones en Grupo** — Universidad de Málaga (2017).
+- **Curso de Apoyo Positivo: salud sexual, educación afectiva y derechos sexuales** — Apoyo Positivo (2017).
+
+Considero que la formación continua es una parte imprescindible de mi profesión. Por ello, sigo ampliando mis conocimientos en diferentes áreas de la psicología que me permiten comprender mejor las necesidades de mis pacientes y enriquecer mi práctica clínica.

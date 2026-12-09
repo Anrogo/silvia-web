@@ -1,34 +1,44 @@
 {
   "items": [
     {
-      "author": "[PENDIENTE: iniciales]",
+      "author": "J.A.C.",
       "source": "doctoralia",
-      "text": "[PENDIENTE] Copia aquí, de forma literal, una opinión real del perfil de Doctoralia.",
-      "placeholder": true
+      "text": "Excelente profesional, desde la primera cita su trato cercano y empatía me hicieron sentir muy cómodo. A la semana de seguir su terapia ya estaba notando resultados muy positivos, te da las herramientas necesarias para saber gestionar tus problemas. Gracias por tu dedicación y trabajo, sin duda saldré siendo mejor persona.",
+      "url": "https://www.doctoralia.es/perfil/silvia-ferrer-lopez#profile-reviews",
+      "date": "",
+      "placeholder": false
     },
     {
-      "author": "[PENDIENTE: iniciales]",
+      "author": "J.M.",
       "source": "doctoralia",
-      "text": "[PENDIENTE] Copia aquí, de forma literal, una opinión real del perfil de Doctoralia.",
-      "placeholder": true
+      "text": "Es empática, comprometida y muy profesional. Cuándo llegué estaba realmente mal y sigo de baja laboral con síndrome de Burnout. Nunca había estado en el psicólogo y no confiaba en que esto fuera a funcionar. Conocer a Silvia a sido \"llegar y topar\". Clarifica mi situación, me motiva y me da recursos para trabajar y avanzar en mi recuperación y lo noto día a día. Se que no va a ser fácil pero también se que estoy en las mejores manos. Gracias Silvia!!!",
+      "url": "https://www.doctoralia.es/perfil/silvia-ferrer-lopez#profile-reviews",
+      "date": "",
+      "placeholder": false
     },
     {
-      "author": "[PENDIENTE: iniciales]",
+      "author": "M.",
       "source": "doctoralia",
-      "text": "[PENDIENTE] Copia aquí, de forma literal, una opinión real del perfil de Doctoralia.",
-      "placeholder": true
+      "text": "Hemos ido en pareja cuando todo estaba muy oscuro y, desde la primera cita, todo empezó a verse de otro color y poco a poco nos ha devuelto la ilusión y hemos aprendido muchísimas cosas sencillas que jamás hubiésemos puesto en práctica si no llega a ser por Silvia. Te doy las gracias de nuevo por todo. Eres una gran profesional!!",
+      "url": "https://www.doctoralia.es/perfil/silvia-ferrer-lopez#profile-reviews",
+      "date": "",
+      "placeholder": false
     },
     {
-      "author": "[PENDIENTE: nombre como aparece en Google]",
+      "author": "I.M.E.",
+      "source": "doctoralia",
+      "text": "Lo mejor es el trato humano y lo profesional que es Silvia. Lo único que le puedo decir es gracias por ayudarme a mejorar y aprender a andar el camino sobretodo en los momentos más duros. La recomendaría a todos el mundo y sobretodo a los que más quiero.",
+      "url": "https://www.doctoralia.es/perfil/silvia-ferrer-lopez#profile-reviews",
+      "date": "",
+      "placeholder": false
+    },
+    {
+      "author": "Gimenez Rodríguez",
       "source": "google",
-      "text": "[PENDIENTE] Copia aquí una reseña de la ficha de Alborán Psicólogos que mencione expresamente a Silvia.",
-      "placeholder": true
-    },
-    {
-      "author": "[PENDIENTE: nombre como aparece en Google]",
-      "source": "google",
-      "text": "[PENDIENTE] Copia aquí una reseña de la ficha de Alborán Psicólogos que mencione expresamente a Silvia.",
-      "placeholder": true
+      "text": "El acudir a este centro fue unas de las decisiones más acertada que he hecho. La atención y el trato son excelentes. Pero lo que le da valor a que siga asistiendo a las  citas, es la doctora SILVINA.\nCómo profesional es un diez y muy comprensiva desde el inicio, con el tema horarios. ella me incentiva a querer aprender y saber más de mi y como organizarme desde los hábitos hasta el comportamiento(con este último me sentía bastante perdida).\nLa verdad me voy muy contenta de las cesiones, con la sensación de que algo en mi va cambiando y avanzado a una faceta mas coherente y saludable de la vida. Gracias doctora silvina❤️",
+      "url": "https://goo.gl/maps/wtgHNAY98oTY6YEKA?g_st=aw",
+      "date": "",
+      "placeholder": false
     }
   ]
 }

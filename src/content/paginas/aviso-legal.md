@@ -1,6 +1,6 @@
 ---
 title: Aviso legal
-updated: "[PENDIENTE: fecha]"
+updated: 04/12/2026
 seo:
   title: Aviso legal
   description: Aviso legal del sitio web de Silvia Ferrer, psicóloga general sanitaria en Granada.
@@ -12,17 +12,19 @@ seo:
 
 En cumplimiento de la Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa de los siguientes datos:
 
-- **Titular:** Silvia Ferrer [PENDIENTE: apellidos]
-- **NIF:** [PENDIENTE: NIF]
-- **Domicilio profesional:** [PENDIENTE: dirección completa], Granada
-- **Email:** [PENDIENTE: email profesional]
-- **Teléfono:** [PENDIENTE: teléfono]
+- **Titular:** Silvia Ferrer López
+- **NIF:** 26504675G
+- **Domicilio profesional:** Calle Pedro Antonio de Alarcón, 41, 3ºG, 18004 Granada
+- **Email:** silviaferrer.psico@gmail.com
+- **Teléfono:** +34 611 60 12 67
 
 ## Datos profesionales
 
-- **Titulación:** Psicóloga General Sanitaria. [PENDIENTE: título habilitante y universidad que lo expidió]
+- **Titulación:** 
+    - Grado en Psicología con mención en psicología clínica. Universidad de Málaga.
+    - Máster de Psicología General Sanitaria. Universidad de la Rioja.
 - **Colegio profesional:** Colegio Oficial de la Psicología de Andalucía Oriental
-- **Número de colegiada:** [PENDIENTE: nº colegiada]
+- **Número de colegiada:** AO-14466
 - **Normas profesionales aplicables:** Código Deontológico de la Psicología, disponible en la web del Consejo General de la Psicología de España.
 - **Registro sanitario:** [PENDIENTE: número de registro del centro sanitario, si procede]
 
