@@ -1,6 +1,6 @@
 ---
 title: Terapia de pareja
-order: 7
+order: 4
 icon: heart-handshake
 short: Un espacio neutral para reconectar, dialogar y resolver conflictos.
 seo:

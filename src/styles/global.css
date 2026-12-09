@@ -278,4 +278,4 @@ a:hover { color: var(--purple-dark); }
 .field-error { font-size: 0.85rem; color: #a3213b; font-weight: 700; }
 .field [aria-invalid='true'] { border-color: #a3213b; }
 .checkbox { display: flex; gap: 12px; align-items: flex-start; font-size: 0.92rem; }
-.checkbox input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--purple); flex-shrink: 0; }
+.checkbox input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--purple); flex-shrink: 0; cursor: pointer;}
