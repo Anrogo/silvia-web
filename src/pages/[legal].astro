@@ -17,7 +17,7 @@ const { Content } = await render(page);
     {page.data.updated && <p class="updated">Última actualización: <Value value={page.data.updated} /></p>}
   </PageHero>
   <section class="section-tight">
-    <div class="container container-narrow prose"><Content /></div>
+    <div class="container container-narrow prose text-justify"><Content /></div>
   </section>
 </BaseLayout>
 

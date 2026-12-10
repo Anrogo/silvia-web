@@ -26,7 +26,7 @@ En cumplimiento de la Ley 34/2002, de Servicios de la Sociedad de la Informació
 - **Colegio profesional:** Colegio Oficial de la Psicología de Andalucía Oriental
 - **Número de colegiada:** AO-14466
 - **Normas profesionales aplicables:** Código Deontológico de la Psicología, disponible en la web del Consejo General de la Psicología de España.
-- **Registro sanitario:** [PENDIENTE: número de registro del centro sanitario, si procede]
+<!-- - **Registro sanitario:** [PENDIENTE: número de registro del centro sanitario, si procede] -->
 
 ## Uso del sitio web
 

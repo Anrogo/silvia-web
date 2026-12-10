@@ -50,7 +50,7 @@ const articleSchema = {
           <Image src={post.data.cover} alt={post.data.coverAlt ?? ''} widths={[640, 960, 1280]} sizes="(min-width: 860px) 820px, 100vw" class="cover" />
         )
       }
-      <div class="prose"><Content /></div>
+      <div class="prose text-justify"><Content /></div>
     </article>
   </section>
   <CtaBand />

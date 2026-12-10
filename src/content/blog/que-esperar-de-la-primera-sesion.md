@@ -3,10 +3,8 @@ title: Qué esperar de tu primera sesión de psicología
 description: Si estás pensando en empezar terapia, te explico cómo es la primera sesión, qué se habla en ella y cómo prepararte, tanto en consulta en Granada como online.
 date: 2026-12-01
 category: Primera consulta
-draft: true
+draft: false
 ---
-
-> [PENDIENTE] Artículo de ejemplo para mostrar cómo funciona el blog. Está marcado como borrador, así que no se publica hasta que Silvia lo revise y desmarque "borrador" en el panel.
 
 Dar el paso de pedir ayuda ya es un avance importante. Es normal sentir nervios antes de la primera sesión, sobre todo si nunca has ido a terapia. Saber qué vas a encontrarte ayuda a llegar con más tranquilidad.
 
