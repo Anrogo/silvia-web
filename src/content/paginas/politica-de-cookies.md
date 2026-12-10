@@ -1,6 +1,6 @@
 ---
 title: Política de cookies
-updated: "[PENDIENTE: fecha]"
+updated: "10/12/2026"
 seo:
   title: Política de cookies
   description: Información sobre el uso de cookies en la web de Silvia Ferrer, psicóloga general sanitaria en Granada.
@@ -17,7 +17,7 @@ Las cookies son pequeños archivos que algunas webs guardan en tu navegador para
 Esta web **no utiliza cookies de análisis, publicidad ni seguimiento**. Por eso no te mostramos un aviso de consentimiento.
 
 - **Fuentes e iconos:** se sirven desde nuestro propio servidor, sin conexión con terceros.
-- **Estadísticas de visitas:** [PENDIENTE: si se activa Plausible Analytics, indicar que mide visitas de forma agregada y anónima, sin cookies ni datos personales.]
+- **Estadísticas de visitas:** Actualmente no utilizamos herramientas de analítica.
 
 ## Enlaces a otros sitios
 

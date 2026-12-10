@@ -1,6 +1,6 @@
 ---
 title: Política de privacidad
-updated: "[PENDIENTE: fecha]"
+updated: "10/12/2026"
 seo:
   title: Política de privacidad
   description: Información sobre el tratamiento de datos personales en la web de Silvia Ferrer, psicóloga general sanitaria en Granada.
@@ -10,10 +10,10 @@ seo:
 
 ## Responsable del tratamiento
 
-- **Responsable:** Silvia Ferrer [PENDIENTE: apellidos]
-- **NIF:** [PENDIENTE: NIF]
-- **Dirección:** [PENDIENTE: dirección completa], Granada
-- **Email de contacto:** [PENDIENTE: email profesional]
+- **Responsable:** Silvia Ferrer López
+- **NIF:** 26504675G
+- **Dirección:** Calle Pedro Antonio de Alarcón, 41, 3ºG, 18004 Granada
+- **Email de contacto:** silviaferrer.psico@gmail.com
 
 ## Qué datos tratamos y para qué
 
@@ -27,7 +27,7 @@ La base legal es tu **consentimiento**, que otorgas al enviar el formulario o al
 
 ## Conservación
 
-Los datos de las consultas que no den lugar a una relación terapéutica se eliminarán en un plazo máximo de [PENDIENTE: plazo] desde el último contacto. La historia clínica se conservará durante los plazos que exige la normativa sanitaria.
+Los datos de las consultas que no den lugar a una relación terapéutica se eliminarán en un plazo máximo de un año desde el último contacto. La historia clínica se conservará durante los plazos que exige la normativa sanitaria.
 
 ## Destinatarios
 
@@ -37,6 +37,6 @@ No cedemos tus datos a terceros, salvo obligación legal. Para el funcionamiento
 
 ## Tus derechos
 
-Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad escribiendo a [PENDIENTE: email profesional], indicando el derecho que quieres ejercer.
+Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad escribiendo a silviaferrer.psico@gmail.com, indicando el derecho que quieres ejercer.
 
 Si consideras que no se han atendido correctamente tus derechos, puedes presentar una reclamación ante la Agencia Española de Protección de Datos (www.aepd.es).
