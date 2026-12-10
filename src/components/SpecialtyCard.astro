@@ -12,7 +12,7 @@ const { href, title, icon, text, headingTag: Heading = 'h3' } = Astro.props;
 ---
 
 <article class="specialty card">
-  <span class="icon-badge"><Icon name={icon} /></span>
+  <span class="icon-badge icon-plain"><Icon name={icon} /></span>
   <Heading class="specialty-title"><a href={href}>{title}</a></Heading>
   <p>{text}</p>
   <span class="link-arrow" aria-hidden="true">Saber más <Icon name="arrow-right" /></span>
