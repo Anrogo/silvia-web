@@ -18,4 +18,4 @@ Es un enfoque práctico, estructurado y con amplio respaldo científico. No se t
 - **Entrenamiento en habilidades:** comunicación, asertividad, resolución de problemas y límites.
 - **Tareas entre sesiones** para llevar lo trabajado a tu día a día.
 
-[PENDIENTE: revisar y añadir otras herramientas o enfoques que utilices.]
+<!-- [PENDIENTE: revisar y añadir otras herramientas o enfoques que utilices.] -->
