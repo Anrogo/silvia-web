@@ -1,0 +1,447 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="100%" height="100%">
+  <defs>
+    
+    <pattern id="tejas" width="6" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(15)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#555555" stroke-width="0.7" />
+    </pattern>
+    <pattern id="sombreado-vertical" width="3" height="10" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#777777" stroke-width="0.6" />
+    </pattern>
+    <pattern id="sombreado-horizontal" width="10" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="10" y2="0" stroke="#888888" stroke-width="0.5" />
+    </pattern>
+  </defs>
+
+  <style>
+    .contorno { fill: #ffffff; stroke: #1e1e1e; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .detalle { fill: #ffffff; stroke: #2c2c2c; stroke-width: 1.0; stroke-linecap: round; stroke-linejoin: round; }
+    .trazo-fino { fill: none; stroke: #444444; stroke-width: 0.75; stroke-linecap: round; stroke-linejoin: round; }
+    .montana { fill: none; stroke: #888888; stroke-width: 0.9; stroke-linecap: round; }
+    .vano-oscuro { fill: #252525; stroke: #1e1e1e; stroke-width: 0.8; }
+    .vano-sombra { fill: #5a5a5a; stroke: #1e1e1e; stroke-width: 0.8; }
+    .tejado { fill: url(#tejas); stroke: #1e1e1e; stroke-width: 1.2; stroke-linejoin: round; }
+    .muro-sombra { fill: url(#sombreado-vertical); stroke: #1e1e1e; stroke-width: 1.2; stroke-linejoin: round; }
+  </style>
+
+  
+  <rect width="1200" height="800" fill="#ffffff" />
+
+  
+  <g id="sierra-nevada">
+    <path class="montana" d="M 24,150 L 95,168 L 155,165 L 235,178 L 320,198 L 415,195 L 520,210 L 635,228 L 710,224 L 775,212 L 855,232 L 965,242 L 1085,250 L 1175,258" />
+    <path class="montana" d="M 24,225 Q 75,232 125,255 M 165,182 L 210,215 M 235,178 L 275,212 M 310,198 L 350,225 M 640,228 L 690,248 M 775,212 L 820,238" />
+  </g>
+
+  
+  <g id="cipreses-fondo">
+    
+    <g id="grupo-cipreses">
+      <path class="detalle" d="M 32,385 C 34,335 40,295 45,288 C 50,295 56,335 58,385 Z" />
+      <path class="detalle" d="M 55,380 C 58,325 65,280 70,272 C 75,280 82,325 85,380 Z" />
+      <path class="detalle" d="M 82,375 C 86,315 94,265 100,256 C 106,265 114,315 118,375 Z" />
+      <path class="detalle" d="M 112,370 C 116,300 124,250 130,242 C 136,250 144,300 148,370 Z" />
+      <path class="detalle" d="M 145,365 C 149,308 156,268 161,260 C 166,268 173,308 177,365 Z" />
+      <path class="detalle" d="M 178,360 C 183,302 190,262 195,254 C 200,262 207,302 212,360 Z" />
+      <path class="detalle" d="M 212,355 C 217,295 224,255 229,248 C 234,255 241,295 246,355 Z" />
+      <path class="detalle" d="M 244,340 C 249,278 256,235 261,228 C 266,235 273,278 278,340 Z" />
+      <path class="detalle" d="M 278,332 C 283,275 289,240 294,232 C 299,240 305,275 310,332 Z" />
+      
+      <path class="trazo-fino" d="M 100,270 L 100,360 M 130,255 L 130,355 M 161,272 L 161,350 M 195,268 L 195,345 M 229,262 L 229,340 M 261,242 L 261,325 M 294,245 L 294,320" />
+    </g>
+
+    
+    <polygon class="tejado" points="234,335 278,300 322,335" />
+    <line class="contorno" x1="278" y1="300" x2="278" y2="335" />
+    <rect class="detalle" x="242" y="335" width="72" height="35" />
+    <path class="vano-oscuro" d="M 262,365 L 262,348 A 5,5 0 0 1 272,348 L 272,365 Z" />
+    <path class="vano-oscuro" d="M 284,365 L 284,348 A 5,5 0 0 1 294,348 L 294,365 Z" />
+  </g>
+
+  
+  <g id="palacio-carlos-v">
+    
+    <polygon class="tejado" points="540,282 615,256 882,252 1110,282 882,278" />
+    <line class="contorno" x1="882" y1="252" x2="882" y2="278" />
+
+    
+    <polygon class="contorno" points="540,282 882,278 882,395 540,395" />
+    
+    <polygon class="muro-sombra" points="882,278 1110,282 1110,395 882,395" />
+
+    
+    <line class="contorno" x1="540" y1="286" x2="1110" y2="286" />
+    <line class="contorno" x1="540" y1="340" x2="1110" y2="340" />
+    <line class="detalle" x1="540" y1="345" x2="1110" y2="345" />
+
+    
+    <line class="trazo-fino" x1="740" y1="355" x2="1110" y2="355" />
+    <line class="trazo-fino" x1="740" y1="365" x2="1110" y2="365" />
+    <line class="trazo-fino" x1="740" y1="375" x2="1110" y2="375" />
+    <line class="trazo-fino" x1="740" y1="385" x2="1110" y2="385" />
+
+    
+    <path class="vano-oscuro" d="M 652,332 L 652,315 A 6,6 0 0 1 664,315 L 664,332 Z" />
+
+    
+    <g id="ventanas-carlos-v-oeste">
+      
+      <line class="trazo-fino" x1="744" y1="286" x2="744" y2="340" />
+      <circle class="detalle" cx="755" cy="296" r="4" />
+      <polygon class="detalle" points="748,308 755,303 762,308" />
+      <rect class="vano-sombra" x="750" y="309" width="10" height="24" />
+      <circle class="vano-oscuro" cx="755" cy="350" r="3" />
+      <path class="vano-oscuro" d="M 751,380 L 751,367 A 4,4 0 0 1 759,367 L 759,380 Z" />
+
+      
+      <line class="trazo-fino" x1="766" y1="286" x2="766" y2="340" />
+      <circle class="detalle" cx="777" cy="296" r="4" />
+      <polygon class="detalle" points="770,308 777,303 784,308" />
+      <rect class="vano-sombra" x="772" y="309" width="10" height="24" />
+      <circle class="vano-oscuro" cx="777" cy="350" r="3" />
+      <path class="vano-oscuro" d="M 773,380 L 773,367 A 4,4 0 0 1 781,367 L 781,380 Z" />
+
+      
+      <line class="trazo-fino" x1="788" y1="286" x2="788" y2="340" />
+      <circle class="detalle" cx="799" cy="296" r="4" />
+      <polygon class="detalle" points="792,308 799,303 806,308" />
+      <rect class="vano-sombra" x="794" y="309" width="10" height="24" />
+      <circle class="vano-oscuro" cx="799" cy="350" r="3" />
+      <path class="vano-oscuro" d="M 795,380 L 795,367 A 4,4 0 0 1 803,367 L 803,380 Z" />
+
+      
+      <line class="trazo-fino" x1="810" y1="286" x2="810" y2="340" />
+      <circle class="detalle" cx="821" cy="296" r="4" />
+      <polygon class="detalle" points="814,308 821,303 828,308" />
+      <rect class="vano-sombra" x="816" y="309" width="10" height="24" />
+      <circle class="vano-oscuro" cx="821" cy="350" r="3" />
+      <path class="vano-oscuro" d="M 817,380 L 817,367 A 4,4 0 0 1 825,367 L 825,380 Z" />
+
+      
+      <line class="trazo-fino" x1="832" y1="286" x2="832" y2="340" />
+      <circle class="detalle" cx="843" cy="296" r="4" />
+      <polygon class="detalle" points="836,308 843,303 850,308" />
+      <rect class="vano-sombra" x="838" y="309" width="10" height="24" />
+      <circle class="vano-oscuro" cx="843" cy="350" r="3" />
+      <path class="vano-oscuro" d="M 839,380 L 839,367 A 4,4 0 0 1 847,367 L 847,380 Z" />
+
+      
+      <line class="trazo-fino" x1="854" y1="286" x2="854" y2="340" />
+      <circle class="detalle" cx="865" cy="296" r="4" />
+      <polygon class="detalle" points="858,308 865,303 872,308" />
+      <rect class="vano-sombra" x="860" y="309" width="10" height="24" />
+      <circle class="vano-oscuro" cx="865" cy="350" r="3" />
+      <path class="vano-oscuro" d="M 861,380 L 861,367 A 4,4 0 0 1 869,367 L 869,380 Z" />
+    </g>
+
+    
+    <g id="portada-carlos-v-sur">
+      
+      <circle class="detalle" cx="898" cy="296" r="3.5" />
+      <rect class="vano-sombra" x="894" y="308" width="8" height="24" />
+      <circle class="vano-oscuro" cx="898" cy="350" r="2.5" />
+      <path class="vano-oscuro" d="M 895,380 L 895,367 A 3,3 0 0 1 901,367 L 901,380 Z" />
+
+      <circle class="detalle" cx="916" cy="296" r="3.5" />
+      <rect class="vano-sombra" x="912" y="308" width="8" height="24" />
+      <circle class="vano-oscuro" cx="916" cy="350" r="2.5" />
+      <path class="vano-oscuro" d="M 913,380 L 913,367 A 3,3 0 0 1 919,367 L 919,380 Z" />
+
+      <circle class="detalle" cx="934" cy="296" r="3.5" />
+      <rect class="vano-sombra" x="930" y="308" width="8" height="24" />
+      <circle class="vano-oscuro" cx="934" cy="350" r="2.5" />
+      <path class="vano-oscuro" d="M 931,380 L 931,367 A 3,3 0 0 1 937,367 L 937,380 Z" />
+
+      <circle class="detalle" cx="952" cy="296" r="3.5" />
+      <rect class="vano-sombra" x="948" y="308" width="8" height="24" />
+      <circle class="vano-oscuro" cx="952" cy="350" r="2.5" />
+      <path class="vano-oscuro" d="M 949,380 L 949,367 A 3,3 0 0 1 955,367 L 955,380 Z" />
+
+      
+      <rect class="detalle" x="974" y="284" width="62" height="56" />
+      <path class="vano-oscuro" d="M 980,338 L 980,316 A 6,7 0 0 1 992,316 L 992,338 Z" />
+      <path class="vano-oscuro" d="M 998,338 L 998,312 A 7,8 0 0 1 1012,312 L 1012,338 Z" />
+      <path class="vano-oscuro" d="M 1018,338 L 1018,316 A 6,7 0 0 1 1030,316 L 1030,338 Z" />
+      <circle class="detalle" cx="986" cy="298" r="4.5" />
+      <circle class="detalle" cx="1005" cy="297" r="5.5" />
+      <circle class="detalle" cx="1024" cy="298" r="4.5" />
+
+      
+      <circle class="detalle" cx="1050" cy="296" r="3.5" />
+      <rect class="vano-sombra" x="1046" y="308" width="8" height="24" />
+      <circle class="detalle" cx="1068" cy="296" r="3.5" />
+      <rect class="vano-sombra" x="1064" y="308" width="8" height="24" />
+      <circle class="detalle" cx="1086" cy="296" r="3.5" />
+      <rect class="vano-sombra" x="1082" y="308" width="8" height="24" />
+    </g>
+  </g>
+
+  
+  <g id="torre-comares">
+    
+    <line class="contorno" x1="422" y1="122" x2="422" y2="144" />
+    <line class="detalle" x1="418" y1="128" x2="426" y2="128" />
+    <polygon class="tejado" points="405,174 422,144 439,174" />
+    <line class="contorno" x1="422" y1="144" x2="422" y2="174" />
+
+    
+    <rect class="contorno" x="401" y="174" width="42" height="22" />
+    <path class="vano-oscuro" d="M 408,194 L 408,183 A 3,3 0 0 1 414,183 L 414,194 Z" />
+    <path class="vano-oscuro" d="M 419,194 L 419,183 A 3,3 0 0 1 425,183 L 425,194 Z" />
+    <path class="vano-oscuro" d="M 430,194 L 430,183 A 3,3 0 0 1 436,183 L 436,194 Z" />
+
+    
+    <rect class="contorno" x="392" y="196" width="60" height="39" />
+    <line class="detalle" x1="392" y1="201" x2="452" y2="201" />
+    <path class="vano-oscuro" d="M 399,232 L 399,212 A 3.5,4 0 0 1 406,212 L 406,232 Z" />
+    <path class="vano-oscuro" d="M 412,232 L 412,212 A 3.5,4 0 0 1 419,212 L 419,232 Z" />
+    <path class="vano-oscuro" d="M 425,232 L 425,212 A 3.5,4 0 0 1 432,212 L 432,232 Z" />
+    <path class="vano-oscuro" d="M 438,232 L 438,212 A 3.5,4 0 0 1 445,212 L 445,232 Z" />
+
+    
+    <polygon class="contorno" points="315,245 435,235 435,555 315,520" />
+    <polygon class="muro-sombra" points="435,235 500,245 500,535 435,555" />
+
+    
+    <path class="contorno" d="M 315,245 L 315,237 L 318,233 L 321,237 L 321,244 L 327,244 L 327,236 L 330,232 L 333,236 L 333,243 L 339,243 L 339,235 L 342,231 L 345,235 L 345,242 L 351,242 L 351,234 L 354,230 L 357,234 L 357,241 L 363,241 L 363,233 L 366,229 L 369,233 L 369,240 L 375,240 L 375,232 L 378,228 L 381,232 L 381,239 L 387,239 L 387,231 L 390,227 L 393,231 L 393,238 L 399,238 L 399,230 L 402,226 L 405,230 L 405,237 L 411,237 L 411,229 L 414,225 L 417,229 L 417,236 L 423,236 L 423,228 L 426,224 L 429,228 L 429,235 L 435,235" />
+    <path class="contorno" d="M 435,235 L 441,229 L 441,236 L 447,237 L 447,230 L 453,231 L 453,238 L 459,239 L 459,232 L 465,233 L 465,240 L 471,241 L 471,234 L 477,235 L 477,242 L 483,243 L 483,236 L 489,237 L 489,244 L 495,245 L 495,238 L 500,239 L 500,245" />
+
+    
+    <path class="trazo-fino" d="M 322,275 L 365,272 M 385,295 L 428,292 M 325,318 L 375,315 M 330,378 L 422,374 M 322,455 L 385,462 M 442,300 L 485,305 M 445,380 L 492,384" />
+
+    
+    <g id="ventanas-abovedadas-comares">
+      <path class="vano-oscuro" d="M 344,358 L 344,347 A 3.5,4.5 0 0 1 351,347 L 351,358 Z" />
+      <path class="vano-oscuro" d="M 356,358 L 356,347 A 3.5,4.5 0 0 1 363,347 L 363,358 Z" />
+      <path class="vano-oscuro" d="M 368,358 L 368,347 A 3.5,4.5 0 0 1 375,347 L 375,358 Z" />
+      <path class="vano-oscuro" d="M 380,358 L 380,347 A 3.5,4.5 0 0 1 387,347 L 387,358 Z" />
+      <path class="vano-oscuro" d="M 392,358 L 392,347 A 3.5,4.5 0 0 1 399,347 L 399,358 Z" />
+    </g>
+
+    
+    <g id="ajimeces-embajadores">
+      
+      <path class="vano-sombra" d="M 345,400 L 345,396 A 2,2.5 0 0 1 349,396 L 349,400 Z" />
+      <path class="vano-sombra" d="M 351,400 L 351,396 A 2,2.5 0 0 1 355,396 L 355,400 Z" />
+      <path class="vano-sombra" d="M 368,400 L 368,396 A 2.5,2.5 0 0 1 373,396 L 373,400 Z" />
+      <path class="vano-sombra" d="M 375,400 L 375,396 A 2.5,2.5 0 0 1 380,396 L 380,400 Z" />
+      <path class="vano-sombra" d="M 392,400 L 392,396 A 2,2.5 0 0 1 396,396 L 396,400 Z" />
+      <path class="vano-sombra" d="M 398,400 L 398,396 A 2,2.5 0 0 1 402,396 L 402,400 Z" />
+
+      
+      <rect class="detalle" x="343" y="405" width="14" height="22" />
+      <path class="vano-oscuro" d="M 344,426 L 344,410 A 2.8,3.5 0 0 1 349.5,410 L 349.5,426 Z" />
+      <path class="vano-oscuro" d="M 350.5,426 L 350.5,410 A 2.8,3.5 0 0 1 356,410 L 356,426 Z" />
+
+      
+      <rect class="detalle" x="366" y="405" width="16" height="22" />
+      <path class="vano-oscuro" d="M 367.5,426 L 367.5,410 A 3,3.5 0 0 1 373.5,410 L 373.5,426 Z" />
+      <path class="vano-oscuro" d="M 374.5,426 L 374.5,410 A 3,3.5 0 0 1 380.5,410 L 380.5,426 Z" />
+
+      
+      <rect class="detalle" x="390" y="405" width="14" height="22" />
+      <path class="vano-oscuro" d="M 391,426 L 391,410 A 2.8,3.5 0 0 1 396.5,410 L 396.5,426 Z" />
+      <path class="vano-oscuro" d="M 397.5,426 L 397.5,410 A 2.8,3.5 0 0 1 403,410 L 403,426 Z" />
+    </g>
+
+    
+    <g id="ventanas-abovedadas-comares-lado">
+      <path class="vano-oscuro" d="M 451,357 L 451,347 A 1.8,2.5 0 0 1 454.5,347 L 454.5,357 Z" />
+      <path class="vano-oscuro" d="M 458,357 L 458,347 A 1.8,2.5 0 0 1 461.5,347 L 461.5,357 Z" />
+      <path class="vano-oscuro" d="M 465,357 L 465,347 A 1.8,2.5 0 0 1 468.5,347 L 468.5,357 Z" />
+      <path class="vano-oscuro" d="M 472,357 L 472,347 A 1.8,2.5 0 0 1 475.5,347 L 475.5,357 Z" />
+      <path class="vano-oscuro" d="M 479,357 L 479,347 A 1.8,2.5 0 0 1 482.5,347 L 482.5,357 Z" />
+
+      
+      <path class="vano-oscuro" d="M 451,425 L 451,408 A 3,3.5 0 0 1 457,408 L 457,425 Z" />
+      <line class="detalle" x1="454" y1="406" x2="454" y2="425" />
+      <path class="vano-oscuro" d="M 463,425 L 463,408 A 3,3.5 0 0 1 469,408 L 469,425 Z" />
+      <line class="detalle" x1="466" y1="406" x2="466" y2="425" />
+      <path class="vano-oscuro" d="M 475,425 L 475,408 A 3,3.5 0 0 1 481,408 L 481,425 Z" />
+      <line class="detalle" x1="478" y1="406" x2="478" y2="425" />
+    </g>
+  </g>
+
+  
+  <g id="edificios-centrales">
+    
+    <polygon class="tejado" points="500,315 680,310 692,298 515,302" />
+    <rect class="contorno" x="500" y="315" width="180" height="45" />
+    
+    <path class="vano-sombra" d="M 556,352 L 556,332 A 10,12 0 0 1 576,332 L 576,352 Z" />
+    <path class="vano-sombra" d="M 582,352 L 582,332 A 10,12 0 0 1 602,332 L 602,352 Z" />
+    <path class="vano-sombra" d="M 608,352 L 608,332 A 10,12 0 0 1 628,332 L 628,352 Z" />
+    <path class="vano-sombra" d="M 634,352 L 634,332 A 10,12 0 0 1 654,332 L 654,352 Z" />
+
+    
+    <polygon class="tejado" points="622,346 692,324 756,346" />
+    <rect class="contorno" x="632" y="346" width="118" height="48" />
+    
+    <path class="vano-oscuro" d="M 704,378 L 704,358 A 3.5,4 0 0 1 711,358 L 711,378 Z" />
+    <path class="vano-oscuro" d="M 718,378 L 718,358 A 3.5,4 0 0 1 725,358 L 725,378 Z" />
+    <path class="vano-oscuro" d="M 732,378 L 732,358 A 3.5,4 0 0 1 739,358 L 739,378 Z" />
+
+    
+    <polygon class="tejado" points="542,388 584,368 680,368 706,388" />
+    <rect class="contorno" x="545" y="388" width="135" height="65" />
+    <polygon class="muro-sombra" points="680,388 705,388 705,445 680,453" />
+    
+    <rect class="detalle" x="576" y="408" width="18" height="20" />
+    <path class="vano-oscuro" d="M 578,427 L 578,413 A 3.2,4 0 0 1 584.5,413 L 584.5,427 Z" />
+    <path class="vano-oscuro" d="M 585.5,427 L 585.5,413 A 3.2,4 0 0 1 592,413 L 592,427 Z" />
+    
+    <path class="vano-oscuro" d="M 632,426 L 632,416 A 2,2.5 0 0 1 636,416 L 636,426 Z" />
+    <path class="vano-oscuro" d="M 639,426 L 639,416 A 2,2.5 0 0 1 643,416 L 643,426 Z" />
+    <path class="vano-oscuro" d="M 646,426 L 646,416 A 2,2.5 0 0 1 650,416 L 650,426 Z" />
+    <path class="vano-oscuro" d="M 653,426 L 653,416 A 2,2.5 0 0 1 657,416 L 657,426 Z" />
+    <path class="vano-oscuro" d="M 660,426 L 660,416 A 2,2.5 0 0 1 664,416 L 664,426 Z" />
+
+    
+    <polygon class="tejado" points="720,402 746,388 775,402" />
+    <rect class="contorno" x="724" y="402" width="46" height="68" />
+    <path class="vano-oscuro" d="M 738,434 L 738,418 A 6,7 0 0 1 750,418 L 750,434 Z" />
+    <line class="detalle" x1="744" y1="412" x2="744" y2="434" />
+
+    
+    <polygon class="tejado" points="765,410 855,398 880,410" />
+    <rect class="contorno" x="765" y="410" width="95" height="55" />
+    <path class="vano-sombra" d="M 777,438 L 777,424 A 5,6 0 0 1 787,424 L 787,438 Z" />
+    <path class="vano-sombra" d="M 795,438 L 795,424 A 5,6 0 0 1 805,424 L 805,438 Z" />
+    <path class="vano-sombra" d="M 813,438 L 813,424 A 5,6 0 0 1 823,424 L 823,438 Z" />
+    <path class="vano-sombra" d="M 831,434 L 831,422 A 4,5 0 0 1 839,422 L 839,434 Z" />
+  </g>
+
+  
+  <g id="edificios-izquierda">
+    
+    <polygon class="tejado" points="52,398 88,374 124,398" />
+    <rect class="contorno" x="55" y="398" width="67" height="130" />
+    
+    <path class="vano-sombra" d="M 60,414 L 60,404 A 3.5,4 0 0 1 67,404 L 67,414 Z" />
+    <path class="vano-sombra" d="M 70,414 L 70,404 A 3.5,4 0 0 1 77,404 L 77,414 Z" />
+    <path class="vano-sombra" d="M 80,414 L 80,404 A 3.5,4 0 0 1 87,404 L 87,414 Z" />
+    <path class="vano-sombra" d="M 90,414 L 90,404 A 3.5,4 0 0 1 97,404 L 97,414 Z" />
+    <path class="vano-sombra" d="M 100,414 L 100,404 A 3.5,4 0 0 1 107,404 L 107,414 Z" />
+    <path class="vano-sombra" d="M 110,414 L 110,404 A 3.5,4 0 0 1 117,404 L 117,414 Z" />
+    
+    <path class="vano-sombra" d="M 66,448 L 66,435 A 3.5,4 0 0 1 73,435 L 73,448 Z" />
+    <path class="vano-sombra" d="M 80,448 L 80,435 A 3.5,4 0 0 1 87,435 L 87,448 Z" />
+    <path class="vano-sombra" d="M 94,448 L 94,435 A 3.5,4 0 0 1 101,435 L 101,448 Z" />
+    <path class="vano-sombra" d="M 108,448 L 108,435 A 3.5,4 0 0 1 115,435 L 115,448 Z" />
+
+    
+    <polygon class="tejado" points="118,395 140,382 238,385 238,398" />
+    <rect class="contorno" x="118" y="398" width="120" height="115" />
+    
+    <path class="vano-sombra" d="M 122,418 L 122,408 A 6,7 0 0 1 134,408 L 134,418 Z" />
+    <path class="vano-sombra" d="M 137,418 L 137,408 A 6,7 0 0 1 149,408 L 149,418 Z" />
+    <path class="vano-sombra" d="M 152,418 L 152,408 A 6,7 0 0 1 164,408 L 164,418 Z" />
+    <path class="vano-sombra" d="M 167,418 L 167,408 A 6,7 0 0 1 179,408 L 179,418 Z" />
+    <path class="vano-sombra" d="M 182,418 L 182,408 A 6,7 0 0 1 194,408 L 194,418 Z" />
+    <path class="vano-sombra" d="M 197,418 L 197,408 A 6,7 0 0 1 209,408 L 209,418 Z" />
+    <path class="vano-sombra" d="M 212,418 L 212,408 A 6,7 0 0 1 224,408 L 224,418 Z" />
+    
+    <path class="vano-oscuro" d="M 171,460 L 171,438 A 7.5,8.5 0 0 1 186,438 L 186,460 Z" />
+    <line class="detalle" x1="178.5" y1="430" x2="178.5" y2="460" />
+
+    
+    <rect class="contorno" x="238" y="395" width="77" height="75" />
+    <rect class="vano-sombra" x="242" y="405" width="69" height="18" />
+    <rect class="vano-sombra" x="242" y="432" width="69" height="20" />
+    
+    <line class="detalle" x1="255" y1="395" x2="255" y2="465" />
+    <line class="detalle" x1="276" y1="395" x2="276" y2="465" />
+    <line class="detalle" x1="297" y1="395" x2="297" y2="465" />
+    <line class="contorno" x1="238" y1="423" x2="315" y2="423" />
+    <line class="contorno" x1="238" y1="452" x2="315" y2="452" />
+  </g>
+
+  
+  <g id="murallas">
+    
+    <path class="contorno" d="M 435,450 L 545,445 L 545,515 L 435,555 Z" />
+    <path class="trazo-fino" d="M 442,468 L 538,465 M 442,485 L 538,482" />
+    
+    <path class="contorno" d="M 435,450 L 435,441 L 438,437 L 441,441 L 441,449 L 447,449 L 447,440 L 450,436 L 453,440 L 453,448 L 459,448 L 459,439 L 462,435 L 465,439 L 465,447 L 471,447 L 471,438 L 474,434 L 477,438 L 477,446 L 483,446 L 483,437 L 486,433 L 489,437 L 489,445 L 495,445 L 495,436 L 498,432 L 501,436 L 501,444 L 510,444 L 510,435 L 513,431 L 516,435 L 516,443 L 524,443 L 524,434 L 527,430 L 530,434 L 530,442 L 538,442 L 538,433 L 541,429 L 544,433 L 544,441" />
+
+    
+    <rect class="contorno" x="860" y="445" width="165" height="75" />
+    <path class="trazo-fino" d="M 865,465 L 1018,465 M 865,482 L 1018,482" />
+    <path class="contorno" d="M 860,445 L 860,436 L 863,432 L 866,436 L 866,444 L 874,444 L 874,435 L 877,431 L 880,435 L 880,443 L 888,443 L 888,434 L 891,430 L 894,434 L 894,442 L 902,442 L 902,433 L 905,429 L 908,433 L 908,441 L 916,441 L 916,432 L 919,428 L 922,432 L 922,440 L 930,440 L 930,431 L 933,427 L 936,431 L 936,439 L 944,439 L 944,430 L 947,426 L 950,430 L 950,438 L 958,438 L 958,429 L 961,425 L 964,429 L 964,437 L 972,437 L 972,428 L 975,424 L 978,428 L 978,436" />
+
+    
+    <polygon class="contorno" points="1022,380 1095,380 1095,540 1022,540" />
+    <polygon class="muro-sombra" points="1095,380 1120,388 1120,535 1095,540" />
+    
+    <path class="vano-oscuro" d="M 1046,442 L 1046,436 A 2,2.5 0 0 1 1050,436 L 1050,442 Z" />
+    <path class="vano-oscuro" d="M 1068,442 L 1068,436 A 2,2.5 0 0 1 1072,436 L 1072,442 Z" />
+    <path class="vano-oscuro" d="M 1046,492 L 1046,485 A 2,2.5 0 0 1 1050,485 L 1050,492 Z" />
+    
+    <path class="contorno" d="M 1022,380 L 1022,371 L 1025,367 L 1028,371 L 1028,379 L 1036,379 L 1036,370 L 1039,366 L 1042,370 L 1042,378 L 1050,378 L 1050,369 L 1053,365 L 1056,369 L 1056,377 L 1064,377 L 1064,368 L 1067,364 L 1070,368 L 1070,376 L 1078,376 L 1078,367 L 1081,363 L 1084,367 L 1084,375 L 1092,375 L 1092,366 L 1095,366 L 1095,380" />
+  </g>
+
+  
+  <g id="bosque-sabika">
+    
+    <path class="contorno" d="M 1018,385 C 1010,360 1022,340 1032,332 C 1038,315 1052,300 1062,312 C 1072,320 1085,335 1082,355 C 1095,360 1102,372 1098,380" />
+    <path class="trazo-fino" d="M 1035,342 Q 1048,335 1058,348 M 1045,322 Q 1058,318 1068,332" />
+    <path class="contorno" d="M 1112,375 C 1115,355 1130,342 1142,348 C 1152,332 1168,335 1175,350 C 1185,358 1185,375 1175,385" />
+
+    
+    <path d="
+      M 25,520 
+      C 35,495 55,492 68,505 
+      C 80,485 105,485 118,502 
+      C 132,480 165,478 180,498 
+      C 198,472 232,475 245,495 
+      C 262,468 298,470 315,492 
+      C 332,478 360,482 375,505 
+      C 392,515 415,528 435,555 
+      C 452,532 478,515 495,522 
+      C 512,495 545,488 565,505 
+      C 582,482 615,478 632,495 
+      C 642,465 665,442 685,452 
+      C 702,448 722,462 732,482 
+      C 752,472 778,480 792,502 
+      C 812,485 845,485 862,505 
+      C 882,482 918,482 935,502 
+      C 955,480 995,482 1015,505 
+      C 1035,490 1075,490 1095,512 
+      C 1115,495 1155,495 1180,515
+      L 1180,640 L 25,640 Z" fill="#ffffff" stroke="none" />
+
+    
+    <path class="contorno" d="
+      M 25,520 
+      C 35,495 55,492 68,505 
+      C 80,485 105,485 118,502 
+      C 132,480 165,478 180,498 
+      C 198,472 232,475 245,495 
+      C 262,468 298,470 315,492 
+      C 332,478 360,482 375,505 
+      C 392,515 415,528 435,555 
+      C 452,532 478,515 495,522 
+      C 512,495 545,488 565,505 
+      C 582,482 615,478 632,495 
+      C 642,465 665,442 685,452 
+      C 702,448 722,462 732,482 
+      C 752,472 778,480 792,502 
+      C 812,485 845,485 862,505 
+      C 882,482 918,482 935,502 
+      C 955,480 995,482 1015,505 
+      C 1035,490 1075,490 1095,512 
+      C 1115,495 1155,495 1180,515" fill="none" />
+
+    
+    <path class="detalle" d="M 772,585 C 775,540 780,505 785,496 C 790,505 795,540 798,585 Z" />
+    <line class="trazo-fino" x1="785" y1="505" x2="785" y2="578" />
+
+    
+    <path class="detalle" d="M 38,575 C 52,545 85,542 105,562 C 125,538 165,535 188,558 C 215,535 255,538 275,565" fill="none" />
+    <path class="detalle" d="M 310,565 C 330,542 365,540 385,560 C 405,550 425,560 435,585" fill="none" />
+    <path class="detalle" d="M 455,575 C 475,548 515,542 538,562 C 562,535 605,532 630,555 C 655,538 692,542 712,568 C 728,555 748,562 755,585" fill="none" />
+    <path class="detalle" d="M 885,555 C 908,532 945,532 968,552 C 992,530 1032,532 1052,555" fill="none" />
+
+    
+    <path class="trazo-fino" d="M 72,522 Q 85,515 95,525 M 142,515 Q 158,508 172,518 M 208,512 Q 225,505 238,518 M 275,515 Q 290,508 302,520 M 522,522 Q 538,515 552,525 M 592,515 Q 608,508 622,520 M 665,485 Q 682,478 695,490 M 825,518 Q 842,512 855,522 M 898,512 Q 915,505 928,518 M 968,515 Q 985,508 998,520" />
+  </g>
+</svg>

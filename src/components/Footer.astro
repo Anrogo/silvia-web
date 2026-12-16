@@ -1,9 +1,9 @@
 ---
-import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import Value from './Value.astro';
 import { site, fullNav, telHref, whatsappHref, externalHref } from '../lib/site';
 import { getCollection } from 'astro:content';
+import LogoMark from './LogoMark.astro';
 
 const specialties = (await getCollection('specialties')).sort((a, b) => a.data.order - b.data.order);
 const year = new Date().getFullYear();
@@ -15,7 +15,7 @@ const doctoralia = externalHref(site.contact.doctoraliaUrl);
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <Logo compact />
+      <LogoMark compact />
       <p class="footer-credential">
         {site.brand.jobTitle} · Nº colegiada <Value value={site.brand.collegiateNumber} />
       </p>

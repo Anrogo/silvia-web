@@ -127,6 +127,12 @@ a:hover { color: var(--purple-dark); }
 }
 .container-narrow { max-width: calc(820px + var(--gutter) * 2); }
 
+.highlighted-background {
+  background: var(--lavender);
+  padding: 32px;
+  border-radius: 20px;
+}
+
 .section { padding-block: clamp(64px, 9vw, 112px); }
 .section-tight { padding-block: clamp(48px, 6vw, 72px); }
 .section-white { background: var(--surface); }

@@ -82,7 +82,7 @@ const highlights = [
 
   <!-- Especialidades -->
   <section class="section" aria-labelledby="especialidades-title">
-    <div class="container">
+    <div class="container highlighted-background">
       <div class="section-head reveal">
         <p class="eyebrow">¿En qué puedo ayudarte?</p>
         <h2 id="especialidades-title">Psicóloga en Granada para lo que <em>te preocupa</em></h2>
@@ -146,7 +146,7 @@ const highlights = [
 
   <!-- Opiniones -->
   <section class="section section-white" aria-labelledby="opiniones-title">
-    <div class="container">
+    <div class="container highlighted-background">
       <div class="section-head reveal">
         <p class="eyebrow">Experiencias reales</p>
         <h2 id="opiniones-title">Lo que cuentan quienes <em>han confiado en mí</em></h2>
@@ -172,7 +172,7 @@ const highlights = [
   <!-- Contacto: on the home page the form is inline instead of a link to /contacto -->
   <section id="contacto" class="section contact-section" aria-labelledby="contacto-title" data-hides-sticky-cta>
     <GranadaSkyline class="contact-skyline" />
-    <div class="container">
+    <div class="container highlighted-background">
       <div class="section-head reveal">
         <p class="eyebrow">Contacto</p>
         <h2 id="contacto-title">Empecemos por <em>una conversación</em></h2>
@@ -231,9 +231,11 @@ const highlights = [
     position: relative;
     overflow: hidden;
     scroll-margin-top: var(--header-h);
-    background:
+    padding-bottom: clamp(200px, 46vw, 280px);
+    /* background:
       radial-gradient(circle at 10% 0%, rgba(255, 255, 255, 0.9), transparent 45%),
-      linear-gradient(160deg, #f3ecf8, var(--lavender));
+      linear-gradient(160deg, #ede3f5, var(--lavender)); */
+    background: var(--surface);
     border-top: 1px solid var(--border);
   }
   .contact-section .container { position: relative; z-index: 1; }
@@ -241,7 +243,7 @@ const highlights = [
     position: absolute;
     right: 0;
     bottom: 0;
-    width: min(720px, 100%);
+    width: min(560px, 100%);
     height: auto;
     pointer-events: none;
   }

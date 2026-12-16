@@ -20,7 +20,7 @@ const crumbs = [{ href: '/contacto', label: 'Contacto' }];
     intro="Si sientes que es el momento de pedir ayuda, estaré encantada de escucharte y resolver tus dudas sin compromiso."
     crumbs={crumbs}
   />
-  <section class="section-tight">
+  <section class="section-tight contact-page">
     <div class="container layout">
       <ContactDetails />
       <ContactForm />
@@ -29,6 +29,11 @@ const crumbs = [{ href: '/contacto', label: 'Contacto' }];
 </BaseLayout>
 
 <style>
+  .contact-page {
+    background:
+      radial-gradient(circle at 10% 0%, #ffffffe6, transparent 45%),
+      linear-gradient(160deg, #c4aed5, var(--lavender));
+  }
   .layout { display: grid; gap: 32px; align-items: start; }
   @media (min-width: 1024px) {
     .layout { grid-template-columns: 5fr 7fr; gap: 48px; }
