@@ -32,7 +32,7 @@ const {
     display: grid;
     gap: 24px;
     justify-items: start;
-    padding: clamp(32px, 5vw, 56px);
+    padding: clamp(32px, 5vw, 56px) clamp(32px, 5vw, 56px) clamp(140px, 38vw, 180px);
     border-radius: var(--radius-lg);
     border: 1px solid var(--border);
     background:
@@ -44,13 +44,19 @@ const {
   .cta p { margin: 0; max-width: 460px; }
   .cta :global(.cta-skyline) {
     position: absolute;
-    right: 0;
+    left: 50%;
     bottom: 0;
-    width: min(460px, 90%);
+    width: min(260px, 72vw);
     height: auto;
+    transform: translateX(-50%);
     pointer-events: none;
   }
-  @media (min-width: 900px) {
-    .cta { grid-template-columns: 1fr auto; align-items: center; padding-right: clamp(56px, 30%, 380px); }
+  @media (min-width: 1100px) {
+    .cta {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      padding: clamp(32px, 5vw, 56px) clamp(32px, 5vw, 56px) clamp(160px, 17vw, 190px);
+    }
+    .cta :global(.cta-skyline) { width: min(320px, 30%); }
   }
 </style>
