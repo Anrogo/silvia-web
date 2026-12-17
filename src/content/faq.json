@@ -2,7 +2,7 @@
   "items": [
     {
       "question": "¿Cuánto duran las sesiones?",
-      "answer": "Las sesiones individuales duran [PENDIENTE: duración] minutos y las de terapia de pareja, [PENDIENTE: duración] minutos.",
+      "answer": "Las sesiones individuales duran 90 minutos si es la primera sesión y 60 minutos el resto. Las de terapia de pareja siempre son de 90 minutos.",
       "home": true
     },
     {
@@ -22,12 +22,12 @@
     },
     {
       "question": "¿Con qué frecuencia son las sesiones?",
-      "answer": "Lo habitual es empezar con sesiones [PENDIENTE: semanales o quincenales] y espaciarlas a medida que avanzas. La frecuencia se decide juntos según tu situación y tus objetivos.",
+      "answer": "Habitualmente, recomiendo comenzar con sesiones semanales para poder dar continuidad al proceso terapéutico y establecer una buena base de trabajo.\n\nNo obstante, la frecuencia se acuerda de manera individualizada, teniendo en cuenta las necesidades, circunstancias personales y posibilidades de cada paciente. A medida que avanzamos en terapia y se van consolidando los cambios, podemos espaciar progresivamente las sesiones.",
       "home": false
     },
     {
       "question": "¿Qué pasa si necesito cancelar o cambiar una cita?",
-      "answer": "Puedes cambiar o cancelar tu cita avisando con al menos [PENDIENTE: horas] horas de antelación. [PENDIENTE: condiciones si se avisa más tarde].",
+      "answer": "Entiendo que pueden surgir imprevistos y que, en ocasiones, sea necesario modificar una cita. Por ello, te agradeceré que, si necesitas cancelar o cambiar tu sesión, me avises con al menos 24 horas de antelación.\n\nLas cancelaciones realizadas fuera de este plazo podrán conllevar el abono de la sesión reservada, salvo circunstancias excepcionales.\n\nDe esta manera, podemos respetar el tiempo de ambas partes y facilitar que otras personas que necesitan atención psicológica puedan acceder a ese espacio.",
       "home": false
     }
   ]

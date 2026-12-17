@@ -2,12 +2,16 @@
 title: Cómo trabajo
 seo:
   title: Psicóloga cognitivo-conductual en Granada · Cómo trabajo
-  description: "Terapia cognitivo-conductual en Granada y online. Un proceso claro en cuatro fases: evaluación, objetivos, intervención y seguimiento."
+  description: 'Terapia cognitivo-conductual en Granada y online. Un proceso claro en cuatro fases: evaluación, objetivos, intervención y seguimiento.'
 ---
 
-La **terapia cognitivo-conductual** parte de una idea sencilla: lo que pensamos, lo que sentimos y lo que hacemos están conectados. Cuando entendemos cómo se influyen entre sí, podemos cambiar los patrones que mantienen el malestar.
+Mi principal enfoque de trabajo es la **terapia cognitivo-conductual**, que nos permite comprender la relación que existe entre nuestros pensamientos, emociones y comportamientos, así como identificar aquellos patrones que pueden estar contribuyendo a nuestro malestar.
 
-Es un enfoque práctico, estructurado y con amplio respaldo científico. No se trata solo de hablar de lo que te pasa, sino de comprenderlo y de aprender herramientas concretas para afrontarlo.
+Además, integro herramientas procedentes de las terapias de tercera generación, técnicas de regulación emocional, estrategias de aceptación, psicoeducación y recursos relacionados con el apego y el abordaje del trauma, siempre en función de las necesidades de cada persona.
+
+Me gusta que las sesiones sean dinámicas y participativas. Por ello, suelo incorporar ejercicios prácticos, materiales terapéuticos y herramientas que permitan trasladar lo trabajado en consulta a situaciones reales del día a día.
+
+No todas las personas necesitan lo mismo ni todos los procesos terapéuticos siguen el mismo camino. Por eso, adapto mi manera de trabajar a cada paciente, manteniendo como base el rigor científico y una atención cercana y personalizada.
 
 ## Herramientas que utilizo
 
@@ -17,5 +21,3 @@ Es un enfoque práctico, estructurado y con amplio respaldo científico. No se t
 - **Exposición gradual** a lo que has ido evitando, siempre a tu ritmo.
 - **Entrenamiento en habilidades:** comunicación, asertividad, resolución de problemas y límites.
 - **Tareas entre sesiones** para llevar lo trabajado a tu día a día.
-
-<!-- [PENDIENTE: revisar y añadir otras herramientas o enfoques que utilices.] -->
