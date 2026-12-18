@@ -8,7 +8,7 @@ seo:
   description: Tratamiento psicológico de la depresión y el bajo estado de ánimo desde un enfoque cognitivo-conductual, cercano y basado en la evidencia. Granada y online.
 ---
 
-Hay etapas en las que todo cuesta más: levantarse, ver a otras personas o disfrutar de lo que antes te gustaba. No es falta de voluntad: el estado de ánimo bajo afecta a la energía, al pensamiento y al cuerpo.
+Hay etapas en las que incluso las actividades más sencillas requieren un gran esfuerzo. La tristeza, la apatía, la pérdida de interés o la sensación de vacío pueden dificultar nuestra vida cotidiana. Trabajaremos de manera progresiva para comprender tu malestar, recuperar actividades significativas y desarrollar recursos que favorezcan tu bienestar emocional.
 
 ## ¿Cuándo puede ayudarte la terapia?
 

@@ -9,7 +9,7 @@ seo:
   description: Terapia psicológica para mejorar la autoestima, reducir la autocrítica y construir una relación más amable contigo. Consulta en Granada y online.
 ---
 
-La forma en la que te hablas influye en cómo te sientes, en las decisiones que tomas y en cómo te relacionas con los demás. Cuando la voz interna es muy exigente o crítica, es fácil sentir que nunca es suficiente.
+La forma en la que nos hablamos, nos valoramos y nos relacionamos con nosotros mismos influye en muchas áreas de nuestra vida. Trabajaremos para identificar la autocrítica, la inseguridad y la autoexigencia, favoreciendo una relación contigo más sana, realista y respetuosa.
 
 ## ¿Cuándo puede ayudarte la terapia?
 

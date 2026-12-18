@@ -1,5 +1,5 @@
 ---
-title: Insomnio y trastornos del sueño
+title: Insomnio y dificultades del sueño
 order: 14
 icon: moon
 short: Vuelve a descansar abordando los hábitos y preocupaciones que alteran tu sueño.
@@ -8,7 +8,7 @@ seo:
   description: Tratamiento psicológico del insomnio con técnicas cognitivo-conductuales para dormir mejor y recuperar un descanso reparador. Granada y online.
 ---
 
-Dormir mal afecta a todo: al ánimo, a la concentración y a la forma en que afrontamos el día. Muchas veces el insomnio se mantiene por la propia preocupación por no dormir y por hábitos que, sin darnos cuenta, lo empeoran.
+Dormir mal no solo afecta a nuestro descanso, sino también a nuestro estado de ánimo, concentración y capacidad para afrontar el día. Trabajaremos sobre los hábitos, pensamientos y comportamientos que pueden estar interfiriendo en tu sueño, incorporando estrategias que favorezcan un descanso más saludable.
 
 ## ¿Cuándo puede ayudarte la terapia?
 

@@ -8,7 +8,7 @@ seo:
   description: Terapia de pareja en Granada y online para mejorar la comunicación, gestionar los conflictos y cuidar el vínculo. Enfoque cognitivo-conductual.
 ---
 
-Todas las parejas atraviesan etapas difíciles. Cuando las discusiones se repiten, la distancia crece o cuesta hablar sin hacerse daño, contar con un espacio neutral puede ayudaros a entender qué está pasando y decidir cómo queréis seguir.
+Las dificultades de comunicación, los conflictos repetitivos, la distancia emocional o las diferencias en las necesidades de cada miembro pueden desgastar una relación. La terapia de pareja ofrece un espacio neutral en el que comprender lo que está ocurriendo, aprender nuevas formas de relacionarse y tomar decisiones conscientes sobre el vínculo, sin buscar culpables ni imponer un resultado.
 
 ## ¿Cuándo puede ayudaros la terapia?
 

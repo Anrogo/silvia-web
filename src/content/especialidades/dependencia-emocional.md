@@ -9,7 +9,7 @@ seo:
   description: Terapia para la dependencia emocional y las dificultades en las relaciones. Aprende a poner límites y a construir vínculos más sanos. Granada y online.
 ---
 
-Las relaciones son una de las mayores fuentes de bienestar, pero también de malestar. A veces repetimos patrones que nos hacen daño, nos olvidamos de nosotros mismos para no perder al otro o sentimos que no sabemos estar solos.
+El miedo a perder a alguien, la necesidad constante de aprobación o la dificultad para poner límites pueden hacer que nos olvidemos de nosotros mismos dentro de una relación. En terapia exploraremos estos patrones y trabajaremos para construir vínculos más equilibrados, sin renunciar a tu identidad ni a tus necesidades.
 
 ## ¿Cuándo puede ayudarte la terapia?
 

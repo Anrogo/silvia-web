@@ -8,7 +8,7 @@ seo:
   description: Acompañamiento psicológico en procesos de duelo por fallecimiento, ruptura u otras pérdidas importantes. Consulta en Granada y online.
 ---
 
-El duelo es la respuesta natural a una pérdida significativa: la muerte de un ser querido, una ruptura, una mudanza o el final de una etapa. No hay una forma correcta de vivirlo, pero a veces el dolor se queda atascado o se vuelve difícil de sostener en soledad.
+Perder a alguien, afrontar una ruptura o despedirnos de una etapa importante puede generar emociones difíciles de comprender y gestionar. Te acompañaré en este proceso, respetando tus tiempos y tu manera de vivir la pérdida, sin exigirte que estés bien antes de estar preparado para ello.
 
 ## ¿Cuándo puede ayudarte la terapia?
 

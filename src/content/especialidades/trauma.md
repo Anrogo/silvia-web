@@ -9,7 +9,7 @@ seo:
   description: Acompañamiento psicológico para procesar experiencias traumáticas o difíciles en un entorno seguro. Psicóloga sanitaria en Granada y online.
 ---
 
-Algunas experiencias dejan huella mucho tiempo después de haber ocurrido. Pueden aparecer recuerdos que irrumpen sin avisar, reacciones intensas ante ciertas situaciones o la sensación de estar siempre en guardia.
+Algunas experiencias del pasado pueden seguir influyendo en nuestra forma de sentir, pensar y relacionarnos en el presente. En terapia trabajaremos para comprender el impacto de estas vivencias, desarrollar recursos de regulación emocional y abordar aquello que continúa generando malestar, desde el respeto, la seguridad y sin forzar tu proceso.
 
 ## ¿Cuándo puede ayudarte la terapia?
 

@@ -9,7 +9,7 @@ seo:
   description: Terapia cognitivo-conductual para la ansiedad y el estrés en Granada y online. Aprende a calmar los síntomas y recuperar la tranquilidad en tu día a día.
 ---
 
-La ansiedad es una respuesta natural del cuerpo ante lo que percibimos como una amenaza. El problema aparece cuando esa alarma se queda encendida: preocupaciones que no paran, tensión física, dificultad para concentrarte o la sensación de que todo te supera.
+Cuando la mente no consigue desconectar, las preocupaciones se acumulan y sentimos que todo nos supera, incluso las situaciones más cotidianas pueden convertirse en un reto. En terapia trabajaremos para comprender tu ansiedad, identificar qué la mantiene y desarrollar herramientas que te permitan afrontarla de una manera diferente.
 
 ## ¿Cuándo puede ayudarte la terapia?
 
