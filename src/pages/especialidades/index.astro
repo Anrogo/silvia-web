@@ -22,7 +22,7 @@ const crumbs = [{ href: '/especialidades', label: 'Especialidades' }];
     crumbs={crumbs}
   />
   <section class="section-tight">
-    <div class="container grid grid-3">
+    <div class="container highlighted-background grid grid-3">
       {specialties.map((s) => <SpecialtyCard href={`/especialidades/${s.id}`} title={s.data.title} icon={s.data.icon} text={s.data.short} headingTag="h2" />)}
     </div>
   </section>
