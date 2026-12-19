@@ -61,6 +61,75 @@ const crumbs = [{ href: '/sobre-mi', label: 'Sobre mí' }];
   .credential strong { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 600; color: var(--ink); }
   .credential small { color: var(--ink-muted); }
   .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+  .about :global(.education-summary),
+  .about :global(.complementary-summary) {
+    margin: 24px 0;
+    padding: 8px;
+    border-radius: var(--radius);
+    background: var(--bg);
+  }
+  .about :global(.education-summary > summary),
+  .about :global(.complementary-summary > summary) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--lavender);
+    color: var(--purple);
+    cursor: pointer;
+    font-weight: 700;
+    line-height: 1.4;
+    list-style: none;
+  }
+  .about :global(.education-summary > summary::-webkit-details-marker),
+  .about :global(.complementary-summary > summary::-webkit-details-marker) {
+    display: none;
+  }
+  .about :global(.education-summary > summary::after),
+  .about :global(.complementary-summary > summary::after) {
+    width: 8px;
+    height: 8px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    content: '';
+    flex: 0 0 auto;
+    transform: rotate(45deg);
+    transition: transform 0.2s ease;
+  }
+  .about :global(.education-summary[open] > summary::after),
+  .about :global(.complementary-summary[open] > summary::after) {
+    transform: rotate(225deg);
+  }
+  .about :global(.education-cards) {
+    display: grid;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .about :global(.education-card) {
+    display: grid;
+    gap: 2px;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--surface);
+  }
+  .about :global(.education-card strong) {
+    color: var(--purple);
+    font-size: 1rem;
+  }
+  .about :global(.education-card small) {
+    color: var(--ink-muted);
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+  .about :global(.education-note) {
+    margin: 12px 8px 4px;
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
   @media (min-width: 1024px) {
     .about { grid-template-columns: 380px 1fr; gap: 72px; align-items: start; }
     .about-side { position: sticky; top: calc(var(--header-h) + 24px); }

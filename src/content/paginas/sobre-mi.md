@@ -25,16 +25,39 @@ Trabajo desde la **terapia cognitivo-conductual**, una de las orientaciones con 
 
 Al mismo tiempo, cada persona es única: adapto el proceso a tu historia, a tu ritmo y a lo que necesitas en cada momento.
 
-## Formación y especializaciones
-
-- Grado en Psicología, con mención en Psicología Clínica. Universidad de Málaga 2019.
-- Máster en Psicología General Sanitaria. Universidad de la Rioja 2025.
-- Másteres y formación especializada:
-    - **Máster de Especialización en Trauma desde un Enfoque Integrador** — Origen (2026-actualidad).
-    - **Máster en Psicología Jurídica** — ISPA (2025).
-    - **Programa Universitario Avanzado en Apego y Psicología Perinatal** — UNIR (2024).
-    - **Experto en Neuropsicología Clínica** — APIR (2023).
-    - **Experto en Trastornos de Personalidad** — APIR (2021).
+<details class="education-summary">
+  <summary>Ver formación y especializaciones</summary>
+  <div class="education-cards">
+    <div class="education-card">
+      <strong>Grado en Psicología, con mención en Psicología Clínica</strong>
+      <small>Universidad de Málaga · 2019</small>
+    </div>
+    <div class="education-card">
+      <strong>Máster en Psicología General Sanitaria</strong>
+      <small>Universidad de La Rioja · 2025</small>
+    </div>
+    <div class="education-card">
+      <strong>Máster de Especialización en Trauma desde un Enfoque Integrador</strong>
+      <small>Origen · 2026-actualidad</small>
+    </div>
+    <div class="education-card">
+      <strong>Máster en Psicología Jurídica</strong>
+      <small>ISPA · 2025</small>
+    </div>
+    <div class="education-card">
+      <strong>Programa Universitario Avanzado en Apego y Psicología Perinatal</strong>
+      <small>UNIR · 2024</small>
+    </div>
+    <div class="education-card">
+      <strong>Experto en Neuropsicología Clínica</strong>
+      <small>APIR · 2023</small>
+    </div>
+    <div class="education-card">
+      <strong>Experto en Trastornos de Personalidad</strong>
+      <small>APIR · 2021</small>
+    </div>
+  </div>
+</details>
 
 ## Experiencia profesional
 
@@ -48,12 +71,29 @@ Además de mi labor asistencial, realizo informes psicológicos y compagino mi a
 
 Cada una de estas experiencias me ha permitido seguir creciendo profesionalmente y comprender la importancia de adaptar la intervención psicológica a la realidad de cada persona.
 
-### Formación complementaria
-
-- **Curso de Violencia de Género** — Colegio Oficial de Psicología de Andalucía Oriental, COPAO (2025).  
-- **Curso de Plan de Prevención de la Conducta Suicida** — Universidad de Málaga (2018).
-- **Curso de Extensión en Psicología Clínica** — Universidad de Málaga (2017).
-- **Curso de Toma de Decisiones en Grupo** — Universidad de Málaga (2017).
-- **Curso de Apoyo Positivo: salud sexual, educación afectiva y derechos sexuales** — Apoyo Positivo (2017).
-
-Considero que la formación continua es una parte imprescindible de mi profesión. Por ello, sigo ampliando mis conocimientos en diferentes áreas de la psicología que me permiten comprender mejor las necesidades de mis pacientes y enriquecer mi práctica clínica.
+<details class="complementary-summary">
+  <summary>Ver formación complementaria</summary>
+  <div class="education-cards">
+    <div class="education-card">
+      <strong>Violencia de Género</strong>
+      <small>COPAO · 2025</small>
+    </div>
+    <div class="education-card">
+      <strong>Prevención de la Conducta Suicida</strong>
+      <small>Universidad de Málaga · 2018</small>
+    </div>
+    <div class="education-card">
+      <strong>Extensión en Psicología Clínica</strong>
+      <small>Universidad de Málaga · 2017</small>
+    </div>
+    <div class="education-card">
+      <strong>Toma de Decisiones en Grupo</strong>
+      <small>Universidad de Málaga · 2017</small>
+    </div>
+    <div class="education-card">
+      <strong>Apoyo Positivo</strong>
+      <small>Salud sexual y educación afectiva · 2017</small>
+    </div>
+  </div>
+  <p class="education-note">Considero que la formación continua es una parte imprescindible de mi profesión. Por ello, sigo ampliando mis conocimientos en diferentes áreas de la psicología que me permiten comprender mejor las necesidades de mis pacientes y enriquecer mi práctica clínica.</p>
+</details>
