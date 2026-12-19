@@ -10,6 +10,10 @@ seo:
 
 El trabajo ocupa buena parte de nuestro tiempo y de nuestra identidad. Cuando la carga es excesiva durante mucho tiempo puede aparecer el burnout: un agotamiento físico y emocional que no se arregla con un fin de semana de descanso.
 
+## Agotamiento emocional
+
+A veces, llevamos tanto tiempo intentando llegar a todo que dejamos de prestar atención a nuestras propias necesidades. Si sientes agotamiento, desmotivación o una sensación constante de saturación, podemos trabajar sobre la autoexigencia, los límites y la recuperación de tu bienestar.
+
 ## ¿Cuándo puede ayudarte la terapia?
 
 - Te sientes agotado incluso después de descansar.
