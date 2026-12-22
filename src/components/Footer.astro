@@ -10,6 +10,7 @@ const year = new Date().getFullYear();
 const phone = telHref(site.contact.phone);
 const whatsapp = whatsappHref(site.contact.whatsapp);
 const doctoralia = externalHref(site.contact.doctoraliaUrl);
+const maps = externalHref(site.location.mapsUrl);
 ---
 
 <footer class="site-footer">
@@ -20,7 +21,7 @@ const doctoralia = externalHref(site.contact.doctoraliaUrl);
         {site.brand.jobTitle} · Nº colegiada <Value value={site.brand.collegiateNumber} />
       </p>
       <p class="footer-meta">
-        <span><Icon name="map-pin" size={16} /> Consulta en {site.location.city}</span>
+        {maps ? <a href={maps} target="_blank" rel="noopener"><Icon name="map-pin" size={16} /><span class="footer-map-label">Consulta en {site.location.city}</span></a> : <Value value={site.location.mapsUrl} />}
         <span><Icon name="laptop" size={16} /> Online · Toda España</span>
       </p>
     </div>
@@ -83,8 +84,11 @@ const doctoralia = externalHref(site.contact.doctoraliaUrl);
   .footer-grid { display: grid; gap: 40px; }
   .footer-credential { margin: 18px 0 10px; color: var(--surface); font-size: 0.85rem; letter-spacing: 0.06em; }
   .footer-contact { display: flex; flex-direction: column;}
-  .footer-meta { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--surface); font-size: 0.9rem; }
-  .footer-meta span, .footer-contact li { display: inline-flex; align-items: center; gap: 8px; }
+  .footer-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; color: var(--surface); font-size: 0.9rem; }
+  .footer-meta a {display: inline-flex; align-items: center; gap: 8px; color: var(--surface); text-decoration: none; }
+  .site-footer .footer-meta a:hover { text-decoration: none; }
+  .footer-meta a:hover .footer-map-label { text-decoration: underline; text-underline-offset: 3px; }
+  .footer-meta > span, .footer-contact li { display: inline-flex; align-items: center; gap: 8px; }
   .footer-meta :global(svg), .footer-contact :global(svg) { color: var(--champagne-light); }
   .footer-title {
     margin: 0 0 14px;
@@ -124,6 +128,7 @@ const doctoralia = externalHref(site.contact.doctoraliaUrl);
     .footer-grid { grid-template-columns: repeat(2, 1fr); }
   }
   @media (min-width: 1024px) {
+    .footer-meta { flex-direction: row; flex-wrap: wrap; gap: 8px 20px; }
     .footer-grid { grid-template-columns: 1.4fr 1fr 1.2fr 1fr; }
   }
 </style>
