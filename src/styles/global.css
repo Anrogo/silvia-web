@@ -14,6 +14,7 @@
   --purple-dark: #5e4275;
   --champagne: #c6a98a;
   --champagne-light: #f6ead8;
+  --error: #a3213b;
 
   /* Text tokens tuned for WCAG AA on --bg and --lavender */
   --gold-ink: #7a5c40;
@@ -270,7 +271,7 @@ a:hover { color: var(--purple-dark); }
   width: 100%;
   min-height: 50px;
   padding: 12px 16px;
-  border: 1px solid #cfc0dc;
+  border: 1px solid var(--mauve);
   border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--ink);
@@ -279,11 +280,12 @@ a:hover { color: var(--purple-dark); }
 }
 .field textarea { min-height: 120px; resize: vertical; }
 .field input:focus, .field select:focus, .field textarea:focus {
-  outline: none; border-color: var(--purple); box-shadow: 0 0 0 3px rgba(117, 84, 143, 0.2);
+  outline: none; border-color: var(--purple); box-shadow: 0 0 0 3px color-mix(in srgb, var(--purple) 20%, transparent);
 }
 .field-hint { font-size: 0.85rem; color: var(--ink-muted); }
-.field-error { font-size: 0.85rem; color: #a3213b; font-weight: 700; }
-.field [aria-invalid='true'] { border-color: #a3213b; }
+.field-error { font-size: 0.85rem; color: var(--error); font-weight: 700; }
+.field [aria-invalid='true'] { border-color: var(--error); }
+.field:has([aria-invalid='true']) > label { color: var(--error); }
 .checkbox { display: flex; gap: 12px; align-items: flex-start; font-size: 0.92rem; }
 .checkbox input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--purple); flex-shrink: 0; cursor: pointer;}
 

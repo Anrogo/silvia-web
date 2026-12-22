@@ -133,7 +133,7 @@ const { titleTag: Title = 'h2' } = Astro.props;
     align-self: center;
     padding: 0;
     margin: 0;
-    border: 1px solid #cfc0dc;
+    border: 1px solid var(--mauve);
     border-radius: 4px;
     background: var(--surface);
     flex-shrink: 0;
@@ -144,7 +144,7 @@ const { titleTag: Title = 'h2' } = Astro.props;
     content: '';
     width: 12px;
     height: 7px;
-    border: solid white;
+    border: solid var(--surface);
     border-width: 0 0 2px 2px;
     transform: rotate(-45deg) scale(0);
     transition: transform 0.12s ease;
@@ -157,9 +157,11 @@ const { titleTag: Title = 'h2' } = Astro.props;
   }
   #cf-privacy:checked::before { transform: rotate(-45deg) scale(1); }
   #cf-privacy[aria-invalid='true'] {
-    border-color: #a3213b;
+    border-color: var(--error);
   }
-  #cf-privacy:focus-visible { box-shadow: 0 0 0 3px rgba(117, 84, 143, 0.2); }
+  #cf-privacy:focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--purple) 20%, transparent);
+  }
   .field-hint { margin-bottom: 0px;}
   @media (min-width: 640px) {
     .form-grid { grid-template-columns: repeat(2, 1fr); }
