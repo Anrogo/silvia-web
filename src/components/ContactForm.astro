@@ -30,17 +30,17 @@ const { titleTag: Title = 'h2' } = Astro.props;
     <div class="field">
       <label for="cf-name">Nombre <span aria-hidden="true">*</span></label>
       <input id="cf-name" name="nombre" type="text" autocomplete="name" required minlength="2" maxlength="100" aria-describedby="cf-name-error" />
-      <p id="cf-name-error" class="field-error" hidden>Indica un nombre válido de al menos 2 caracteres.</p>
+      <p id="cf-name-error" class="field-error">Indica un nombre válido.</p>
     </div>
     <div class="field">
       <label for="cf-phone">Teléfono <span aria-hidden="true">*</span></label>
-      <input id="cf-phone" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required minlength="9" maxlength="20" aria-describedby="cf-phone-error" />
-      <p id="cf-phone-error" class="field-error" hidden>Introduce un teléfono español válido o un número internacional con prefijo.</p>
+      <input id="cf-phone" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required minlength="9" maxlength="16" aria-describedby="cf-phone-error" />
+      <p id="cf-phone-error" class="field-error">Introduce un teléfono válido.</p>
     </div>
     <div class="field">
       <label for="cf-email">Email <span aria-hidden="true">*</span></label>
       <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="cf-email-error" />
-      <p id="cf-email-error" class="field-error" hidden>Introduce un email válido.</p>
+      <p id="cf-email-error" class="field-error">Introduce un email válido.</p>
     </div>
     <div class="field">
       <label for="cf-modality">Modalidad</label>
@@ -73,18 +73,18 @@ const { titleTag: Title = 'h2' } = Astro.props;
       <p id="cf-message-hint" class="field-hint">
         Cuéntame tu disponibilidad horaria o cualquier duda. Por tu privacidad, no es necesario que detalles aquí el motivo de consulta: lo hablaremos en persona.
       </p>
-      <p id="cf-message-error" class="field-error" hidden>Si escribes un mensaje, usa entre 10 y 2000 caracteres.</p>
+      <p id="cf-message-error" class="field-error">Usa entre 4 y 2000 caracteres.</p>
     </div>
   </div>
 
-  <div class="field">
+  <div class="field checkbox-field">
     <label class="checkbox">
       <input id="cf-privacy" type="checkbox" name="privacidad" value="aceptada" required aria-describedby="cf-privacy-error" />
       <span>
         He leído la <a href="/politica-de-privacidad" target="_blank" rel="noopener">política de privacidad<span class="sr-only"> (se abre en una pestaña nueva)</span></a> y consiento el tratamiento de mis datos para gestionar mi consulta. <span aria-hidden="true">*</span>
       </span>
     </label>
-    <p id="cf-privacy-error" class="field-error" hidden>Necesitamos tu consentimiento para poder responderte.</p>
+    <p id="cf-privacy-error" class="field-error">Necesitamos tu consentimiento para poder responderte.</p>
   </div>
 
   <p class="legal-box">
@@ -104,7 +104,12 @@ const { titleTag: Title = 'h2' } = Astro.props;
   .contact-form { padding: clamp(24px, 4vw, 40px); display: grid; gap: 20px; }
   .form-title { font-size: clamp(1.8rem, 3vw, 2.3rem); margin: 0; }
   .form-intro { margin: -8px 0 0; color: var(--ink-muted); font-size: 0.95rem; }
-  .form-grid { display: grid; gap: 18px; }
+  .form-grid { display: grid; align-items: start; column-gap: 18px; row-gap: 8px; }
+  .field { min-width: 0; }
+  .form-grid .field-error {
+    margin: 0px;
+  }
+  .field-error { margin: 6px 0 0; visibility: hidden; padding-left: 8px;}
   .honeypot { position: absolute; left: -9999px; }
   .legal-box {
     margin: 0;
@@ -116,9 +121,50 @@ const { titleTag: Title = 'h2' } = Astro.props;
     line-height: 1.6;
     color: var(--ink-body);
   }
+  .checkbox-field { gap: 0px; }
+  .checkbox-field .checkbox { align-items: center; }
+  #cf-privacy {
+    appearance: none;
+    display: grid;
+    place-content: center;
+    width: 24px;
+    height: 24px;
+    min-height: 24px;
+    align-self: center;
+    padding: 0;
+    margin: 0;
+    border: 1px solid #cfc0dc;
+    border-radius: 4px;
+    background: var(--surface);
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+  #cf-privacy::before {
+    content: '';
+    width: 12px;
+    height: 7px;
+    border: solid white;
+    border-width: 0 0 2px 2px;
+    transform: rotate(-45deg) scale(0);
+    transition: transform 0.12s ease;
+    position: relative;
+    bottom: 2px;
+  }
+  #cf-privacy:checked {
+    border-color: var(--purple);
+    background: var(--purple);
+  }
+  #cf-privacy:checked::before { transform: rotate(-45deg) scale(1); }
+  #cf-privacy[aria-invalid='true'] {
+    border-color: #a3213b;
+  }
+  #cf-privacy:focus-visible { box-shadow: 0 0 0 3px rgba(117, 84, 143, 0.2); }
+  .field-hint { margin-bottom: 0px;}
   @media (min-width: 640px) {
     .form-grid { grid-template-columns: repeat(2, 1fr); }
     .field-full { grid-column: 1 / -1; }
+    .form-grid .field-error { min-height: 1.35em; }
   }
 </style>
 
@@ -131,9 +177,10 @@ const { titleTag: Title = 'h2' } = Astro.props;
     );
 
     const check = (field: HTMLInputElement | HTMLTextAreaElement) => {
+      field.setCustomValidity('');
+      //console.log('Contact form fields:', field.id, field.value);
       let valid = field.checkValidity();
       const value = field.value.trim();
-
       if (field.id === 'cf-name') {
         const letterCount = (value.match(/\p{L}/gu) ?? []).length;
         valid =
@@ -170,7 +217,7 @@ const { titleTag: Title = 'h2' } = Astro.props;
       }
 
       if (field.id === 'cf-message') {
-        valid = value === '' || (value.length >= 10 && value.length <= 2000);
+        valid = value === '' || (value.length >= 4 && value.length <= 2000);
       }
 
       field.setCustomValidity(valid ? '' : 'Comprueba este campo');
@@ -178,7 +225,7 @@ const { titleTag: Title = 'h2' } = Astro.props;
       const errorId = field.getAttribute('aria-describedby')?.split(' ').find((id) => id.endsWith('-error'));
       const error = errorId ? document.getElementById(errorId) : null;
       field.setAttribute('aria-invalid', String(!valid));
-      if (error) error.hidden = valid;
+      if (error) error.style.visibility = valid ? 'hidden' : 'visible';
       return valid;
     };
 
@@ -187,9 +234,13 @@ const { titleTag: Title = 'h2' } = Astro.props;
       field.addEventListener('input', () => {
         if (field.getAttribute('aria-invalid') === 'true') check(field);
       });
-      field.addEventListener('change', () => {
-        if (field.getAttribute('aria-invalid') === 'true') check(field);
-      });
+      if (field.id === 'cf-privacy') {
+        field.addEventListener('change', () => check(field));
+      } else {
+        field.addEventListener('change', () => {
+          if (field.getAttribute('aria-invalid') === 'true') check(field);
+        });
+      }
     });
 
     form.addEventListener('submit', (event) => {
