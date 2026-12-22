@@ -71,29 +71,31 @@ const doctoralia = externalHref(site.contact.doctoraliaUrl);
 
 <style>
   .site-footer {
-    background: var(--surface);
-    border-top: 1px solid var(--border);
+    background: var(--purple);
+    border-top: 1px solid color-mix(in srgb, var(--surface) 28%, transparent);
     padding: 64px 0 24px;
     font-size: 0.95rem;
+    color: var(--surface);
   }
+  .site-footer a { color: var(--surface); text-decoration: none; }
+  .site-footer a:hover { color: var(--champagne-light); text-decoration: underline; }
+  :global(.site-footer :focus-visible) { outline-color: var(--champagne-light); }
   .footer-grid { display: grid; gap: 40px; }
-  .footer-credential { margin: 18px 0 10px; color: var(--ink-muted); font-size: 0.85rem; letter-spacing: 0.06em; }
+  .footer-credential { margin: 18px 0 10px; color: var(--surface); font-size: 0.85rem; letter-spacing: 0.06em; }
   .footer-contact { display: flex; flex-direction: column;}
-  .footer-meta { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--ink-body); font-size: 0.9rem; }
+  .footer-meta { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--surface); font-size: 0.9rem; }
   .footer-meta span, .footer-contact li { display: inline-flex; align-items: center; gap: 8px; }
-  .footer-meta :global(svg), .footer-contact :global(svg) { color: var(--purple); }
+  .footer-meta :global(svg), .footer-contact :global(svg) { color: var(--champagne-light); }
   .footer-title {
     margin: 0 0 14px;
     font-size: 0.8rem;
     font-weight: 700;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--gold-ink);
+    color: var(--champagne-light);
   }
   ul { list-style: none; margin: 0; padding: 0; }
   li { margin-bottom: 8px; }
-  a { color: var(--ink-body); text-decoration: none; }
-  a:hover { color: var(--purple); text-decoration: underline; }
   .footer-bottom {
     display: flex;
     flex-wrap: wrap;
@@ -101,14 +103,18 @@ const doctoralia = externalHref(site.contact.doctoraliaUrl);
     gap: 12px 24px;
     margin-top: 48px;
     padding-top: 24px;
-    border-top: 1px solid var(--border);
-    color: var(--ink-muted);
+    border-top: 1px solid color-mix(in srgb, var(--surface) 28%, transparent);
+    color: var(--surface);
     font-size: 0.85rem;
   }
   .footer-bottom p { margin: 0; }
   .footer-bottom ul { display: flex; flex-wrap: wrap; gap: 8px 20px; }
   .footer-bottom li { margin: 0; }
-  .footer-bottom a { color: var(--ink-muted); }
+  .footer-bottom a { color: var(--surface); }
+  :global(.site-footer .footer-brand .logo-mark) { filter: brightness(0) invert(1); }
+  :global(.site-footer .footer-brand .logo-name) { color: var(--surface); }
+  :global(.site-footer .footer-brand .logo-tagline) { color: var(--champagne-light); }
+  :global(.site-footer .footer-brand .logo-divider) { background: var(--champagne-light); }
 
   /* Leave room for the mobile booking bar */
   @media (max-width: 1023px) {
