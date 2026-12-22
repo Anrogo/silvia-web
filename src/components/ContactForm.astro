@@ -29,17 +29,17 @@ const { titleTag: Title = 'h2' } = Astro.props;
   <div class="form-grid">
     <div class="field">
       <label for="cf-name">Nombre <span aria-hidden="true">*</span></label>
-      <input id="cf-name" name="nombre" type="text" autocomplete="name" required minlength="2" aria-describedby="cf-name-error" />
-      <p id="cf-name-error" class="field-error" hidden>Indica tu nombre.</p>
+      <input id="cf-name" name="nombre" type="text" autocomplete="name" required minlength="2" maxlength="100" aria-describedby="cf-name-error" />
+      <p id="cf-name-error" class="field-error" hidden>Indica un nombre válido de al menos 2 caracteres.</p>
     </div>
     <div class="field">
       <label for="cf-phone">Teléfono <span aria-hidden="true">*</span></label>
-      <input id="cf-phone" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required pattern="[0-9+\s]{9,}" aria-describedby="cf-phone-error" />
-      <p id="cf-phone-error" class="field-error" hidden>Introduce un teléfono válido.</p>
+      <input id="cf-phone" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required minlength="9" maxlength="20" aria-describedby="cf-phone-error" />
+      <p id="cf-phone-error" class="field-error" hidden>Introduce un teléfono español válido o un número internacional con prefijo.</p>
     </div>
     <div class="field">
       <label for="cf-email">Email <span aria-hidden="true">*</span></label>
-      <input id="cf-email" name="email" type="email" autocomplete="email" required aria-describedby="cf-email-error" />
+      <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="cf-email-error" />
       <p id="cf-email-error" class="field-error" hidden>Introduce un email válido.</p>
     </div>
     <div class="field">
@@ -69,17 +69,17 @@ const { titleTag: Title = 'h2' } = Astro.props;
     </div>
     <div class="field field-full">
       <label for="cf-message">Mensaje</label>
-      <textarea id="cf-message" name="mensaje" aria-describedby="cf-message-hint cf-message-error"></textarea>
+      <textarea id="cf-message" name="mensaje" maxlength="2000" aria-describedby="cf-message-hint cf-message-error"></textarea>
       <p id="cf-message-hint" class="field-hint">
         Cuéntame tu disponibilidad horaria o cualquier duda. Por tu privacidad, no es necesario que detalles aquí el motivo de consulta: lo hablaremos en persona.
       </p>
-      <p id="cf-message-error" class="field-error" hidden>Escribe un breve mensaje.</p>
+      <p id="cf-message-error" class="field-error" hidden>Si escribes un mensaje, usa entre 10 y 2000 caracteres.</p>
     </div>
   </div>
 
   <div class="field">
     <label class="checkbox">
-      <input type="checkbox" name="privacidad" value="aceptada" required aria-describedby="cf-privacy-error" />
+      <input id="cf-privacy" type="checkbox" name="privacidad" value="aceptada" required aria-describedby="cf-privacy-error" />
       <span>
         He leído la <a href="/politica-de-privacidad" target="_blank" rel="noopener">política de privacidad<span class="sr-only"> (se abre en una pestaña nueva)</span></a> y consiento el tratamiento de mis datos para gestionar mi consulta. <span aria-hidden="true">*</span>
       </span>
@@ -123,12 +123,58 @@ const { titleTag: Title = 'h2' } = Astro.props;
 </style>
 
 <script>
-  // Inline validation; the native submit (and Netlify) only runs when every field is valid
   document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
-    const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]'));
+    const fields = Array.from(
+      form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+        '#cf-name, #cf-phone, #cf-email, #cf-message, #cf-privacy',
+      ),
+    );
 
     const check = (field: HTMLInputElement | HTMLTextAreaElement) => {
-      const valid = field.checkValidity();
+      let valid = field.checkValidity();
+      const value = field.value.trim();
+
+      if (field.id === 'cf-name') {
+        const letterCount = (value.match(/\p{L}/gu) ?? []).length;
+        valid =
+          value.length >= 2 &&
+          value.length <= 100 &&
+          letterCount >= 2 &&
+          /^[\p{L}\p{M}\s.'’\-]+$/u.test(value);
+      }
+
+      if (field.id === 'cf-phone') {
+        if (!/^[+\d\s().-]+$/.test(value)) {
+          valid = false;
+        } else {
+          const compact = value.replace(/[\s().-]/g, '');
+          let phone = compact;
+
+          if (compact.startsWith('+34')) phone = compact.slice(3);
+          if (compact.startsWith('0034')) phone = compact.slice(4);
+
+          const spanishMobileOrLandline = /^[6-9]\d{8}$/.test(phone);
+          const international = /^\+[1-9]\d{6,14}$/.test(compact);
+          valid = spanishMobileOrLandline || international;
+        }
+      }
+
+      if (field.id === 'cf-email') {
+        valid =
+          field.checkValidity() &&
+          value.length <= 254 &&
+          /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/u.test(value) &&
+          !value.includes('..') &&
+          !value.startsWith('.') &&
+          !value.includes('.@');
+      }
+
+      if (field.id === 'cf-message') {
+        valid = value === '' || (value.length >= 10 && value.length <= 2000);
+      }
+
+      field.setCustomValidity(valid ? '' : 'Comprueba este campo');
+      valid = valid && field.checkValidity();
       const errorId = field.getAttribute('aria-describedby')?.split(' ').find((id) => id.endsWith('-error'));
       const error = errorId ? document.getElementById(errorId) : null;
       field.setAttribute('aria-invalid', String(!valid));
@@ -136,11 +182,23 @@ const { titleTag: Title = 'h2' } = Astro.props;
       return valid;
     };
 
-    fields.forEach((field) =>
-      field.addEventListener('blur', () => field.getAttribute('aria-invalid') !== null && check(field)),
-    );
+    fields.forEach((field) => {
+      field.addEventListener('blur', () => check(field));
+      field.addEventListener('input', () => {
+        if (field.getAttribute('aria-invalid') === 'true') check(field);
+      });
+      field.addEventListener('change', () => {
+        if (field.getAttribute('aria-invalid') === 'true') check(field);
+      });
+    });
 
     form.addEventListener('submit', (event) => {
+      const honeypot = form.querySelector<HTMLInputElement>('input[name="empresa"]');
+      if (honeypot?.value.trim()) {
+        event.preventDefault();
+        return;
+      }
+
       const invalid = fields.filter((field) => !check(field));
       if (invalid.length) {
         event.preventDefault();

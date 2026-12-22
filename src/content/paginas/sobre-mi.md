@@ -38,7 +38,7 @@ Al mismo tiempo, cada persona es única: adapto el proceso a tu historia, a tu r
     </div>
     <div class="education-card">
       <strong>Máster de Especialización en Trauma desde un Enfoque Integrador</strong>
-      <small>Origen · 2026-actualidad</small>
+      <small>Origen · 2026 - actualidad</small>
     </div>
     <div class="education-card">
       <strong>Máster en Psicología Jurídica</strong>
