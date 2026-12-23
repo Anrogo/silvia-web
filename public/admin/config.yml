@@ -1,5 +1,5 @@
 # Sveltia CMS: panel de edición en /admin (formato compatible con Decap CMS)
-# En producción guarda los cambios en el repositorio de GitHub y Netlify vuelve a publicar la web sola.
+# En producción guarda los cambios en el repositorio de GitHub y Cloudflare vuelve a publicar la web sola.
 # En local: Chrome o Edge → /admin/index.html → «Trabajar con repositorio local» → carpeta del proyecto.
 # Orden del menú: primero lo que se cambia a menudo; lo técnico queda al final, en «Ajustes avanzados».
 # Guía para Silvia: /admin/guia.html

@@ -43,19 +43,37 @@ Cualquier texto con `[PENDIENTE: ...]` aparece resaltado en amarillo en la web y
 4. Cambia el dominio en `astro.config.mjs` y en `public/admin/config.yml`.
 5. Revisa los textos legales con un profesional.
 
-## Publicación (Netlify)
+## Publicación (Cloudflare Pages)
 
-1. Sube el proyecto a un repositorio de GitHub y pon su nombre en `backend.repo` de `public/admin/config.yml`.
-2. En Netlify: *Add new site → Import from Git*. El build ya está configurado en `netlify.toml`.
-3. **Formulario:** Netlify Forms detecta el formulario `contacto` al desplegar. Activa las notificaciones por email en *Forms → Form notifications*. Incluye filtro antispam y campo trampa (honeypot).
-4. **Panel de edición:** crea una OAuth App en GitHub (callback `https://api.netlify.com/auth/done`) y añádela en Netlify → *Project configuration → Security → OAuth → Install provider → GitHub*. Silvia entra en `/admin` con su cuenta de GitHub, y cada cambio que guarda se publica solo en un par de minutos. En el móvil puede entrar con **«Iniciar sesión con el móvil»** (código QR desde el menú de cuenta en el ordenador) o añadir el panel a la pantalla de inicio como una app.
-5. **Dominio y SSL:** añade el dominio propio en Netlify; el certificado HTTPS es automático.
-6. **Google Search Console:** verifica el dominio y envía `https://TU-DOMINIO/sitemap-index.xml`.
-7. **Analítica (opcional):** para usar [Plausible](https://plausible.io) (sin cookies, sin banner) basta con poner el dominio en **Ajustes avanzados → Datos profesionales → Estadísticas de visitas**.
+La web es estática: Cloudflare Pages la compila con Astro y publica el contenido de `dist/`. No necesita un adaptador de Cloudflare ni Wrangler. Se puede probar primero con la URL `*.pages.dev`, sin conectar el dominio definitivo.
+
+### Cambios previos en el proyecto
+
+La configuración actual todavía incluye ajustes específicos de Netlify. Antes del primer despliegue:
+
+1. **Formulario:** sustituye Netlify Forms por [Web3Forms](https://web3forms.com), enviando el formulario a `https://api.web3forms.com/submit` con la clave de acceso, asunto y nombre del remitente. Mantén el campo trampa y descarta en el navegador los envíos que lo rellenen. La guía indica activar hCaptcha solo si aparece spam.
+2. **CSP:** permite `https://api.web3forms.com` en `connect-src` para que el navegador permita enviar el formulario.
+3. **Cabeceras:** copia las cabeceras de seguridad y caché de `netlify.toml` a `public/_headers`; cuando estén verificadas, elimina `netlify.toml`.
+4. **Node.js:** añade `.node-version` con `24`.
+5. **Panel:** en `public/admin/config.yml`, configura el repositorio y la rama reales en `backend.repo` y `backend.branch`, y añade en `base_url` la URL del servicio de autenticación compatible con Sveltia CMS.
+6. **Privacidad:** actualiza la política de privacidad y el aviso legal del formulario para identificar Cloudflare y Web3Forms como proveedores y describir el tratamiento y las transferencias de datos. Revisa los textos legales con un profesional.
+
+### Puesta en marcha
+
+1. **GitHub:** Silvia crea una cuenta con verificación en dos pasos y un repositorio privado vacío. Añade a quien vaya a preparar la web como colaborador. Sube el proyecto a la rama `main` y configura ese repositorio en `public/admin/config.yml`.
+2. **Web3Forms:** crea una clave de acceso vinculada a `silviaferrer.psico@gmail.com` y configúrala en el formulario. La guía contempla el plan gratuito de hasta 250 envíos al mes; confirma el límite y las condiciones vigentes con el proveedor.
+3. **Cloudflare Pages:** importa el repositorio desde GitHub y configura la rama de producción `main`, el comando de compilación `npm run build` y el directorio de salida `dist`. Usa Node.js 24. Cloudflare publicará automáticamente los cambios que lleguen a esa rama; otras ramas pueden servir para probar mediante sus URL de Pages.
+4. **Panel de edición:** configura el servicio de autenticación de Sveltia CMS con GitHub y pon su URL en `base_url`. Comprueba que Silvia puede iniciar sesión, guardar un cambio en el repositorio y que Cloudflare publica ese cambio.
+5. **Dominio:** el dominio y el correo siguen en Hostalia. Añade el dominio a Cloudflare y cambia en Hostalia los servidores DNS por los que indique Cloudflare. Comprueba HTTPS, el dominio raíz y `www`.
+6. **Revisión:** ejecuta `npm run pendientes`, prueba el formulario y el panel, y revisa las páginas y el sitemap. Después, verifica el dominio en Google Search Console y envía `https://TU-DOMINIO/sitemap-index.xml`.
+
+Las cuentas de GitHub, Cloudflare y Hostalia quedan a nombre de Silvia; añade al colaborador al repositorio de GitHub y a la cuenta de Cloudflare con el rol necesario para administrar Pages y DNS. Según la guía, Hostalia cuesta 24 €/año con IVA, GitHub y Cloudflare usan sus planes gratuitos y Web3Forms incluye hasta 250 envíos mensuales gratis. Web3Forms reenvía los mensajes al Gmail de Silvia. Comprueba los precios y límites vigentes al configurar cada servicio.
+
+**Analítica (opcional):** para usar [Plausible](https://plausible.io), pon el dominio en **Ajustes avanzados → Datos profesionales → Estadísticas de visitas**.
 
 ## Decisiones técnicas
 
-- **Sin cookies ni terceros:** las fuentes (Cormorant Garamond y Lato) y los iconos (Lucide) se sirven desde la propia web, y no hay mapa incrustado (se enlaza a Google Maps). Por eso no hace falta un banner de cookies mientras no se añada nada que las use.
+- **Cookies y terceros:** las fuentes (Cormorant Garamond y Lato) y los iconos (Lucide) se sirven desde la propia web, y no hay mapa incrustado (se enlaza a Google Maps). El formulario envía los datos a Web3Forms; la política de privacidad debe explicar este tratamiento. Revisa si futuras integraciones usan cookies antes de decidir si hace falta un banner.
 - **SEO:**
   - Cada especialidad tiene su propia URL, título y descripción.
   - Hay datos estructurados: `MedicalBusiness`, `Person`, `FAQPage`, `BreadcrumbList` y `BlogPosting`.
