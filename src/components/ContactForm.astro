@@ -133,7 +133,7 @@ const { titleTag: Title = 'h2' } = Astro.props;
     align-self: center;
     padding: 0;
     margin: 0;
-    border: 1px solid var(--mauve);
+    border: 1px solid var(--purple);
     border-radius: 4px;
     background: var(--surface);
     flex-shrink: 0;
@@ -156,9 +156,7 @@ const { titleTag: Title = 'h2' } = Astro.props;
     background: var(--purple);
   }
   #cf-privacy:checked::before { transform: rotate(-45deg) scale(1); }
-  #cf-privacy[aria-invalid='true'] {
-    border-color: var(--error);
-  }
+  #cf-privacy[aria-invalid='true'] { border-color: var(--error); }
   #cf-privacy:focus-visible {
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--purple) 20%, transparent);
   }

@@ -44,7 +44,7 @@ const sources = {
               <path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" transform="translate(0 0.78) scale(1 0.739969)"/>
               <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" transform="translate(0 0.78) scale(1 0.739969)"/>
             </svg>
-            <span class="stars-label">
+            <span class="stars-label" role="img" aria-label="Valoración: 5 de 5 estrellas">
               {
                 Array.from({ length: 5 }, () => <Icon name="star" size={16} class="star" />)
               }
@@ -98,6 +98,12 @@ const sources = {
     </button>
   </div>
 
+  {home && (
+    <a class="reviews-all-link" href="/opiniones">
+      Consultar todas las opiniones <Icon name="arrow-up-right" size={16} />
+    </a>
+  )}
+
   <div class="reviews-links">
     <p class="reviews-note">
       <Icon name="info" size={16} />
@@ -142,7 +148,7 @@ const sources = {
     border-radius: 999px;
     color: var(--ink);
   }
-  .reviews :global(.star) { color: var(--champagne); fill: var(--champagne); }
+  .reviews :global(.star) { color: var(--star-gold); fill: var(--star-gold); }
   .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
   .dot-doctoralia { background: #00a98f; }
   .dot-google { background: #4285f4; }
@@ -291,6 +297,35 @@ const sources = {
   .reviews-note { display: flex; gap: 8px; margin: 0; font-size: 0.9rem; color: var(--ink-muted); }
   .reviews-note :global(svg) { flex-shrink: 0; margin-top: 4px; color: var(--purple); }
   .reviews-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+  .reviews-buttons a.btn-outline:hover,
+  .reviews-buttons a.btn-outline:focus-visible {
+    background: var(--champagne-light);
+    border-color: var(--purple-dark);
+    color: var(--purple-dark);
+  }
+  .reviews-all-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 42px;
+    padding: 8px 18px;
+    border: 1px solid var(--purple);
+    border-radius: 999px;
+    color: var(--purple);
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .reviews-all-link:hover { background: var(--lavender); color: var(--purple-dark); }
+  .reviews-all-link :global(svg) { flex: 0 0 auto; }
+  @media (max-width: 360px) {
+    .reviews-all-link { gap: 6px; padding-inline: 8px; font-size: 0.8rem; white-space: nowrap; }
+  }
 
   @media (min-width: 1024px) {
     .carousel { grid-auto-columns: calc((100% - 60px) / 2.5); margin: 0 -8px; padding-inline: 8px; scroll-padding-inline: 8px; }
