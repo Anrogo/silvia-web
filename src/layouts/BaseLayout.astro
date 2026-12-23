@@ -27,7 +27,7 @@ const ogImage = new URL('/og-image.png', Astro.site).href;
 const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 const plausible = site.analytics.plausibleDomain;
 
-// Only first-party resources are allowed (plus Plausible when enabled); inline is needed for Astro's bundled scripts and styles
+// External requests are limited to the form provider and optional analytics.
 const thirdParty = plausible ? ' https://plausible.io' : '';
 const csp = [
   "default-src 'self'",
@@ -35,8 +35,8 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self' data:", // Vite inlines the tiny .woff fallbacks as data URIs
-  `connect-src 'self'${thirdParty}`,
-  "form-action 'self'",
+  `connect-src 'self' https://api.web3forms.com${thirdParty}`,
+  "form-action 'self' https://api.web3forms.com",
   "base-uri 'self'",
   "object-src 'none'",
 ].join('; ');

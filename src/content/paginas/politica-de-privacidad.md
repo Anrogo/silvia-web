@@ -33,7 +33,8 @@ Los datos de las consultas que no den lugar a una relación terapéutica se elim
 
 No cedemos tus datos a terceros, salvo obligación legal. Para el funcionamiento de la web utilizamos proveedores que actúan como encargados del tratamiento:
 
-- **[PENDIENTE: proveedor de hosting y formularios, p. ej. Netlify, Inc.]**: alojamiento de la web y recepción de los mensajes del formulario. [PENDIENTE: indicar si hay transferencia internacional y su garantía, p. ej. cláusulas contractuales tipo de la Comisión Europea o Marco de Privacidad de Datos UE-EE. UU.]
+- **Cloudflare**: alojamiento de la web.
+- **Web3Forms**: recepción y reenvío de los mensajes del formulario. [PENDIENTE: confirmar la entidad jurídica, los países donde se tratan los datos y las garantías aplicables a posibles transferencias internacionales.]
 
 ## Tus derechos
 

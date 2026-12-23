@@ -47,22 +47,20 @@ Cualquier texto con `[PENDIENTE: ...]` aparece resaltado en amarillo en la web y
 
 La web es estática: Cloudflare Pages la compila con Astro y publica el contenido de `dist/`. No necesita un adaptador de Cloudflare ni Wrangler. Se puede probar primero con la URL `*.pages.dev`, sin conectar el dominio definitivo.
 
-### Cambios previos en el proyecto
+### Configuración del proyecto
 
-La configuración actual todavía incluye ajustes específicos de Netlify. Antes del primer despliegue:
-
-1. **Formulario:** sustituye Netlify Forms por [Web3Forms](https://web3forms.com), enviando el formulario a `https://api.web3forms.com/submit` con la clave de acceso, asunto y nombre del remitente. Mantén el campo trampa y descarta en el navegador los envíos que lo rellenen. La guía indica activar hCaptcha solo si aparece spam.
-2. **CSP:** permite `https://api.web3forms.com` en `connect-src` para que el navegador permita enviar el formulario.
-3. **Cabeceras:** copia las cabeceras de seguridad y caché de `netlify.toml` a `public/_headers`; cuando estén verificadas, elimina `netlify.toml`.
-4. **Node.js:** añade `.node-version` con `24`.
-5. **Panel:** en `public/admin/config.yml`, configura el repositorio y la rama reales en `backend.repo` y `backend.branch`, y añade en `base_url` la URL del servicio de autenticación compatible con Sveltia CMS.
-6. **Privacidad:** actualiza la política de privacidad y el aviso legal del formulario para identificar Cloudflare y Web3Forms como proveedores y describir el tratamiento y las transferencias de datos. Revisa los textos legales con un profesional.
+- **Build:** comando `npm run build`, directorio de salida `dist/` y Node.js 24 (indicado en `.nvmrc`).
+- **Cabeceras:** Cloudflare Pages publica las cabeceras definidas en `public/_headers`.
+- **Formulario:** los envíos se realizan a `https://api.web3forms.com/submit`. Para desarrollo, copia `.env.example` a `.env` y añade `PUBLIC_WEB3FORMS_ACCESS_KEY`; en Cloudflare, configura la misma variable para producción y preview. La clave de Web3Forms está diseñada para usarse desde el navegador. Se conserva el honeypot; activa hCaptcha solo si aparece spam.
+- **CSP:** `BaseLayout.astro` permite las peticiones del formulario a `https://api.web3forms.com`.
+- **Panel:** en `public/admin/config.yml`, configura el repositorio y la rama reales en `backend.repo` y `backend.branch`, y añade en `base_url` la URL del servicio de autenticación compatible con Sveltia CMS.
+- **Privacidad:** confirma con un profesional la entidad jurídica de Web3Forms, dónde se tratan los datos y las garantías aplicables a posibles transferencias internacionales. Ejecuta `npm run pendientes` y resuelve los avisos antes de publicar.
 
 ### Puesta en marcha
 
 1. **GitHub:** Silvia crea una cuenta con verificación en dos pasos y un repositorio privado vacío. Añade a quien vaya a preparar la web como colaborador. Sube el proyecto a la rama `main` y configura ese repositorio en `public/admin/config.yml`.
-2. **Web3Forms:** crea una clave de acceso vinculada a `silviaferrer.psico@gmail.com` y configúrala en el formulario. La guía contempla el plan gratuito de hasta 250 envíos al mes; confirma el límite y las condiciones vigentes con el proveedor.
-3. **Cloudflare Pages:** importa el repositorio desde GitHub y configura la rama de producción `main`, el comando de compilación `npm run build` y el directorio de salida `dist`. Usa Node.js 24. Cloudflare publicará automáticamente los cambios que lleguen a esa rama; otras ramas pueden servir para probar mediante sus URL de Pages.
+2. **Web3Forms:** crea una clave de acceso vinculada a `silviaferrer.psico@gmail.com` y configúrala como `PUBLIC_WEB3FORMS_ACCESS_KEY`. La guía contempla el plan gratuito de hasta 250 envíos al mes; confirma el límite y las condiciones vigentes con el proveedor.
+3. **Cloudflare Pages:** importa el repositorio desde GitHub y configura la rama de producción `main`, el comando de compilación `npm run build` y el directorio de salida `dist`. El archivo `.nvmrc` selecciona Node.js 24. Cloudflare publicará automáticamente los cambios que lleguen a esa rama; otras ramas pueden servir para probar mediante sus URL de Pages.
 4. **Panel de edición:** configura el servicio de autenticación de Sveltia CMS con GitHub y pon su URL en `base_url`. Comprueba que Silvia puede iniciar sesión, guardar un cambio en el repositorio y que Cloudflare publica ese cambio.
 5. **Dominio:** el dominio y el correo siguen en Hostalia. Añade el dominio a Cloudflare y cambia en Hostalia los servidores DNS por los que indique Cloudflare. Comprueba HTTPS, el dominio raíz y `www`.
 6. **Revisión:** ejecuta `npm run pendientes`, prueba el formulario y el panel, y revisa las páginas y el sitemap. Después, verifica el dominio en Google Search Console y envía `https://TU-DOMINIO/sitemap-index.xml`.
