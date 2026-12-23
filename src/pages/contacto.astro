@@ -34,8 +34,8 @@ const crumbs = [{ href: '/contacto', label: 'Contacto' }];
       radial-gradient(circle at 10% 0%, #ffffffe6, transparent 45%),
       linear-gradient(160deg, #c4aed5, var(--lavender));
   }
-  .layout { display: grid; gap: 32px; align-items: start; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; }
   @media (min-width: 1024px) {
-    .layout { grid-template-columns: 5fr 7fr; gap: 48px; }
+    .layout { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; }
   }
 </style>

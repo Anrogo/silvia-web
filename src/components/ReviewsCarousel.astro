@@ -4,6 +4,11 @@ import Icon from './Icon.astro';
 import Value from './Value.astro';
 import { site, externalHref } from '../lib/site';
 
+interface Props {
+  home?: boolean;
+}
+
+const { home = false } = Astro.props;
 const reviews = await getCollection('reviews');
 const doctoralia = externalHref(site.contact.doctoraliaUrl);
 const google = externalHref(site.contact.googleReviewsUrl);
@@ -15,7 +20,7 @@ const sources = {
 } as const;
 ---
 
-<div class="reviews">
+<div class="reviews" data-reviews-home={home ? 'true' : 'false'}>
   <div class="reviews-summary">
     <span class="badge-source">
       {
@@ -28,12 +33,13 @@ const sources = {
   <!-- Keyboard users move it with the prev/next buttons and the card links -->
   <ul class="carousel" data-carousel aria-label="Opiniones de pacientes (desliza para ver más)">
     {
-      reviews.map(({ data }) => {
+      reviews.map(({ id, data }) => {
         const source = sources[data.source];
         // A review's own link wins; otherwise it points to all the reviews on that platform
         const href = externalHref(data.url ?? '') ?? source.href;
+        const isLong = data.text.trim().length > 100;
         return (
-          <li class:list={['review', `review-${data.source}`, { 'is-placeholder': data.placeholder, 'has-link': href }]}>
+          <li id={`review-${id}`} data-review-id={id} class:list={['review', `review-${data.source}`, { 'is-placeholder': data.placeholder, 'has-link': href }]}> 
             <svg aria-hidden="true" focusable="false" class="review-quote" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
               <path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" transform="translate(0 0.78) scale(1 0.739969)"/>
               <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" transform="translate(0 0.78) scale(1 0.739969)"/>
@@ -44,8 +50,13 @@ const sources = {
               }
             </span>
             <blockquote>
-              <p>
-                <Value value={data.text} />
+              <p class="review-text" data-full-text={data.text}>
+                <span data-review-content><Value value={data.text} /></span>
+                {isLong && (
+                  <button class="review-more" type="button" data-review-more aria-expanded="false">
+                    ver más
+                  </button>
+                )}
               </p>
             </blockquote>
             <footer>
@@ -213,11 +224,31 @@ const sources = {
   .review.is-placeholder { border-style: dashed; }
   .review :global(.review-quote) { color: var(--mauve); margin-bottom: 8px; }
   blockquote { margin: 0 0 20px; flex: 1; }
-  blockquote p {
+  .review-text {
     margin: 0;
     font-size: 1.25rem;
     line-height: 1.45;
     color: var(--ink);
+  }
+  .review-more {
+    position: relative;
+    z-index: 2;
+    display: none;
+    margin-left: 4px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--purple);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.45;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .review-more[hidden] { display: none; }
+  @media (max-width: 767px) {
+    .review-more:not([hidden]) { display: inline; }
   }
   .stars-label { display: inline-flex; gap: 4px; margin-bottom: 12px; }
   footer {
@@ -277,6 +308,7 @@ const sources = {
     const next = root.querySelector<HTMLButtonElement>('[data-carousel-next]');
     const pagination = root.querySelector<HTMLElement>('[data-carousel-pages]');
     if (!track || !prev || !next) return;
+    const isHome = root.dataset.reviewsHome === 'true';
 
     const maxScroll = () => track.scrollWidth - track.clientWidth;
     // Snap points: where each card starts, respecting the track's side padding
@@ -354,6 +386,69 @@ const sources = {
       glideTo(target ?? 0);
     });
 
+    const compactReviews = window.matchMedia('(max-width: 767px)');
+    const reviewCards = [...root.querySelectorAll<HTMLElement>('.review[data-review-id]')];
+    const updateReviewPreview = (card: HTMLElement) => {
+      const text = card.querySelector<HTMLParagraphElement>('.review-text');
+      const content = text?.querySelector<HTMLElement>('[data-review-content]');
+      const button = card.querySelector<HTMLButtonElement>('[data-review-more]');
+      const fullText = text?.dataset.fullText;
+      if (!text || !content || !button || fullText === undefined) return;
+
+      if (!compactReviews.matches || card.classList.contains('is-expanded')) {
+        content.textContent = fullText;
+        button.hidden = !compactReviews.matches;
+        return;
+      }
+
+      content.textContent = fullText;
+      const lineHeight = parseFloat(getComputedStyle(text).lineHeight) || 24;
+      const maxHeight = lineHeight * 4 + 2;
+      if (text.getBoundingClientRect().height <= maxHeight) {
+        button.hidden = true;
+        return;
+      }
+
+      button.hidden = false;
+      let low = 0;
+      let high = fullText.length - 1;
+      let best = 0;
+      const applyExcerpt = (length: number) => {
+        const excerpt = fullText.slice(0, length).replace(/\s+\S*$/, '').trimEnd();
+        content.textContent = excerpt ? `${excerpt}…` : '…';
+      };
+
+      while (low <= high) {
+        const middle = Math.floor((low + high) / 2);
+        applyExcerpt(middle);
+        if (text.getBoundingClientRect().height <= maxHeight) {
+          best = middle;
+          low = middle + 1;
+        } else {
+          high = middle - 1;
+        }
+      }
+      applyExcerpt(best);
+    };
+    const updateReviewPreviews = () => reviewCards.forEach(updateReviewPreview);
+    updateReviewPreviews();
+
+    root.querySelectorAll<HTMLButtonElement>('[data-review-more]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const card = button.closest<HTMLElement>('[data-review-id]');
+        if (!card) return;
+        if (isHome) {
+          const reviewId = card.dataset.reviewId;
+          if (reviewId) window.location.href = `/opiniones?opinion=${encodeURIComponent(reviewId)}#review-${reviewId}`;
+          return;
+        }
+        const expanded = card.classList.toggle('is-expanded');
+        button.setAttribute('aria-expanded', String(expanded));
+        button.textContent = expanded ? 'ver menos' : 'ver más';
+        updateReviewPreview(card);
+      });
+    });
+
     // Mouse drag (touch and trackpads already scroll natively)
     let drag: { x: number; left: number; moved: boolean } | null = null;
     let suppressClick = false;
@@ -400,7 +495,28 @@ const sources = {
     track.addEventListener('pointerdown', () => (suppressClick = false));
 
     track.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', renderPages);
+    window.addEventListener('resize', () => {
+      renderPages();
+      updateReviewPreviews();
+    });
     renderPages();
+
+    if (!isHome) {
+      const requestedId = new URLSearchParams(window.location.search).get('opinion');
+      const selectedReview = [...track.children].find(
+        (card) => (card as HTMLElement).dataset.reviewId === requestedId,
+      ) as HTMLElement | undefined;
+      if (selectedReview) {
+        selectedReview.classList.add('is-expanded');
+        const moreButton = selectedReview.querySelector<HTMLButtonElement>('[data-review-more]');
+        if (moreButton) {
+          moreButton.setAttribute('aria-expanded', 'true');
+          moreButton.textContent = 'ver menos';
+        }
+        updateReviewPreview(selectedReview);
+        const inset = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+        glideTo(Math.min(selectedReview.offsetLeft - inset, maxScroll()));
+      }
+    }
   });
 </script>
