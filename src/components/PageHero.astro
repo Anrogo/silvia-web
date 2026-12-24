@@ -6,12 +6,13 @@ interface Crumb {
 interface Props {
   eyebrow?: string;
   title: string;
+  subtitle?: string;
   intro?: string;
   crumbs?: Crumb[];
   /** Puts the eyebrow inside the h1 so its keywords count for search engines; looks the same */
   eyebrowInHeading?: boolean;
 }
-const { eyebrow, title, intro, crumbs = [], eyebrowInHeading = false } = Astro.props;
+const { eyebrow, title, subtitle, intro, crumbs = [], eyebrowInHeading = false } = Astro.props;
 ---
 
 <section class="page-hero">
@@ -34,6 +35,7 @@ const { eyebrow, title, intro, crumbs = [], eyebrowInHeading = false } = Astro.p
     <h1>
       {eyebrow && eyebrowInHeading && <span class="eyebrow heading-eyebrow">{eyebrow}<span class="sr-only">. </span></span>}
       <span set:html={title} />
+      {subtitle && <br /><span class="subtitle" set:html={subtitle} />}
     </h1>
     {intro && <p class="intro">{intro}</p>}
     <slot />

@@ -14,7 +14,8 @@ const crumbs = [{ href: '/como-trabajo', label: 'Cómo trabajo' }];
 <BaseLayout title={page.data.seo.title} rawTitle description={page.data.seo.description} schema={breadcrumbSchema(Astro.site!, crumbs)}>
   <PageHero
     eyebrow="Cómo trabajo"
-    title="Terapia cognitivo-conductual, <em>a tu ritmo</em>"
+    title="Terapia cognitivo-conductual "
+    subtitle="<em>a tu ritmo</em>"
     intro="Un enfoque práctico, estructurado y con respaldo científico, adaptado a tu historia."
     crumbs={crumbs}
   />
@@ -23,7 +24,7 @@ const crumbs = [{ href: '/como-trabajo', label: 'Cómo trabajo' }];
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">El proceso</p>
-        <h2>Tu proceso, <em>paso a paso</em></h2>
+        <h2>Tu proceso <em>paso a paso</em></h2>
       </div>
       <ProcessSteps />
     </div>
