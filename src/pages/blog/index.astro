@@ -30,18 +30,18 @@ const crumbs = [{ href: '/blog', label: 'Artículos' }];
           <div class="grid grid-3">
             {posts.map((post) => (
               <article class="card post">
-                <p class="post-meta">
-                  <span class="post-cat">{post.data.category}</span>
-                  <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-                  {post.data.draft && <span class="pending">Borrador</span>}
-                </p>
-                <h2>
-                  <a href={`/blog/${post.id}`}>{post.data.title}</a>
-                </h2>
-                <p>{post.data.description}</p>
-                <span class="link-arrow" aria-hidden="true">
-                  Leer artículo <Icon name="arrow-right" />
-                </span>
+                <a class="post-link" href={`/blog/${post.id}`}>
+                  <p class="post-meta">
+                    <span class="post-cat">{post.data.category}</span>
+                    <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+                    {post.data.draft && <span class="pending">Borrador</span>}
+                  </p>
+                  <h2>{post.data.title}</h2>
+                  <p>{post.data.description}</p>
+                  <span class="link-arrow" aria-hidden="true">
+                    Leer artículo <Icon name="arrow-right" />
+                  </span>
+                </a>
               </article>
             ))}
           </div>
@@ -55,11 +55,15 @@ const crumbs = [{ href: '/blog', label: 'Artículos' }];
 <style>
   .empty { padding: 40px; text-align: center; }
   .post { position: relative; padding: 28px; display: flex; flex-direction: column; }
+  .post-link { display: flex; flex: 1; flex-direction: column; color: inherit; text-decoration: none; }
+  .post-link:hover { color: inherit; }
   .post-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 0.85rem; color: var(--ink-muted); }
   .post-cat { padding: 3px 12px; border-radius: 999px; background: var(--lavender); color: var(--purple); font-weight: 700; }
   .post h2 { font-size: 1.7rem; }
-  .post h2 a { color: inherit; text-decoration: none; }
-  .post h2 a::after { content: ''; position: absolute; inset: 0; }
   .post p:not(.post-meta) { flex: 1; }
-  .post:hover { border-color: var(--champagne); }
+  .post:active { border-color: var(--champagne); }
+  .post-link:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; border-radius: var(--radius-sm); }
+  @media (hover: hover) and (pointer: fine) {
+    .post:hover { border-color: var(--champagne); }
+  }
 </style>
